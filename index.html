@@ -348,6 +348,20 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.bw{position:fixed;inset:0;z-index:58;background:#000}
+.bwl{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;outline:none;scrollbar-width:none}
+.bws{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bws .sbg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(34px) brightness(.38) saturate(1.2)}
+.bws>img{position:relative;max-width:100%;max-height:100%;object-fit:contain;padding-bottom:120px}
+.bws .none{position:relative;color:var(--muted)}
+.bwi{position:absolute;left:0;right:0;bottom:0;padding:70px max(18px,calc(50% - 460px)) calc(26px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000c 38%,#000e);display:flex;flex-direction:column;gap:6px}
+.bwi h3{margin:0;font:700 clamp(24px,4vw,40px)/1.1 "Noto Serif",serif;color:#fff6e4}
+.bwi .spmeta .st,.bwi .spmeta .av{position:static}
+.bwa{display:flex;gap:10px;margin-top:6px}.bwa .btn{min-height:42px;font-size:13px}
+.bwbar{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px max(14px,3vw);background:linear-gradient(#000a,#0000);color:var(--muted);font-size:14px}
+.bwbar button{min-height:42px;padding:0 14px;border:1px solid var(--line2);background:#111520cc;color:var(--gold2);cursor:pointer;font-size:15px}
+.bwhint{position:absolute;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));margin:0;font-size:13px;color:#fff9;animation:bob 1.6s ease-in-out infinite;z-index:3}
+@keyframes bob{50%{transform:translateY(-6px)}}
 .sw{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:1px solid #fff4}
 .sw-red{background:#c8342a}.sw-orange{background:#e07a2c}.sw-gold{background:#d9b24a}.sw-green{background:#4f9a55}.sw-blue{background:#3f74c8}.sw-purple{background:#8a5cc8}.sw-pink{background:#e48fb2}.sw-white{background:#eeeae2}.sw-black{background:#16171b}
 .gcap{font-size:12.5px;color:#9fd3c7}
@@ -670,7 +684,7 @@ function toolbar(kind){
   return `<div class="tools"><div class="wrap">
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search name, price, how to get…" value="${esc(F.q)}" aria-label="Search">
    <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="end">Leaving soonest</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
-   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button><button class="chip" id="nwonly" aria-pressed="${F.nw}" title="Released in the last 14 days">✦ New<span class="n">${cnt(isNew)}</span></button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip hide-s" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
+   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button><button class="chip" id="nwonly" aria-pressed="${F.nw}" title="Released in the last 14 days">✦ New<span class="n">${cnt(isNew)}</span></button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="brw" title="Swipe through this list full screen">⇕ Browse</button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip hide-s" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
    <div class="frows">
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
@@ -861,6 +875,18 @@ function icsFor(it){const a=it.av,kind=remindable(it),t=Date.parse(kind==='end'?
   const desc=(kind==='end'?`Last day to get ${it.en} (${priceShort(it)}). It leaves on ${new Date(t).toLocaleString()}.`:`${it.en} arrives on global.`)+' '+url;
   const esc2=x=>x.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WWM Archive//EN','BEGIN:VEVENT',`UID:${it.id}-${kind}@wwmarchive.pages.dev`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(at)}`,`DTEND:${z(at+30*6e4)}`,`SUMMARY:${esc2(sum)}`,`DESCRIPTION:${esc2(desc)}`,`URL:${url}`,'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY',`DESCRIPTION:${esc2(sum)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function openBrowse(){const l=(list.length?list:filtered(cur)).filter(i=>(i.img&&i.img.length)||(i.vid&&i.vid.length)||i.th!==undefined);if(!l.length)return;closeBrowse();
+  const kl=i=>i.k==='Weapon skin'?(i.sub||'Weapon skin'):i.k==='Effect'?(i.sub||'VFX'):i.k;
+  const bw=document.createElement('div');bw.id='bw';bw.className='bw';bw.setAttribute('role','dialog');bw.setAttribute('aria-modal','true');bw.setAttribute('aria-label','Browse full screen');
+  bw.innerHTML=`<div class="bwbar"><span id="bwpos">1 / ${l.length}</span><button type="button" id="bwx" aria-label="Close browse">✕ Close</button></div><div class="bwl" tabindex="0">${l.map((i,k)=>{const src=i.img&&i.img.length?`g/${i.id}_0.webp`:(i.vid&&i.vid.length?`g/${i.id}_p0.webp`:(i.th!==undefined?`th/${i.id}.webp`:''));
+    return `<section class="bws" data-k="${k}"><span class="sbg" data-bg="${esc(src)}"></span>${src?`<img data-src="${esc(src)}" alt="${esc(i.en)}">`:`<div class="none"><span class="brush">${esc(i.cn||'')}</span></div>`}
+     <div class="bwi"><div class="spmeta">${stBadge(i)}${avBadge(i).replace('class="av','style="position:static" class="av')}<span>${esc(kl(i))}</span><span>${esc(priceShort(i))}</span></div><h3>${esc(i.en)}</h3>${i.cn?`<div class="spcn">${esc(i.cn)}</div>`:''}
+     <div class="bwa"><button type="button" class="btn red" data-open="${esc(i.id)}">Details</button><button type="button" class="act${saved.has(i.id)?' saved':''}" data-sv="${esc(i.id)}">${saved.has(i.id)?'♥ Saved':'♡ Save'}</button></div></div></section>`}).join('')}</div><p class="bwhint">Swipe or scroll ↕</p>`;
+  document.body.appendChild(bw);document.body.style.overflow='hidden';const box=bw.querySelector('.bwl');box.focus({preventScroll:true});
+  const io=new IntersectionObserver(es=>es.forEach(en=>{const sct=en.target;if(en.isIntersecting){const im=sct.querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}const bg=sct.querySelector('.sbg[data-bg]');if(bg){if(bg.dataset.bg)bg.style.backgroundImage=`url("${bg.dataset.bg}")`;bg.removeAttribute('data-bg')}}}),{root:box,rootMargin:'120% 0px'});
+  bw.querySelectorAll('.bws').forEach(x=>io.observe(x));
+  box.addEventListener('scroll',()=>{const k=Math.round(box.scrollTop/box.clientHeight);const p=$('#bwpos');if(p)p.textContent=`${Math.min(l.length,k+1)} / ${l.length}`;const h=bw.querySelector('.bwhint');if(h&&k>0)h.remove()},{passive:true})}
+function closeBrowse(){const bw=$('#bw');if(!bw)return;bw.remove();if(!$('#ov').classList.contains('on'))document.body.style.overflow=''}
 function stageHTML(it){
   if(loadingMedia)return `<div class="none">Loading pictures and clips…</div>`;
   if(!media.length)return `<div class="none"><span class="brush">${esc(it.cn||'')}</span>No official art or clip found for this item yet.${it.lk&&it.lk.wgm?`<br><a href="${esc(it.lk.wgm)}">See in-game renders on Where Guilds Meet ↗</a>`:''}</div>`;
@@ -944,7 +970,7 @@ function openItem(id,push){
   if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 function setMedia(k){if(!media.length)return;mi=(k+media.length)%media.length;$('#stage').innerHTML=stageHTML(curIt);document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===mi))}
-function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur+(cur==='list'&&sharedIds?'?ids='+sharedIds.join(','):''));document.title=viewTitle(cur);
+function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow=$('#bw')?'hidden':'';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur+(cur==='list'&&sharedIds?'?ids='+sharedIds.join(','):''));document.title=viewTitle(cur);
   if(savedDirty){savedDirty=false;if(cur==='home'||cur==='now'||cur==='list'||(POOL[cur]&&F.saved)){show(cur,true);return}if(POOL[cur]){const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length}}
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 function navTips(){if(ovIdx<0||!ovList.length)return;const n=ovList[(ovIdx+1)%ovList.length],pv=ovList[(ovIdx-1+ovList.length)%ovList.length];$('#ovnext').title='Next: '+n.en;$('#ovprev').title='Previous: '+pv.en}
@@ -993,6 +1019,9 @@ document.addEventListener('click',e=>{
   const cl=e.target.closest('#cplink');if(cl){copyText(viewLink()).then(()=>{cl.textContent='✓ Link copied'},()=>{cl.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(cl.isConnected)cl.textContent='🔗 Copy link to this view'},2200));return}
   if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
   if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
+  if(e.target.closest('#brw')){openBrowse();return}
+  if(e.target.closest('#bwx')){closeBrowse();return}
+  const bsv=e.target.closest('#bw [data-sv]');if(bsv){toggleSave(bsv.dataset.sv);const on=saved.has(bsv.dataset.sv);bsv.textContent=on?'♥ Saved':'♡ Save';bsv.classList.toggle('saved',on);return}
   if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
   if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
   if(e.target.closest('#fkeepq')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,nw:false,co:'all',rf:false,saved:false});save();show(cur,true);return}
@@ -1041,7 +1070,7 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='hq'&&e.target.id!=='sq
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();k=e.key==='ArrowDown'?Math.min(bs.length-1,k+1):Math.max(0,k-1);bs.forEach((b,j)=>b.classList.toggle('on',j===k));bs[k].scrollIntoView({block:'nearest'})}
   else if(e.key==='Enter'){e.preventDefault();const id=(bs[k]||bs[0]).dataset.hit;closeSearch();openItem(id)}
   else if(e.key==='Escape'){e.target.value='';homeSearch('',e.target.id==='sq'?$('#sres'):null)}});
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return}if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();const q=!$('#ov').classList.contains('on')&&($('#q')||$('#hq'));if(q){q.focus();q.select()}else openSearch()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#bw')&&!$('#ov').classList.contains('on')&&$('#sp').hidden){closeBrowse();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch();return}if(e.key==='/'&&!e.target.closest('input,textarea,select')){e.preventDefault();const q=!$('#ov').classList.contains('on')&&($('#q')||$('#hq'));if(q){q.focus();q.select()}else openSearch()}});
 document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on')||!$('#sp').hidden)return;
   const fs=$('#stage.full');
   if(fs){if(e.key==='Escape')fs.classList.remove('full');else if(e.key==='ArrowRight')setMedia(mi+1);else if(e.key==='ArrowLeft')setMedia(mi-1);return}
@@ -1057,7 +1086,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261202g',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202h',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
