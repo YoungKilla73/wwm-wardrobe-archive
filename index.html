@@ -516,7 +516,7 @@ function toolbar(kind){
 }
 function vCatalog(kind){
   const title={wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics'}[kind],zh={wardrobe:'衣',weapons:'兵',extras:'饰'}[kind];
-  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. VFX pictures and clips come from the official posts.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
+  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. Pictures and clips come from the official posts.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
   return `<section class="band" style="padding-top:96px;padding-bottom:10px"><div class="wrap"><h2 class="h2">${title} <span class="brush">${zh}</span></h2><p class="lead">${intro}</p></div></section>${toolbar(kind)}<section class="band" style="padding-top:6px"><div class="wrap"><div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div></section>`;
 }
 function relD(d){const t=Date.parse(d+'T00:00:00+08:00');if(isNaN(t))return '';const n=Math.ceil((t-Date.now())/864e5);if(Math.abs(n)>90)return '';return n===0?' · today':n>0?` · in ${n} day${n>1?'s':''}`:` · ${-n} day${n<-1?'s':''} ago`}
@@ -776,7 +776,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201d',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201e',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
