@@ -304,6 +304,18 @@ table.gt{width:100%;border-collapse:collapse;font-size:15px}
 .pieces{display:flex;flex-wrap:wrap;gap:6px}
 .pieces span{font-size:13.5px;padding:6px 8px;background:var(--panel2);border:1px solid var(--line)}
 .pieces span i{font-style:normal;color:var(--muted)}
+.pieces.pimg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.pieces .pc{display:flex;flex-direction:column;gap:2px;padding:0 0 7px;background:var(--panel2);border:1px solid var(--line);color:var(--text);cursor:zoom-in;text-align:center;font:12.5px/1.3 "Noto Serif",serif}
+.pieces .pc:hover,.pieces .pc.on{border-color:var(--gold2)}
+.pieces .pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#0d0f14;margin-bottom:4px}
+.pieces .pc b{font-weight:600;padding:0 5px}
+.pieces .pc i{font-style:normal;color:var(--muted);font-size:11.5px;padding:0 5px}
+.pgsw{display:flex;gap:6px;margin-bottom:9px}
+.pgsw button{flex:none;min-height:34px;padding:0 14px;border:1px solid var(--line2);background:transparent;color:#d8d0c1;cursor:pointer;font-size:13.5px}
+.pgsw button[aria-pressed=true]{background:var(--gold);color:#1d1609;border-color:var(--gold)}
+.pcap{margin:7px 0 0;font-size:12.5px;color:var(--muted)}
+.stage img.pzimg{width:min(92%,640px);height:auto;max-height:92%;aspect-ratio:1;object-fit:contain}
+.stage .pzcap{position:absolute;left:0;right:0;bottom:0;padding:8px 12px;background:linear-gradient(#0000,#000c);font-size:13.5px;color:#e8dcc0;text-align:left}
 .lk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .lk a{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line2);text-decoration:none;font-size:14px;color:#e8dcc0}
 .lk a:hover{border-color:var(--gold2)}
@@ -633,6 +645,12 @@ function mediaOf(it){const m=[];
   if(it.direct){(it.img||[]).forEach(i=>m.push({t:'img',src:i[0],w:i[1],h:i[2]}));return m}
   (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1]}));
   const v=m.filter(x=>x.t==='video'),a=m.filter(x=>x.t==='anim'),im=m.filter(x=>x.t==='img');return im.length?[im[0],...v,...a,...im.slice(1)]:[...v,...a]}
+let pg=store.get('pg','f');
+function piecesHTML(it){
+  if(!it.pc.some(p=>p[2]))return `<div class="pieces">${it.pc.map(p=>`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`).join('')}</div>`;
+  const both=it.pc.some(p=>p[2]&&p[2].length>1);
+  return `${both?`<div class="pgsw" role="group" aria-label="Show the pieces on"><button type="button" data-pg="f" aria-pressed="${pg==='f'}">Female</button><button type="button" data-pg="m" aria-pressed="${pg==='m'}">Male</button></div>`:''}<div class="pieces pimg">${it.pc.map((p,k)=>{const g=p[2]?(p[2].includes(pg)?pg:p[2][0]):'';
+    return g?`<button type="button" class="pc" data-k="${k}" data-gs="${esc(p[2])}" aria-label="${esc(p[0]+(p[1]?': '+p[1]:''))}, show larger"><img loading="lazy" src="p/${esc(it.id)}_${k}_${g}.webp" alt=""><b>${esc(p[0])}</b>${p[1]?`<i>${esc(p[1])}</i>`:''}</button>`:`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`}).join('')}</div><p class="pcap">Tap a piece to see it larger.</p>`}
 function stageHTML(it){
   if(loadingMedia)return `<div class="none">Loading pictures and clips…</div>`;
   if(!media.length)return `<div class="none"><span class="brush">${esc(it.cn||'')}</span>No official art or clip found for this item yet.${it.lk&&it.lk.wgm?`<br><a href="${esc(it.lk.wgm)}">See in-game renders on Where Guilds Meet ↗</a>`:''}</div>`;
@@ -686,14 +704,18 @@ function openItem(id,push){
     ${OUTFIT.has(it.k)?`<div><dt>Elegance</dt><dd>${elegHTML(it)}</dd></div>`:''}
     ${it.k==='Effect'&&(it.for||it.rar)?`<div><dt>Applies to</dt><dd>${esc(it.for||'—')}${it.sub?` <span class="muted">(${esc(it.sub.replace(' VFX',''))})</span>`:''}${it.rar&&it.rar!=='Shop'?` · ${esc(it.rar)}`:''}</dd></div>`:''}
     ${it.rf?`<div><dt>Reforges</dt><dd>${it.rf.t.length?`<div class="pieces">${it.rf.t.map((n,k)=>`<span>Tier ${['I','II','III','IV','V','VI','VII'][k]}${n&&!/ [IVX]+$/.test(n)?` <i>· ${esc(n)}</i>`:''}</span>`).join('')}</div>`:''}${it.rf.v.length?`<div class="avwhy" style="margin-top:8px">Reforge variants:</div><div class="pieces">${it.rf.v.map(v=>`<span>${esc(v[0])} <i>· ${esc(v[1])}</i></span>`).join('')}</div>`:''}<span class="avwhy">Upgrading the weapon changes its look at each tier.${it.lk&&it.lk.wgm?` Pictures of every tier: <a href="${esc(it.lk.wgm)}" target="_blank" rel="noopener">Where Guilds Meet ↗</a>`:''}</span></dd></div>`:''}
-    ${it.pc&&it.pc.length?`<div><dt>In the set</dt><dd><div class="pieces">${it.pc.map(p=>`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`).join('')}</div></dd></div>`:''}
+    ${it.pc&&it.pc.length?`<div><dt>In the set</dt><dd>${piecesHTML(it)}</dd></div>`:''}
     ${it.var?`<div><dt>Variants</dt><dd>${it.var} versions of this set exist in the game files (for example a separate top-and-bottom version).</dd></div>`:''}
    </dl>
    ${it.nt?`<p class="note">${esc(it.nt)}</p>`:''}
    <div class="lk">${linksHTML(it)}</div></div>${simHTML(it)}`;
   document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
-  $('#vcap').innerHTML=it.rc==='wgm'?`In-game renders courtesy of <a href="${esc((it.lk&&it.lk.wgm)||'https://www.whereguildsmeet.org/cosmetics/all')}">Where Guilds Meet ↗</a>, used with permission.`:(media.some(m=>m.t!=='img')?'Clips are official showcase videos and animations, shortened and re-encoded for size.':'');
+  {const W=`<a href="${esc((it.lk&&it.lk.wgm)||'https://www.whereguildsmeet.org/cosmetics/all')}">Where Guilds Meet ↗</a>`,pcs=it.pc&&it.pc.some(p=>p[2]);const c=[];
+   if(media.some(m=>m.t!=='img'))c.push('Clips are official showcase videos and animations, shortened and re-encoded for size.');
+   if(it.rc==='wgm')c.push(`In-game renders${pcs?' and set pieces':''} courtesy of ${W}, used with permission.`);
+   else if(it.ri!=null||pcs)c.push(`${it.ri!=null?((it.img.length-it.ri)>1?`The last ${it.img.length-it.ri} pictures are in-game renders`:'The last picture is an in-game render'):'Set pieces are in-game renders'}${it.ri!=null&&pcs?' (as are the set pieces)':''}, courtesy of ${W}, used with permission.`);
+   $('#vcap').innerHTML=c.join(' ')}
   const ov=$('#ov');if(!ov.classList.contains('on')){lastFocus=document.activeElement;ov.classList.add('on');document.body.style.overflow='hidden'}
   ov.scrollTop=0;$('#ovclose').focus({preventScroll:true});
   if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
@@ -757,7 +779,14 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#rfonly')){F.rf=!F.rf;save();$('#rfonly').setAttribute('aria-pressed',F.rf);renderGrid(cur);return}
   if(e.target.closest('#morebtn')){more();return}
   const r=e.target.closest('[data-rail]');if(r){const el=document.getElementById(r.dataset.rail);el.scrollBy({left:(+r.dataset.d)*el.clientWidth*.85,behavior:'smooth'});return}
-  const th=e.target.closest('[data-mi]');if(th){setMedia(+th.dataset.mi);return}
+  const th=e.target.closest('[data-mi]');if(th){document.querySelectorAll('.pieces .pc.on').forEach(b=>b.classList.remove('on'));setMedia(+th.dataset.mi);return}
+  const gb=e.target.closest('[data-pg]');if(gb&&curIt){pg=gb.dataset.pg;store.set('pg',pg);document.querySelectorAll('.pgsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pg===pg));
+    document.querySelectorAll('.pieces .pc').forEach(b=>{const gs=b.dataset.gs,g=gs.includes(pg)?pg:gs[0];b.querySelector('img').src=`p/${curIt.id}_${b.dataset.k}_${g}.webp`});
+    const on=document.querySelector('.pieces .pc.on');if(on)on.click();return}
+  const pz=e.target.closest('.pieces .pc');if(pz&&curIt){const p=curIt.pc[+pz.dataset.k];document.querySelectorAll('.pieces .pc').forEach(b=>b.classList.toggle('on',b===pz));
+    document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current','false'));
+    $('#stage').innerHTML=`<img class="pzimg" src="${esc(pz.querySelector('img').src)}" alt="${esc(p[0])}"><div class="pzcap">${esc(p[0])}${p[1]?' · '+esc(p[1]):''} · in-game render, Where Guilds Meet</div>`;
+    const st=$('#stage').getBoundingClientRect();if(st.top<0||st.top>innerHeight*.5)$('#stage').scrollIntoView({block:'start',behavior:'smooth'});return}
   const z=e.target.closest('[data-zoom]');if(z){zoomFeat(z.dataset.zoom);return}
 });
 document.addEventListener('input',e=>{if(e.target.id==='hq'){clearTimeout(window._ht);window._ht=setTimeout(()=>homeSearch(e.target.value),90);return}if(e.target.id==='q'){F.q=e.target.value;save();clearTimeout(window._qt);window._qt=setTimeout(()=>renderGrid(cur),150)}});
@@ -777,7 +806,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201h',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201i',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
