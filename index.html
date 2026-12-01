@@ -345,6 +345,16 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.lview{display:flex;gap:6px;margin:6px 0 4px}
+.lview button{min-height:36px;padding:0 14px;border:1px solid var(--line2);background:transparent;color:#d8d0c1;cursor:pointer;font-size:14px}
+.lview button[aria-pressed=true]{background:var(--gold);color:#1d1609;border-color:var(--gold)}
+.ctw{overflow-x:auto;margin:14px 0 40px;border:1px solid var(--line)}
+.ctab{width:100%;border-collapse:collapse;min-width:720px;font-size:14px}
+.ctab th{text-align:left;font:600 12px Cinzel,serif;letter-spacing:.06em;color:var(--gold);padding:10px 12px;border-bottom:1px solid var(--line2);background:var(--ink2);position:sticky;top:0}
+.ctab td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.ctab tr[data-open]{cursor:pointer}.ctab tr[data-open]:hover td{background:rgba(216,195,145,.05)}
+.ctab small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.ctn{display:flex;align-items:center;gap:10px}.ctn img{width:40px;height:50px;object-fit:cover;border:1px solid var(--line);flex:none}.ctn b{display:block;font-weight:600}
 .cdn{display:inline-block;margin:0 6px 4px 0;font:600 12px/1.6 "Noto Serif",serif;color:#1d1609;background:linear-gradient(#ecd08a,#c9a45c);padding:0 7px}
 .bpn{display:flex;align-items:center;gap:10px;text-decoration:none}.bpn img{width:34px;height:42px;object-fit:cover;border:1px solid var(--line);flex:none}.bpn .bpt{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.bpn:hover .bpt{color:var(--gold2)}
 .ph .nw{position:absolute;right:8px;top:8px;z-index:2;font:700 10.5px/1 "Noto Serif",serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;background:linear-gradient(#e2776c,#a8352c);color:#fff3e6;border:1px solid #f2a59b;box-shadow:0 2px 8px #0008}
@@ -607,7 +617,11 @@ function vList(){
    :`<div class="lacts"><button class="act" id="lshare" type="button">🔗 Copy share link</button><button class="act" id="ltext" type="button">📋 Copy as text</button><button class="act" id="lclear" type="button">Clear list</button></div>${canStore?'':'<p class="avwhy">This browser blocks saving (private mode or an in-app browser), so this list is lost when you close the page.</p>'}`;
   const sec=(t,a,note)=>a.length?`<div class="rowhead"><h3>${t} <span class="muted" style="font:14px 'Noto Serif',serif;letter-spacing:0">${a.length}</span></h3></div>${note?`<p class="muted lnote">${note}</p>`:''}<div class="grid">${a.map(card).join('')}</div>`:'';
   list=[...g.now,...g.coming,...g.gone];
-  return head+tiles+acts+`</div></section><section class="band" style="padding-top:0"><div class="wrap">${sec('Available now',g.now,'Soonest to leave first.')}${sec('Coming',g.coming,'Not on global yet, soonest first.')}${sec('Gone',g.gone,'Left global. Many come back in later reruns.')}</div></section>`;
+  const cmp=store.get('lview','cards')==='table';
+  const toggle=`<div class="lview" role="group" aria-label="Show the list as"><button type="button" data-lview="cards" aria-pressed="${!cmp}">▦ Cards</button><button type="button" data-lview="table" aria-pressed="${cmp}">☰ Compare</button></div>`;
+  if(cmp){const row=i=>{const a=avState(i),e=i.el&&(i.el.t||i.el.s),pcs=(i.pc||[]).length;return `<tr data-open="${esc(i.id)}"><td><span class="ctn">${i.th!==undefined?`<img src="th/${esc(i.id)}.webp" alt="" loading="lazy">`:''}<span><b>${esc(i.en)}</b><small>${esc(i.cn||'')}</small></span></span></td><td>${esc(i.k==='Weapon skin'?(i.sub||'Weapon'):i.k)}</td><td>${esc(priceShort(i))}${i.pd?`<small>≈ ${i.pd} draws</small>`:''}</td><td>${e?e.toLocaleString():'—'}</td><td>${pcs||'—'}</td><td><span class="av av-${a.k==='now'?(a.soon?'soon':'now'):(a.k==='gone'?'gone':'soon')}" style="position:static">${esc(a.t)}</span><small>${esc(a.d)}</small></td></tr>`};
+    return head+tiles+acts+`</div></section><section class="band" style="padding-top:0"><div class="wrap">${toggle}<div class="ctw"><table class="ctab"><thead><tr><th>Item</th><th>Type</th><th>Price</th><th>Elegance</th><th>Pieces</th><th>Availability</th></tr></thead><tbody>${list.map(row).join('')}</tbody></table></div></div></section>`}
+  return head+tiles+acts+`</div></section><section class="band" style="padding-top:0"><div class="wrap">${toggle}${sec('Available now',g.now,'Soonest to leave first.')}${sec('Coming',g.coming,'Not on global yet, soonest first.')}${sec('Gone',g.gone,'Left global. Many come back in later reruns.')}</div></section>`;
 }
 function toolbar(kind){
   const pool=items.filter(POOL[kind]);
@@ -916,6 +930,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sbtn,#tbsearch')){openSearch();return}
   if(e.target.closest('#spx')||e.target.id==='sp'){closeSearch();return}
   if(e.target.closest('#sres a.all')){closeSearch()}
+  const lv=e.target.closest('[data-lview]');if(lv){store.set('lview',lv.dataset.lview);show('list',true);return}
   const op=e.target.closest('[data-open]');if(op){openItem(op.dataset.open);return}
   if(e.target.closest('#sprnd')){const l=items.filter(i=>i.img&&i.img.length);openItem(l[Math.floor(Math.random()*l.length)].id);return}
   const hb=e.target.closest('[data-hit]');if(hb){closeSearch();openItem(hb.dataset.hit);return}
@@ -962,7 +977,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201s',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201t',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
