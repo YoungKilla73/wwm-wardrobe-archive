@@ -6,6 +6,7 @@
 <title>WWM Wardrobe Archive</title>
 <meta name="description" content="Unofficial fan archive of every Where Winds Meet outfit and weapon skin on the global and Chinese servers, with official art, clips, how to get each item and release dates.">
 <meta name="theme-color" content="#0b0d12">
+<meta name="author" content="Leon">
 <link rel="canonical" href="https://wwmwardrobe.pages.dev/">
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://wwmwardrobe.pages.dev/"+location.hash)</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -55,6 +56,25 @@ img{display:block}
 @media(max-width:1000px){.links{display:none}.menu{display:block}
 .links.open{display:flex;position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;background:rgba(9,10,14,.97);border-bottom:1px solid var(--line);padding:8px 0}
 .links.open a{padding:14px 24px;border:0;border-top:1px solid var(--line)}}
+.links a.dc{display:inline-flex;align-items:center;gap:7px;margin-left:8px;padding:8px 13px;border:1px solid var(--gold);color:var(--gold2);background:rgba(216,195,145,.08)}
+.links a.dc:hover{background:rgba(216,195,145,.18);color:#fff3d6}
+@media(max-width:1180px) and (min-width:1001px){.links a{padding:10px 8px;font-size:13px;letter-spacing:.03em}.links a.dc{padding:8px 10px}}
+@media(max-width:1000px){.links.open a.dc{margin:8px 24px 6px;justify-content:center;border:1px solid var(--gold)}}
+.ic{flex:none}
+.btn.dc{background:linear-gradient(#262b38,#161a23);border-color:var(--gold);color:var(--gold2)}
+.btn.dc:before,.btn.dc:after{content:none}
+.fan b{color:var(--gold2);font-weight:600}
+.credits{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:30px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2fr);gap:28px;align-items:start}
+@media(max-width:760px){.credits{grid-template-columns:minmax(0,1fr)}}
+.credits .maker{font:600 13px Cinzel,serif;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.credits .name{font:600 40px/1.1 Cinzel,serif;color:var(--gold2);margin:6px 0 4px;letter-spacing:.06em}
+.credits .role{color:#d9d2c4;margin:0 0 16px}
+.credits dl{margin:0;display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 18px}
+@media(max-width:520px){.credits dl{grid-template-columns:minmax(0,1fr);gap:2px}.credits dt{margin-top:12px}.credits dt:first-child{margin-top:0}}
+.credits dt{font:600 13px Cinzel,serif;letter-spacing:.08em;color:var(--gold);padding-top:2px}
+.credits dd{margin:0;color:#cfc7b8}
+footer a{color:var(--gold2)}
+.fbar{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--gold);background:linear-gradient(#b8892e,#8c6424);color:#fff6df;text-decoration:none;font:600 15px Cinzel,serif;letter-spacing:.08em;cursor:pointer}
 .btn:before,.btn:after{content:"◆";font-size:8px;color:#ffe6a6}
@@ -214,10 +234,10 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 <header class="nav" id="nav">
   <a class="brand" href="#home" aria-label="WWM Wardrobe Archive home">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#d8c391" stroke-width="1.4"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" fill="#8f2620" stroke="#e2c27c" stroke-width=".8"/><text x="20" y="25.5" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="15" fill="#fff3d6">风</text></svg>
-    <span><b>WWM ARCHIVE</b><small>fan-made · unofficial</small></span>
+    <span><b>WWM ARCHIVE</b><small>by Leon · unofficial</small></span>
   </a>
   <nav class="links" id="links" aria-label="Sections">
-    <a href="#home">Home</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#cn">Coming from CN</a><a href="#bosses">Bosses</a><a href="#world">Regions &amp; modes</a><a href="#timeline">Timeline</a>
+    <a href="#home">Home</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#cn">Coming from CN</a><a href="#bosses">Bosses</a><a href="#world">Regions &amp; modes</a><a href="#timeline">Timeline</a><a class="dc" href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11" r="1.2" fill="currentColor"/></svg>Discord</a>
   </nav>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
@@ -227,12 +247,25 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
   <div class="ovin" id="ovin"></div>
 </div>
 <button class="totop" id="totop" aria-label="Back to top">▲</button>
-<footer>
+<footer id="credits">
+  <div class="wrap credits">
+    <div><div class="maker">Created &amp; maintained by</div><div class="name">Leon</div><p class="role">Site owner, curator and editor of the WWM Wardrobe Archive.</p>
+      <a class="btn dc" href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11" r="1.2" fill="currentColor"/></svg>Join our Discord</a></div>
+    <div><h4>Credits</h4><dl>
+      <dt>Created by</dt><dd><b>Leon</b> — idea, curation and upkeep of the archive.</dd>
+      <dt>Community</dt><dd>Our Discord server: <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">discord.gg/85FNubm4aU</a>. Spotted a mistake or a new outfit? Tell us there.</dd>
+      <dt>Official sources</dt><dd>燕云十六声 official posts on <a href="https://www.taptap.cn/app/239372" target="_blank" rel="noopener">TapTap</a> and <a href="https://space.bilibili.com/1567141152" target="_blank" rel="noopener">Bilibili</a>, and the <a href="https://www.wherewindsmeetgame.com/news/" target="_blank" rel="noopener">Where Winds Meet global news</a>.</dd>
+      <dt>Data cross-checks</dt><dd><a href="https://www.whereguildsmeet.org/cosmetics/all" target="_blank" rel="noopener">Where Guilds Meet</a> for set contents and global dates, and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814" target="_blank" rel="noopener">Game8</a> for released outfits. Thank you to both fan teams.</dd>
+      <dt>Game art &amp; clips</dt><dd>Where Winds Meet and all game art, clips, names and logos belong to NetEase Games and Everstone Studio. Shown for fan reference from the official posts linked on each item.</dd>
+      <dt>Fonts</dt><dd>Cinzel, Noto Serif, Noto Serif SC and Ma Shan Zheng from Google Fonts.</dd>
+    </dl></div>
+  </div>
   <div class="wrap fcols">
-    <div><h4>About this archive</h4><p>An unofficial, fan-made reference for our Discord. It is not affiliated with, endorsed by or connected to NetEase Games or Everstone Studio. All game art and clips belong to their owners and are shown from the official posts linked on each item.</p></div>
+    <div><h4>About this archive</h4><p>An unofficial, fan-made reference for <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">our Discord</a>. It is not affiliated with, endorsed by or connected to NetEase Games or Everstone Studio. All game art and clips belong to their owners and are shown from the official posts linked on each item.</p></div>
     <div><h4>Where the facts come from</h4><p>Pictures, clips and Chinese-server dates: the official 燕云十六声 posts on TapTap and Bilibili and the official global news site. Global names, set contents and global release dates were cross-checked with <a href="https://www.whereguildsmeet.org/cosmetics/all">Where Guilds Meet</a> and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814">Game8</a>.</p></div>
     <div><h4>Reading the labels</h4><p><b>Global</b> = released on the global server. <b>Coming to global</b> = officially dated. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p></div>
   </div>
+  <div class="wrap fbar"><span>WWM Wardrobe Archive · made by <b>Leon</b></span><span>Unofficial fan site · not affiliated with NetEase Games or Everstone Studio · <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">Discord</a></span></div>
 </footer>
 <script>
 {
@@ -271,8 +304,8 @@ function vHome(){
    <h1>The Wardrobe Archive</h1>
    <div class="sub">Where Winds Meet · <span>Global</span> &amp; <span>Chinese</span> server</div>
    <p class="lede">Every outfit and weapon skin in the game, with official art, showcase clips, what each set includes and how to get it — plus everything China has that global doesn't yet.</p>
-   <div class="cta"><a class="btn red" href="#wardrobe">Browse wardrobe</a><a class="btn ghost" href="#cn">Coming from CN</a></div>
-   <div class="fan">Unofficial fan archive · not affiliated with NetEase or Everstone Studio · checked ${fd(D.checked)}</div></div></section>
+   <div class="cta"><a class="btn red" href="#wardrobe">Browse wardrobe</a><a class="btn ghost" href="#cn">Coming from CN</a><a class="btn dc" href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11" r="1.2" fill="currentColor"/></svg>Join our Discord</a></div>
+   <div class="fan">Made by <b>Leon</b> · unofficial fan archive · not affiliated with NetEase or Everstone Studio · checked ${fd(D.checked)}</div></div></section>
   <div class="stats"><div><b>${out.length}</b><span>outfits</span></div><div><b>${w.length}</b><span>weapon skins</span></div><div><b>${cn.length}</b><span>items only on CN</span></div><div><b>${vids}</b><span>official clips</span></div></div>
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Dated for global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
