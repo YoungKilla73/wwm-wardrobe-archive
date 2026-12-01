@@ -631,7 +631,7 @@ function toolbar(kind){
   const wts=[...new Set(pool.map(i=>i.sub).filter(Boolean))].sort();
   return `<div class="tools"><div class="wrap">
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search name, price, how to get…" value="${esc(F.q)}" aria-label="Search">
-   <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
+   <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="end">Leaving soonest</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
    <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip hide-s" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
    <div class="frows">
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
@@ -684,6 +684,7 @@ function filtered(kind){
   if(kind==='weapons'&&F.rf)p=p.filter(i=>i.rf&&(i.rf.t.length||i.rf.v.length));
   if(F.saved)p=p.filter(i=>saved.has(i.id));
   if(F.sort==='az')p.sort((a,b)=>a.en.localeCompare(b.en));
+  else if(F.sort==='end'){const E=i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e?Date.parse(i.av.e):Infinity};p.sort((a,b)=>E(a)-E(b))}
   else if(F.sort==='el')p.sort((a,b)=>((b.el&&(b.el.t||b.el.s))||-1)-((a.el&&(a.el.t||a.el.s))||-1));
   else if(F.sort==='cheap'||F.sort==='dear'){const d=F.sort==='dear'?-1:1;p.sort((a,b)=>{const x=ebPrice(a),y=ebPrice(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return d*(x-y)})}
   else p.sort((a,b)=>{const c=sortDate(b).localeCompare(sortDate(a));return F.sort==='old'?-c:c});
@@ -856,7 +857,7 @@ function openItem(id,push){
    </dl>
    ${it.nt?`<p class="note">${esc(it.nt)}</p>`:''}
    <div class="lk">${linksHTML(it)}</div></div>${simHTML(it)}`;
-  {const oi=$('#ovin');oi.classList.remove('fade');void oi.offsetWidth;oi.classList.add('fade')}
+  {const oi=$('#ovin');oi.classList.remove('fade');void oi.offsetWidth;oi.classList.add('fade')}navTips();
   document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
   {const W=`<a href="${esc((it.lk&&it.lk.wgm)||'https://www.whereguildsmeet.org/cosmetics/all')}">Where Guilds Meet ↗</a>`,pcs=it.pc&&it.pc.some(p=>p[2]);const c=[];
@@ -872,6 +873,7 @@ function setMedia(k){if(!media.length)return;mi=(k+media.length)%media.length;$(
 function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur+(cur==='list'&&sharedIds?'?ids='+sharedIds.join(','):''));document.title=viewTitle(cur);
   if(savedDirty){savedDirty=false;if(cur==='home'||cur==='now'||cur==='list'||(POOL[cur]&&F.saved)){show(cur,true);return}if(POOL[cur]){const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length}}
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+function navTips(){if(ovIdx<0||!ovList.length)return;const n=ovList[(ovIdx+1)%ovList.length],pv=ovList[(ovIdx-1+ovList.length)%ovList.length];$('#ovnext').title='Next: '+n.en;$('#ovprev').title='Previous: '+pv.en}
 function step(d){if(ovIdx<0||!ovList.length)return;ovIdx=(ovIdx+d+ovList.length)%ovList.length;openItem(ovList[ovIdx].id)}
 function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id===id);if(!b)return;
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
@@ -966,10 +968,11 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on')||!$('#sp').hidden)return;
   const fs=$('#stage.full');
   if(fs){if(e.key==='Escape')fs.classList.remove('full');else if(e.key==='ArrowRight')setMedia(mi+1);else if(e.key==='ArrowLeft')setMedia(mi-1);return}
+  if(e.key==='Tab'){const f=[...$('#ov').querySelectorAll('button,a[href],video[controls],[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}return}
   if(!e.target.closest('input,textarea,select')&&!e.ctrlKey&&!e.metaKey){if(e.key==='s'){const sv=$('#save');if(sv){sv.click();return}}if(e.key==='f'){const fb=$('.stage .sfull');if(fb){fb.click();return}}}
   if(e.key==='Escape')closeOv();else if(e.key==='ArrowRight'&&!e.target.closest('input,video'))step(1);else if(e.key==='ArrowLeft'&&!e.target.closest('input,video'))step(-1)});
-let tx=null;$('#ov').addEventListener('touchstart',e=>{if(e.target.closest('.thumbs,video'))return;tx=e.touches[0].clientX},{passive:true});
-$('#ov').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)step(dx<0?1:-1)});
+let tx=null,ty=0,onStage=false;$('#ov').addEventListener('touchstart',e=>{if(e.target.closest('.thumbs,video,.pieces,.pgsw'))return;tx=e.touches[0].clientX;ty=e.touches[0].clientY;onStage=!!e.target.closest('#stage')},{passive:true});
+$('#ov').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)<60||Math.abs(dy)>Math.abs(dx))return;if(onStage&&media.length>1&&!$('#stage .pzimg')){setMedia(mi+(dx<0?1:-1));return}step(dx<0?1:-1)});
 $('#menu').addEventListener('click',()=>{const o=$('#links').classList.toggle('open');$('#menu').setAttribute('aria-expanded',o)});
 window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY>40);$('#totop').classList.toggle('on',scrollY>900)},{passive:true});
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
@@ -977,7 +980,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201t',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201u',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
