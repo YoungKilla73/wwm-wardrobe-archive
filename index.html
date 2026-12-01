@@ -576,6 +576,8 @@ const canStore=(()=>{try{localStorage.setItem('wwa-t','1');localStorage.removeIt
 function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);savedDirty=true;navCount()}
 function navCount(){const n=$('#navn');if(n)n.textContent=saved.size||'';const t=$('#tbn');if(t)t.textContent=saved.size||''}
 let recent=store.get('recent',[]);
+let NOWL={live:[],next:[]};
+function nowText(){const ts=x=>Math.floor(x/1000),L=NOWL.live.filter(i=>Date.parse(i.av.e)>Date.now()).slice(0,12),N=NOWL.next.slice(0,8),o=['**Where Winds Meet: what\'s on global right now**',''];if(L.length){o.push('__Available now, leaving soonest first__');L.forEach(i=>{const e=ts(Date.parse(i.av.e));o.push(`• **${i.en}** (${i.ty||i.k}) ends <t:${e}:d>, <t:${e}:R>`)})}if(N.length){o.push('','__Coming next__');N.forEach(i=>{const s0=i.av&&i.av.s?Date.parse(i.av.s):NaN;o.push(`• **${i.en}** (${i.k})${isNaN(s0)?(i.gd?' around '+fd(i.gd):''):` starts <t:${ts(s0)}:d>`}`)})}o.push('',`More, with pictures: <${location.origin}${location.pathname}#now>`);let t=o.join('\n');if(t.length>1990)t=t.slice(0,1985)+'…';return t}
 let fresh=store.get('fresh',{ids:[],t:0});
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,16);store.set('recent',recent)}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
@@ -840,11 +842,13 @@ function vNow(){
   const next=items.filter(i=>A(i).k==='coming'&&(i.st==='soon'||(i.av&&i.av.s&&Date.parse(i.av.s)>now))).sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
   const gone=items.filter(i=>i.st==='global'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)<=now&&now-Date.parse(i.av.e)<45*864e5).sort((a,b)=>b.av.e.localeCompare(a.av.e));
   const perm=items.filter(i=>i.st==='global'&&i.ty==='Gacha'&&A(i).k==='now'&&!(i.av&&i.av.e)).length;
+  NOWL={live:[...bp,...gacha,...lim].sort(bySoon),next};
   const bph=items.filter(i=>i.ty==='Battle Pass'&&i.st==='global'&&i.gd).sort((a,b)=>b.gd.localeCompare(a.gd));
   const nc=i=>{const e=i.av&&i.av.e&&!i.av.est?Date.parse(i.av.e):0,cd=e&&e>now&&e-now<7*864e5;return `<div class="nc">${card(i)}<div class="ncap">${cd?`<span class="cdn" data-end="${e}"></span>`:''}${esc(A(i).d)}</div></div>`};
   const sec=(t,l,note,empty)=>`<div class="nsec"><div class="rowhead"><h3>${t}</h3></div>${note?`<p class="muted">${note}</p>`:''}${l.length?`<div class="ngrid">${l.map(nc).join('')}</div>`:`<p class="muted">${empty}</p>`}</div>`;
   return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Now on global <span class="brush">今</span></h2>
    <p class="lead">What you can get on the global server right now and when it leaves. End times are in your own time zone and update by themselves.</p>
+   <p><button class="act" id="ndisc" type="button" title="Copies a short list with Discord timestamps that show in everyone's own time zone">📋 Copy summary for Discord</button></p>
    ${(()=>{const rows=[];const st=i=>Date.parse(i.av.s||((i.gd||'')+'T05:00:00+08:00'));
      [...bp,...gacha,...lim].forEach(i=>{const s0=st(i);rows.push({it:i,s:isNaN(s0)?now-30*864e5:s0,e:Date.parse(i.av.e)})});
      next.filter(i=>i.av&&i.av.s&&i.av.e).forEach(i=>rows.push({it:i,s:Date.parse(i.av.s),e:Date.parse(i.av.e),coming:1}));
@@ -1044,6 +1048,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#lshare')){const b=e.target.closest('#lshare'),url=location.origin+location.pathname+'#list?ids='+[...saved].join(',');
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM Archive list',url}).catch(()=>{});return}
     copyText(url).then(()=>{b.textContent='✓ Link copied';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='🔗 Copy share link';b.classList.remove('ok')}},2200));return}
+  if(e.target.closest('#ndisc')){const b=e.target.closest('#ndisc');copyText(nowText()).then(()=>{b.textContent='✓ Copied, paste it in Discord';b.classList.add('ok')},()=>{b.textContent='Could not copy'});return}
   if(e.target.closest('#ltext')){const b=e.target.closest('#ltext');copyText(listText(list)).then(()=>{b.textContent='✓ Copied — paste it anywhere';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='📋 Copy as text';b.classList.remove('ok')}},2400));return}
   if(e.target.closest('#lclear')){const b=e.target.closest('#lclear');if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=`Tap again to remove all ${saved.size}`;setTimeout(()=>{if(b.isConnected){b.classList.remove('warn');b.textContent='Clear list'}},3500);return}
     saved.clear();store.set('saved',[]);navCount();show('list');return}
