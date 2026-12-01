@@ -348,6 +348,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.thumbs .pl.rl{background:#1d2230e6;color:#cfd6e6}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold);color:#1d1609;padding:10px 16px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
 #view:focus{outline:none}
 .urg{background:linear-gradient(90deg,#5c1b16,#3a1410);border-top:1px solid #a8352c;border-bottom:1px solid #a8352c}
@@ -519,7 +520,7 @@ function avBadge(it){if(it.st!=='global')return '';const a=avState(it);if(a.k===
   return `<span class="av ${cls}"${a.est&&t!=='Available'?' title="Estimated end date"':''}>${esc(t)}</span>`}
 let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
-const F=Object.assign({av:'all',ty:'all',saved:false,xk:'all',rf:false,fo:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
+const F=Object.assign({av:'all',ty:'all',saved:false,xk:'all',rf:false,fo:'all',nw:false},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
 const saved=new Set(store.get('saved',[]));let savedDirty=false;
 const canStore=(()=>{try{localStorage.setItem('wwa-t','1');localStorage.removeItem('wwa-t');return true}catch(e){return false}})();
@@ -528,7 +529,7 @@ function navCount(){const n=$('#navn');if(n)n.textContent=saved.size||'';const t
 let recent=store.get('recent',[]);
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,16);store.set('recent',recent)}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
-function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(kind==='extras'&&F.xk==='Effect'&&F.fo!=='all')n++;if(F.vid)n++;if(kind==='weapons'&&F.rf)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
+function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(kind==='extras'&&F.xk==='Effect'&&F.fo!=='all')n++;if(F.vid)n++;if(F.nw)n++;if(kind==='weapons'&&F.rf)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
 function updFilterUI(){const n=activeFilters(cur);const c=$('#fcount');if(c)c.textContent=n?`(${n})`:'';const b=$('#fclear');if(b)b.hidden=!n}
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
@@ -538,7 +539,7 @@ function hydrate(){document.querySelectorAll('.ph>img').forEach(i=>{if(i.complet
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:''].filter(Boolean);const ps=priceShort(it);
-  const rd=it.st==='global'?it.gd:(it.st==='cn'?it.cd:''),age=rd?(Date.now()-Date.parse(rd+'T05:00:00+08:00'))/864e5:99,nw=age>=0&&age<14;
+  const nw=isNew(it);
   return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
@@ -644,7 +645,7 @@ function toolbar(kind){
   return `<div class="tools"><div class="wrap">
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search name, price, how to get…" value="${esc(F.q)}" aria-label="Search">
    <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="end">Leaving soonest</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
-   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip hide-s" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
+   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button><button class="chip" id="nwonly" aria-pressed="${F.nw}" title="Released in the last 14 days">✦ New<span class="n">${cnt(isNew)}</span></button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip hide-s" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
    <div class="frows">
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
@@ -672,6 +673,7 @@ function homeSearch(raw,box){box=box||$('#hres');if(!box)return;const q=raw.trim
   box.innerHTML=hit.slice(0,8).map(i=>`<button type="button" data-hit="${esc(i.id)}">${i.th!==undefined?`<img src="th/${esc(i.id)}.webp" alt="" loading="lazy">`:`<span class="noimg">${esc((i.cn||'').slice(0,1))}</span>`}<span><b>${esc(i.en)}</b><small>${esc(i.cn||'')} · ${esc(i.k==='Weapon skin'?(i.sub||'Weapon skin'):i.k==='Effect'?(i.sub||'VFX'):i.k)} · ${esc(priceShort(i))}</small></span>${stBadge(i)}</button>`).join('')+
    (hit.length>8||pages.length>1?`<a class="all" href="#${pages[0][0]}?q=${encodeURIComponent(raw.trim())}">${hit.length} results: ${pages.map(([k,n])=>`${n} in ${TITLES[k]}`).join(' · ')} →</a>`:'');
 }
+function isNew(i){const rd=i.st==='global'?i.gd:(i.st==='cn'?i.cd:'');if(!rd)return false;const age=(Date.now()-Date.parse(rd+'T05:00:00+08:00'))/864e5;return age>=0&&age<14}
 function qMatch(i,q){return (i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q)}
 function emptyHTML(kind){
   if(F.saved&&!saved.size)return 'You have not saved anything yet. Open an item and tap ♡ Save.';
@@ -693,6 +695,7 @@ function filtered(kind){
   if(kind==='extras'&&F.xk!=='all')p=p.filter(i=>i.k===F.xk);
   if(kind==='extras'&&F.xk==='Effect'&&F.fo&&F.fo!=='all')p=p.filter(i=>i.for===F.fo);
   if(F.vid)p=p.filter(i=>i.vid&&i.vid.length);
+  if(F.nw)p=p.filter(isNew);
   if(kind==='weapons'&&F.rf)p=p.filter(i=>i.rf&&(i.rf.t.length||i.rf.v.length));
   if(F.saved)p=p.filter(i=>saved.has(i.id));
   if(F.sort==='az')p.sort((a,b)=>a.en.localeCompare(b.en));
@@ -789,7 +792,7 @@ function vTimeline(){return `<section class="band" style="padding-top:96px"><div
 let ovList=[],ovIdx=-1,media=[],mi=0,lastFocus=null,curIt=null,loadingMedia=false;
 function mediaOf(it){const m=[];
   if(it.direct){(it.img||[]).forEach(i=>m.push({t:'img',src:i[0],w:i[1],h:i[2]}));return m}
-  (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1]}));
+  (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1],r:it.rc==='wgm'||(it.ri!=null&&k>=it.ri)}));
   const v=m.filter(x=>x.t==='video'),a=m.filter(x=>x.t==='anim'),im=m.filter(x=>x.t==='img');return im.length?[im[0],...v,...a,...im.slice(1)]:[...v,...a]}
 let pg=store.get('pg','f');
 let csz=store.get('csz','m');function applyCsz(){document.body.classList.toggle('cs-s',csz==='s');document.body.classList.toggle('cs-l',csz==='l')}applyCsz();
@@ -819,7 +822,7 @@ function stageHTML(it){
   if(m.t==='anim')return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" autoplay muted loop playsinline></video>${fsb}`;
   return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" controls playsinline preload="metadata"></video>`;
 }
-function thumbsHTML(){if(media.length<2)return'';return `<div class="thumbs" role="list">${media.map((m,k)=>`<button data-mi="${k}" aria-current="${k===mi}" aria-label="${m.t==='img'?'Picture':'Clip'} ${k+1}"><img loading="lazy" src="${esc(m.t==='img'?m.src:m.poster)}" alt="">${m.t!=='img'?`<span class="pl">▶ ${m.t==='video'?'Video':'Clip'}</span>`:''}</button>`).join('')}</div>`}
+function thumbsHTML(){if(media.length<2)return'';return `<div class="thumbs" role="list">${media.map((m,k)=>`<button data-mi="${k}" aria-current="${k===mi}" aria-label="${m.t==='img'?'Picture':'Clip'} ${k+1}"><img loading="lazy" src="${esc(m.t==='img'?m.src:m.poster)}" alt="">${m.t!=='img'?`<span class="pl">▶ ${m.t==='video'?'Video':'Clip'}</span>`:(m.r&&curIt&&curIt.rc!=='wgm'?'<span class="pl rl">Render</span>':'')}</button>`).join('')}</div>`}
 function linksHTML(it){
   const L=it.lk||{},a=[];
   (L.gl||[]).forEach(f=>a.push(`<a href="https://www.wherewindsmeetgame.com/news/official/${esc(f)}">Official global post ↗</a>`));
@@ -915,8 +918,8 @@ function show(v,keep){
   hydrate();tickCd();
   $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
 }
-function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','fo','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';if(u.has('rf'))F.rf=u.get('rf')!=='0';save()}
-function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['ty','all'],['sort','new']].forEach(([k,d])=>{if(F[k]!==d)u.set(k,F[k])});if(cur==='weapons'&&F.wt!=='all')u.set('wt',F.wt);if(cur==='extras'&&F.xk!=='all')u.set('xk',F.xk);if(cur==='extras'&&F.xk==='Effect'&&F.fo!=='all')u.set('fo',F.fo);if(F.vid)u.set('vid','1');if(cur==='weapons'&&F.rf)u.set('rf','1');if(F.q.trim())u.set('q',F.q.trim());const q=u.toString().replace(/\+/g,'%20');return location.origin+location.pathname+'#'+cur+(q?'?'+q:'')}
+function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,nw:false,rf:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','fo','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';if(u.has('rf'))F.rf=u.get('rf')!=='0';if(u.has('new'))F.nw=u.get('new')!=='0';save()}
+function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['ty','all'],['sort','new']].forEach(([k,d])=>{if(F[k]!==d)u.set(k,F[k])});if(cur==='weapons'&&F.wt!=='all')u.set('wt',F.wt);if(cur==='extras'&&F.xk!=='all')u.set('xk',F.xk);if(cur==='extras'&&F.xk==='Effect'&&F.fo!=='all')u.set('fo',F.fo);if(F.vid)u.set('vid','1');if(cur==='weapons'&&F.rf)u.set('rf','1');if(F.nw)u.set('new','1');if(F.q.trim())u.set('q',F.q.trim());const q=u.toString().replace(/\+/g,'%20');return location.origin+location.pathname+'#'+cur+(q?'?'+q:'')}
 function route(){
   const raw=(location.hash||'#home').slice(1),qi=raw.indexOf('?'),h=decodeURIComponent(qi<0?raw:raw.slice(0,qi));
   if(qi>=0&&POOL[h])applyParams(raw.slice(qi+1));
@@ -942,8 +945,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
   if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
   if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
-  if(e.target.closest('#fkeepq')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false});save();show(cur,true);return}
-  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false,q:''});save();show(cur,true);return}
+  if(e.target.closest('#fkeepq')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,nw:false,rf:false,saved:false});save();show(cur,true);return}
+  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,nw:false,rf:false,saved:false,q:''});save();show(cur,true);return}
   if(e.target.closest('#lshare')){const b=e.target.closest('#lshare'),url=location.origin+location.pathname+'#list?ids='+[...saved].join(',');
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM Archive list',url}).catch(()=>{});return}
     copyText(url).then(()=>{b.textContent='✓ Link copied';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='🔗 Copy share link';b.classList.remove('ok')}},2200));return}
@@ -960,6 +963,7 @@ document.addEventListener('click',e=>{
   const hb=e.target.closest('[data-hit]');if(hb){closeSearch();openItem(hb.dataset.hit);return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
   const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;if(ch.dataset.f==='xk')F.fo='all';save();if(cur==='cn'||ch.dataset.f==='xk'){show(cur,true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
+  if(e.target.closest('#nwonly')){F.nw=!F.nw;save();$('#nwonly').setAttribute('aria-pressed',F.nw);renderGrid(cur);return}
   if(e.target.closest('#vidonly')){F.vid=!F.vid;save();$('#vidonly').setAttribute('aria-pressed',F.vid);renderGrid(cur);return}
   if(e.target.closest('#rfonly')){F.rf=!F.rf;save();$('#rfonly').setAttribute('aria-pressed',F.rf);renderGrid(cur);return}
   if(e.target.closest('#morebtn')){more();return}
@@ -1002,7 +1006,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201x',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201y',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
