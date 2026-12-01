@@ -338,8 +338,9 @@ let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
 const F=Object.assign({av:'all',ty:'all',saved:false},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
-const saved=new Set(store.get('saved',[]));
-function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved])}
+const saved=new Set(store.get('saved',[]));let savedDirty=false;
+const canStore=(()=>{try{localStorage.setItem('wwa-t','1');localStorage.removeItem('wwa-t');return true}catch(e){return false}})();
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);savedDirty=true}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
 function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(F.vid)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
 function updFilterUI(){const n=activeFilters(cur);const c=$('#fcount');if(c)c.textContent=n?`(${n})`:'';const b=$('#fclear');if(b)b.hidden=!n}
@@ -518,7 +519,7 @@ function openItem(id,push){
   $('#ovin').innerHTML=`<div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
-   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button></div>
+   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button>${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
     <div><dt>Availability</dt><dd>${(()=>{const a=avState(it);return `<span class="avline"><span class="av av-${a.k==='now'?(a.soon?'soon':'now'):(a.k==='gone'?'gone':'soon')}">${esc(a.t)}</span>${esc(a.d)}</span>${a.r?`<span class="avwhy">${esc(a.r)}</span>`:''}`})()}</dd></div>
@@ -541,7 +542,9 @@ function openItem(id,push){
   if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 function setMedia(k){if(!media.length)return;mi=(k+media.length)%media.length;$('#stage').innerHTML=stageHTML(curIt);document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===mi))}
-function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur);document.title=viewTitle(cur);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur);document.title=viewTitle(cur);
+  if(savedDirty){savedDirty=false;if(cur==='home'||((cur==='wardrobe'||cur==='weapons')&&F.saved)){show(cur,true);return}if(cur==='wardrobe'||cur==='weapons'){const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>(cur==='weapons'?i.k==='Weapon skin':OUTFIT.has(i.k))&&saved.has(i.id)).length}}
+  if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 function step(d){if(ovIdx<0||!ovList.length)return;ovIdx=(ovIdx+d+ovList.length)%ovList.length;openItem(ovList[ovIdx].id)}
 function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id===id);if(!b)return;
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
