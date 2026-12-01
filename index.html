@@ -293,7 +293,7 @@ const thObs='IntersectionObserver' in window?new IntersectionObserver(es=>{es.fo
 function loadTh(img){const it=byId[img.dataset.th];if(it&&it.th!==undefined){img.onerror=()=>{img.removeAttribute('data-th');img.removeAttribute('src')};img.src=`th/${it.id}.webp`}}
 function hydrate(){document.querySelectorAll('img[data-th]:not([src])').forEach(i=>{if(i.dataset.obs)return;i.dataset.obs=1;thObs?thObs.observe(i):loadTh(i)})}
 function card(it){
-  const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
+  const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':it.k),it.src&&it.src!=='Other'?it.src:''].filter(Boolean);
   return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span><span class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
