@@ -88,6 +88,14 @@ footer a{color:var(--gold2)}
 .avline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .avline .av{position:static}
 .avwhy{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
+.ftog{display:none}
+.fclear{border-style:dashed}
+.frows{margin-top:8px}
+@media(max-width:760px){.ftog{display:inline-flex;align-items:center}.frows{display:none}.tools.open .frows{display:block}.tools{padding:8px 0}}
+.sv{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;background:#000b;border:1px solid #e98fb0;color:#ff9fc2;display:grid;place-items:center;font-size:14px;line-height:1}
+.act.saved{border-color:#e98fb0;color:#ffd0e0}
+.sim{grid-column:1/-1;border-top:1px solid var(--line);padding-top:18px;margin-top:6px}
+.sim h3{font:600 17px Cinzel,serif;color:var(--gold);letter-spacing:.06em;margin:0 0 12px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--gold);background:linear-gradient(#b8892e,#8c6424);color:#fff6df;text-decoration:none;font:600 15px Cinzel,serif;letter-spacing:.08em;cursor:pointer}
 .btn:before,.btn:after{content:"◆";font-size:8px;color:#ffe6a6}
@@ -328,8 +336,13 @@ function elegHTML(it){
 function avBadge(it){if(it.st!=='global')return '';const a=avState(it);const cls=a.k==='gone'?'av-gone':(a.soon?'av-soon':'av-now');const t=a.k==='gone'?'Gone':(a.soon?'Ends '+ld(it.av.e).replace(/, \d{4}$/,''):'Available');return `<span class="av ${cls}">${esc(t)}</span>`}
 let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
-const F=Object.assign({av:'all',ty:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
+const F=Object.assign({av:'all',ty:'all',saved:false},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
+const saved=new Set(store.get('saved',[]));
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved])}
+function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
+function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(F.vid)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
+function updFilterUI(){const n=activeFilters(cur);const c=$('#fcount');if(c)c.textContent=n?`(${n})`:'';const b=$('#fclear');if(b)b.hidden=!n}
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
 const thObs='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;thObs.unobserve(en.target);loadTh(en.target)})},{rootMargin:'500px 300px'}):null;
@@ -338,7 +351,7 @@ function hydrate(){document.querySelectorAll('img[data-th]:not([src])').forEach(
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':it.k)].filter(Boolean);const ps=priceShort(it);
-  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${it.el.t.toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
+  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${it.el.t.toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
@@ -357,6 +370,7 @@ function vHome(){
   <div class="stats"><div><b>${out.length}</b><span>outfits</span></div><div><b>${w.length}</b><span>weapon skins</span></div><div><b>${cn.length}</b><span>items only on CN</span></div><div><b>${vids}</b><span>official clips</span></div></div>
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Dated for global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
+   ${saved.size?`<div class="rowhead"><h3>Your saved items ♥</h3><div class="railnav"><button data-rail="rs" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rs" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rs">${items.filter(i=>saved.has(i.id)).map(card).join('')}</div>`:''}
    ${leaving.length?`<div class="rowhead"><h3>Leaving global soon</h3><div class="railnav"><button data-rail="r0" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r0" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="r0">${leaving.map(card).join('')}</div>`:''}
    <div class="rowhead"><h3>Newest on the Chinese server</h3><div class="railnav"><button data-rail="r1" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r1" data-d="1" aria-label="Scroll right">›</button></div></div>
    <div class="rail" id="r1">${latestCN.map(card).join('')}</div>
@@ -382,13 +396,15 @@ function toolbar(kind){
   const srcs=['all','Draw','Shop','Battle Pass','Event','Free'].filter(s=>s==='all'||cnt(i=>i.src===s));
   const wts=[...new Set(pool.map(i=>i.sub).filter(Boolean))].sort();
   return `<div class="tools"><div class="wrap">
-   <div class="trow"><input class="search" id="q" type="search" placeholder="Search English or Chinese name…" value="${esc(F.q)}" aria-label="Search">
-   <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="el">Most elegance</option></select>
-   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button></div>
+   <div class="trow"><input class="search" id="q" type="search" placeholder="Search name, price, how to get…" value="${esc(F.q)}" aria-label="Search">
+   <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
+   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button><button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
+   <div class="frows">
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Type</span>${['all',...TYPES].filter(s=>s==='all'||cnt(i=>i.ty===s)).map(s=>`<button class="chip" data-f="ty" data-v="${s}" aria-pressed="${F.ty===s}">${s==='all'?'Any':s}<span class="n">${s==='all'?pool.length:cnt(i=>i.ty===s)}</span></button>`).join('')}</div>
    ${kind==='weapons'?`<div class="trow chips-scroll"><span class="lbl">Weapon</span>${['all',...wts].map(s=>`<button class="chip" data-f="wt" data-v="${esc(s)}" aria-pressed="${F.wt===s}">${s==='all'?'All':esc(s)}</button>`).join('')}</div>`:''}
+   </div>
   </div></div>`;
 }
 function vCatalog(kind){
@@ -399,22 +415,24 @@ function vCatalog(kind){
 function filtered(kind){
   let p=items.filter(kind==='wardrobe'?i=>OUTFIT.has(i.k):i=>i.k==='Weapon skin');
   const q=F.q.trim().toLowerCase();
-  if(q)p=p.filter(i=>(i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')).toLowerCase().includes(q));
+  if(q)p=p.filter(i=>(i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')).toLowerCase().includes(q));
   if(F.av!=='all')p=p.filter(i=>avState(i).k===F.av);
   if(F.st!=='all')p=p.filter(i=>i.st===F.st);
   if(F.ty!=='all')p=p.filter(i=>i.ty===F.ty);
   if(kind==='weapons'&&F.wt!=='all')p=p.filter(i=>i.sub===F.wt);
   if(F.vid)p=p.filter(i=>i.vid&&i.vid.length);
+  if(F.saved)p=p.filter(i=>saved.has(i.id));
   if(F.sort==='az')p.sort((a,b)=>a.en.localeCompare(b.en));
   else if(F.sort==='el')p.sort((a,b)=>((b.el&&b.el.t)||-1)-((a.el&&a.el.t)||-1));
+  else if(F.sort==='cheap'||F.sort==='dear'){const d=F.sort==='dear'?-1:1;p.sort((a,b)=>{const x=ebPrice(a),y=ebPrice(b);if(x===null&&y===null)return 0;if(x===null)return 1;if(y===null)return -1;return d*(x-y)})}
   else p.sort((a,b)=>{const c=sortDate(b).localeCompare(sortDate(a));return F.sort==='old'?-c:c});
-  if(F.sort!=='az'&&F.sort!=='el'){const nd=p.filter(i=>!sortDate(i));p=p.filter(i=>sortDate(i)).concat(nd)}
+  if(['new','old'].includes(F.sort)){const nd=p.filter(i=>!sortDate(i));p=p.filter(i=>sortDate(i)).concat(nd)}
   return p;
 }
 function renderGrid(kind){
-  list=filtered(kind);shown=0;$('#grid').innerHTML='';
+  list=filtered(kind);shown=0;$('#grid').innerHTML='';updFilterUI();
   $('#count').textContent=`${list.length} of ${items.filter(kind==='wardrobe'?i=>OUTFIT.has(i.k):i=>i.k==='Weapon skin').length} shown`;
-  if(!list.length){$('#grid').innerHTML='<div class="empty">Nothing matches these filters.</div>';$('#more').innerHTML='';return}
+  if(!list.length){$('#grid').innerHTML=`<div class="empty">${F.saved&&!saved.size?'You have not saved anything yet. Open an item and tap ♡ Save.':'Nothing matches these filters.'}</div>`;$('#more').innerHTML='';return}
   more();
 }
 function more(){
@@ -479,6 +497,15 @@ function linksHTML(it){
   if(it.cn)a.push(`<a href="https://search.bilibili.com/all?keyword=${bq}">Find videos on Bilibili ↗</a>`);
   return a.join('');
 }
+function seriesOf(it){const m=it.en.match(/^([^:]+):/);return m?m[1].trim():null}
+function simHTML(it){
+  const ser=seriesOf(it),grp=i=>OUTFIT.has(i.k)?'o':i.k;
+  let p=ser?items.filter(i=>i.id!==it.id&&seriesOf(i)===ser):[];
+  let title=ser?`More from the ${ser} series`:'More like this';
+  if(p.length<4){const ex=new Set(p.map(i=>i.id));const near=items.filter(i=>i.id!==it.id&&!ex.has(i.id)&&grp(i)===grp(it)&&i.ty===it.ty&&(i.th!==undefined)).sort((a,b)=>Math.abs(Date.parse(sortDate(a)||0)-Date.parse(sortDate(it)||0))-Math.abs(Date.parse(sortDate(b)||0)-Date.parse(sortDate(it)||0)));p=p.concat(near).slice(0,12)}
+  if(!p.length)return '';
+  return `<div class="sim"><h3>${esc(title)}</h3><div class="rail">${p.slice(0,12).map(card).join('')}</div></div>`;
+}
 function howText(it){const s=it.src&&it.src!=='Other'?it.src:'',h=it.how||'';if(!h)return s||'Not listed';if(!s||h.toLowerCase().includes(s.toLowerCase())||(s==='Shop'&&/shop|purchase|echo beads/i.test(h)))return h;return s+' — '+h}
 function openItem(id,push){
   const it=byId[id];if(!it)return;
@@ -491,7 +518,7 @@ function openItem(id,push){
   $('#ovin').innerHTML=`<div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
-   <div class="acts"><button class="act" id="share" type="button">⤴ Share this item</button></div>
+   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button></div>
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
     <div><dt>Availability</dt><dd>${(()=>{const a=avState(it);return `<span class="avline"><span class="av av-${a.k==='now'?(a.soon?'soon':'now'):(a.k==='gone'?'gone':'soon')}">${esc(a.t)}</span>${esc(a.d)}</span>${a.r?`<span class="avwhy">${esc(a.r)}</span>`:''}`})()}</dd></div>
@@ -505,7 +532,7 @@ function openItem(id,push){
     ${it.var?`<div><dt>Variants</dt><dd>${it.var} versions of this set exist in the game files (for example a separate top-and-bottom version).</dd></div>`:''}
    </dl>
    ${it.nt?`<p class="note">${esc(it.nt)}</p>`:''}
-   <div class="lk">${linksHTML(it)}</div></div>`;
+   <div class="lk">${linksHTML(it)}</div></div>${simHTML(it)}`;
   document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
   $('#vcap').textContent=media.some(m=>m.t!=='img')?'Clips are official showcase videos and animations, shortened and re-encoded for size.':'';
@@ -545,6 +572,11 @@ function shareItem(it,btn){const url=itemURL(it),title=`${it.en} · WWM Archive`
   copyText(url).then(()=>{btn.textContent='✓ Link copied';btn.classList.add('ok')},()=>{btn.textContent='Copy failed — use the address bar';}).finally(()=>setTimeout(()=>{if(btn.isConnected){btn.textContent='⤴ Share this item';btn.classList.remove('ok')}},2200))}
 document.addEventListener('click',e=>{
   const sh=e.target.closest('#share');if(sh&&curIt){shareItem(curIt,sh);return}
+  const sv=e.target.closest('#save');if(sv&&curIt){toggleSave(curIt.id);const on=saved.has(curIt.id);sv.textContent=on?'♥ Saved':'♡ Save';sv.classList.toggle('saved',on);sv.setAttribute('aria-pressed',on);document.querySelectorAll(`.card[data-id="${curIt.id}"] .ph`).forEach(ph=>{const h=ph.querySelector('.sv');if(on&&!h)ph.insertAdjacentHTML('beforeend','<span class="sv" aria-label="Saved">♥</span>');if(!on&&h)h.remove()});const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>(cur==='weapons'?i.k==='Weapon skin':OUTFIT.has(i.k))&&saved.has(i.id)).length;return}
+  if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
+  if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
+  if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
+  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',vid:false,saved:false,q:''});save();show(cur,true);return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
   const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;save();if(cur==='cn'){show('cn',true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
   if(e.target.closest('#vidonly')){F.vid=!F.vid;save();$('#vidonly').setAttribute('aria-pressed',F.vid);renderGrid(cur);return}
@@ -556,6 +588,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('input',e=>{if(e.target.id==='q'){F.q=e.target.value;save();clearTimeout(window._qt);window._qt=setTimeout(()=>renderGrid(cur),150)}});
 document.addEventListener('change',e=>{if(e.target.id==='sort'){F.sort=e.target.value;save();renderGrid(cur)}});
 $('#ovclose').addEventListener('click',closeOv);$('#ovprev').addEventListener('click',()=>step(-1));$('#ovnext').addEventListener('click',()=>step(1));
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!$('#ov').classList.contains('on')&&!e.target.closest('input,textarea,select')){const q=$('#q');if(q){e.preventDefault();q.focus();q.select()}}});
 document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on'))return;
   if(e.key==='Escape')closeOv();else if(e.key==='ArrowRight'&&!e.target.closest('input,video'))step(1);else if(e.key==='ArrowLeft'&&!e.target.closest('input,video'))step(-1)});
 let tx=null;$('#ov').addEventListener('touchstart',e=>{if(e.target.closest('.thumbs,video'))return;tx=e.touches[0].clientX},{passive:true});
@@ -565,7 +598,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261130d',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261130e',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
