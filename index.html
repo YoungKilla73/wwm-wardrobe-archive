@@ -532,7 +532,7 @@ function priceLong(it){
   return '<span class="muted2">Price not listed yet.</span>';
 }
 function elegHTML(it){
-  const e=it.el;if(!e)return '<span class="muted2">Not listed yet. Elegance values come from Game8 and only cover released global outfits so far.</span>';
+  const e=it.el;if(!e)return OUTFIT.has(it.k)?'<span class="muted2">Not listed yet <span class="avwhy" style="display:inline">(values come from Game8, which covers released global outfits)</span></span>':'<span class="muted2">—</span>';
   return `${e.t?`<b>${e.t.toLocaleString()}</b> total`:`<b>${e.s.toLocaleString()}</b> from the listed pieces (Game8 gives no set total)`}${e.r?` · ${esc(e.r)}`:''}${e.p&&e.p.length?`<div class="elp">${e.p.map(x=>`<span>${esc(x[0])} · ${Number(x[1]).toLocaleString()}</span>`).join('')}</div>`:''}`;
 }
 function avBadge(it){if(it.st!=='global')return '';const a=avState(it);if(a.k==='gone')return '<span class="av av-gone">Gone</span>';
