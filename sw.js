@@ -1,0 +1,56 @@
+/* WWM Archive service worker: fresh pages and data when online, cached copies offline, fast repeat image loads. */
+const PAGES = 'wwa-pages-v1', IMGS = 'wwa-img-v1', FONTS = 'wwa-fonts-v1';
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'img/favicon.png', 'img/hero_main.webp'];
+const MAX_IMGS = 700;
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(PAGES).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  const keep = [PAGES, IMGS, FONTS];
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !keep.includes(k)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+
+async function trim(cache, max) {
+  const keys = await cache.keys();
+  for (let i = 0; i < keys.length - max; i++) await cache.delete(keys[i]);
+}
+async function networkFirst(req, key) {
+  const cache = await caches.open(PAGES);
+  try {
+    const res = await fetch(req);
+    if (res.ok) cache.put(key || req, res.clone());
+    return res;
+  } catch (err) {
+    const hit = await cache.match(key || req, { ignoreSearch: true });
+    if (hit) return hit;
+    if (req.mode === 'navigate') { const home = await cache.match('index.html'); if (home) return home; }
+    throw err;
+  }
+}
+async function staleWhileRevalidate(req, name, max) {
+  const cache = await caches.open(name);
+  const hit = await cache.match(req);
+  const net = fetch(req).then(res => {
+    if (res.ok || res.type === 'opaque') { cache.put(req, res.clone()).then(() => max && trim(cache, max)); }
+    return res;
+  }).catch(() => hit);
+  return hit || net;
+}
+
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin === location.origin) {
+    const p = url.pathname;
+    if (/\/(v|i)\//.test(p) || p.endsWith('/sw.js')) return;                // videos, share pages: straight to network
+    if (req.mode === 'navigate' || p.endsWith('/') || p.endsWith('index.html')) { e.respondWith(networkFirst(req, 'index.html')); return; }
+    if (p.endsWith('data.json')) { e.respondWith(networkFirst(req, 'data.json')); return; }
+    if (/\/(th|g|p|r|img|og)\//.test(p)) { e.respondWith(staleWhileRevalidate(req, IMGS, MAX_IMGS)); return; }
+    return;
+  }
+  if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
+    e.respondWith(staleWhileRevalidate(req, FONTS, 40));
+  }
+});
