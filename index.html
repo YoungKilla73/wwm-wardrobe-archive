@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="img/hero_main.webp" fetchpriority="high">
 <meta name="apple-mobile-web-app-title" content="WWM Archive">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="WWM Archive">
@@ -345,6 +346,11 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.urg{background:linear-gradient(90deg,#5c1b16,#3a1410);border-top:1px solid #a8352c;border-bottom:1px solid #a8352c}
+.urg .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:10px;padding-bottom:10px}
+.urg b{font:600 13px Cinzel,serif;letter-spacing:.1em;color:#ffd7cf;text-transform:uppercase}
+.urg a{color:#fff3e6;text-decoration:none;font-size:15px}.urg a:hover{text-decoration:underline}
+.urg a span{font-size:12.5px;color:#ffb3a8;margin-left:4px}
 .lview{display:flex;gap:6px;margin:6px 0 4px}
 .lview button{min-height:36px;padding:0 14px;border:1px solid var(--line2);background:transparent;color:#d8d0c1;cursor:pointer;font-size:14px}
 .lview button[aria-pressed=true]{background:var(--gold);color:#1d1609;border-color:var(--gold)}
@@ -554,15 +560,16 @@ function vHome(){
   const latestGL=items.filter(i=>i.st==='global'&&i.gd&&(i.img||i.vid)).sort((a,b)=>b.gd.localeCompare(a.gd)).slice(0,14);
   const soon=items.filter(i=>i.st==='soon').sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
   const leaving=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&(Date.parse(i.av.e)-Date.now())<35*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));
-  return `<section class="hero"><img class="bg" src="img/hero_main.webp" alt=""><div class="in">
+  return `<section class="hero"><img class="bg" src="img/hero_main.webp" alt="" fetchpriority="high"><div class="in">
    <h1>The Wardrobe Archive</h1>
    <div class="sub">Where Winds Meet · <span>Global</span> &amp; <span>Chinese</span> server</div>
    <p class="lede">Every outfit and weapon skin in the game, with official art, showcase clips, what each set includes and how to get it — plus everything China has that global doesn't yet.</p>
    <div class="cta"><a class="btn red" href="#wardrobe">Browse wardrobe</a><a class="btn ghost" href="#cn">Coming from CN</a><a class="btn dc" href="#now">⏳ Now on global</a></div>
    <div class="fan">Made by <b>Leon</b> · unofficial fan archive · not affiliated with NetEase or Everstone Studio · checked ${fd(D.checked)}</div></div></section>
+  ${(()=>{const now=Date.now(),u=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<4*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));if(!u.length)return '';const left=i=>{const h=Math.max(1,Math.round((Date.parse(i.av.e)-now)/36e5));return h<48?`${h}h left`:`${Math.ceil(h/24)} days left`};return `<div class="urg" role="status"><div class="wrap"><b>⏳ Last chance</b>${u.map(i=>`<a href="#${esc(i.id)}">${esc(i.en)} <span>${left(i)}</span></a>`).join('')}</div></div>`})()}
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
   <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
-  <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?vid=1','Outfits with clips'],['#extras','Hairstyles &amp; companions']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
+  <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?sort=end','Leaving soonest'],['#wardrobe?vid=1','Outfits with clips'],['#extras?xk=Hairstyle','Hairstyles'],['#extras?xk=Effect','VFX'],['#weapons?rf=1','Reforge weapons']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
   ${spotHTML()}
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Coming to global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
@@ -980,7 +987,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201u',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201v',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
