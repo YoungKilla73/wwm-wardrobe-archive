@@ -348,6 +348,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.gcap{font-size:12.5px;color:#9fd3c7}
 .cncopy{display:block;background:none;border:0;padding:0;cursor:copy;text-align:left;position:relative}
 .cncopy[data-done]:after{content:"Copied";position:absolute;left:100%;top:50%;transform:translate(10px,-50%);font:600 12px "Noto Serif",serif;color:#1d1609;background:var(--gold);padding:2px 8px;white-space:nowrap}
 .stc{border:1px solid var(--line);background:var(--ink2);padding:18px 18px 14px;margin:18px 0}
@@ -754,7 +755,7 @@ function vCN(){
   <section class="band" style="padding-top:20px"><div class="wrap">
   <p class="lead muted">Newest first, grouped by the month each item launched in China. ${(()=>{lagHTML({cd:'2026-01-01',k:'Outfit set'});const L=LAG&&LAG.o;return L?`Recently, outfits have reached global about ${Math.round(L.md/30.4)} months after China (middle half ${Math.round(L.lo/30.4)}–${Math.round(L.hi/30.4)} months), and some now arrive within weeks. Each item shows our guess for its own window.`:'Global normally gets these several months later, but some now arrive within weeks.'})()} Names marked "our translation" are not official.</p>
   ${soon.length?`<div class="month">Coming to global</div><div class="grid">${soon.map(card).join('')}</div>`:''}
-  ${Object.keys(groups).sort().reverse().map(m=>`<div class="month">${m==='0000-00'?'Date not listed':fm(m)}</div><div class="grid">${groups[m].map(card).join('')}</div>`).join('')}
+  ${Object.keys(groups).sort().reverse().map(m=>`<div class="month">${m==='0000-00'?'Date not listed':fm(m)}</div><div class="grid">${groups[m].map(i=>{const g=i.st==='cn'?lagShort(i):'';return g?`<div class="nc">${card(i)}<div class="ncap gcap">Global guess: ${esc(g)}</div></div>`:card(i)}).join('')}</div>`).join('')}
   </div></section>`;
 }
 function feat(b,kind){
@@ -887,6 +888,8 @@ function lagHTML(it){if(!it.cd)return '';
   const kind=OUTFIT.has(it.k)?'outfits':it.k==='Weapon skin'?'weapon skins':it.k==='Effect'?'VFX':it.k.toLowerCase()+'s';
   const hi=c+L.hi*D;const tail=hi<now?' That window has passed, so it may be skipped or come later; nothing is announced yet.':'';
   return `<span class="avwhy">Our guess, not official: recent ${kind} reached global about ${mo(L.md)} months after China (middle half: ${mo(L.lo)}–${mo(L.hi)} months, from ${L.n} items). That points to roughly ${f(c+L.lo*D)} – ${f(hi)}.${tail}</span>`}
+function lagShort(it){if(!it.cd)return '';lagHTML(it);const g=OUTFIT.has(it.k)?'o':it.k,L=LAG&&LAG[g];if(!L)return '';const D=864e5,c=Date.parse(it.cd),a=c+L.lo*D,b=c+L.hi*D;if(b<Date.now())return 'overdue, no date yet';
+  const f=t=>new Date(t).toLocaleDateString(undefined,{month:'short'}),y=t=>new Date(t).getFullYear();return y(a)===y(b)?`${f(a)} – ${f(b)} ${y(b)}`:`${f(a)} ${y(a)} – ${f(b)} ${y(b)}`}
 function simHTML(it){
   const ser=seriesOf(it),grp=i=>OUTFIT.has(i.k)?'o':i.k;
   let p=ser?items.filter(i=>i.id!==it.id&&seriesOf(i)===ser):[];
@@ -1050,7 +1053,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261202d',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202e',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
