@@ -348,6 +348,9 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.ph>img.alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;background:#0d0f14}
+.card:hover .ph>img.alt.ld{opacity:1}
+.cod a{display:inline-flex;align-items:center;margin-right:14px;color:var(--text);text-decoration:none;border-bottom:1px dotted var(--line2)}.cod a:hover{color:var(--gold2)}
 .bw{position:fixed;inset:0;z-index:58;background:#000}
 .bwl{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;outline:none;scrollbar-width:none}
 .bws{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -578,7 +581,8 @@ function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:'',OUTFIT.has(it.k)&&it.pc&&it.pc.length>1?`${it.pc.length} pieces`:''].filter(Boolean);const ps=priceShort(it);
   const nw=isNew(it);
-  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
+  const alt=it.th!==undefined?(it.ri!=null&&it.ri>0?`g/${it.id}_${it.ri}.webp`:(it.img&&it.img.length>1&&it.rc!=='wgm'?`g/${it.id}_1.webp`:'')):'';
+  return `<button class="card" data-id="${esc(it.id)}"${alt?` data-alt="${esc(alt)}"`:''}><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
@@ -714,7 +718,7 @@ function homeSearch(raw,box){box=box||$('#hres');if(!box)return;const q=raw.trim
    (hit.length>8||pages.length>1?`<a class="all" href="#${pages[0][0]}?q=${encodeURIComponent(raw.trim())}">${hit.length} results: ${pages.map(([k,n])=>`${n} in ${TITLES[k]}`).join(' · ')} →</a>`:'');
 }
 function isNew(i){const rd=i.st==='global'?i.gd:(i.st==='cn'?i.cd:'');if(!rd)return false;const age=(Date.now()-Date.parse(rd+'T05:00:00+08:00'))/864e5;return age>=0&&age<14}
-function qMatch(i,q){return (i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q)}
+function qMatch(i,q){return ((i.co||[]).join(' ')+' '+i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q)}
 function emptyHTML(kind){
   if(F.saved&&!saved.size)return 'You have not saved anything yet. Open an item and tap ♡ Save.';
   const q=F.q.trim().toLowerCase();let h='<p>Nothing matches these filters.</p>';
@@ -948,6 +952,7 @@ function openItem(id,push){
     <div><dt>China</dt><dd>${it.cd?'Released '+fd(it.cd):'Date not listed'}</dd></div>
     <div><dt>How to get</dt><dd>${esc(howText(it))}</dd></div>
     <div><dt>Type</dt><dd>${esc(it.ty||'Other')}</dd></div>
+    ${it.co&&it.co.length?`<div><dt>Colour</dt><dd class="cod">${it.co.map(c=>`<a href="#${it.k==='Weapon skin'?'weapons':OUTFIT.has(it.k)?'wardrobe':'extras'}?co=${c}${it.k==='Hairstyle'?'&xk=Hairstyle':''}"><i class="sw sw-${c}"></i>${c[0].toUpperCase()+c.slice(1)}</a>`).join('')}<span class="avwhy">Picked out automatically from the in-game render.</span></dd></div>`:''}
     <div><dt>Price</dt><dd>${priceLong(it)}</dd></div>
     ${OUTFIT.has(it.k)?`<div><dt>Elegance</dt><dd>${elegHTML(it)}</dd></div>`:''}
     ${it.k==='Effect'&&(it.for||it.rar)?`<div><dt>Applies to</dt><dd>${esc(it.for||'—')}${it.sub?` <span class="muted">(${esc(it.sub.replace(' VFX',''))})</span>`:''}${it.rar&&it.rar!=='Shop'?` · ${esc(it.rar)}`:''}</dd></div>`:''}
@@ -1083,13 +1088,14 @@ $('#menu').addEventListener('click',()=>{const o=$('#links').classList.toggle('o
 let lastY=0;window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY>40);$('#totop').classList.toggle('on',scrollY>900);const y=scrollY,tb=$('#tabbar');if(tb){if(y>lastY+8&&y>200)tb.classList.add('hid');else if(y<lastY-8||y<200)tb.classList.remove('hid')}lastY=y},{passive:true});
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
+if(matchMedia('(hover:hover) and (pointer:fine)').matches)document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.card[data-alt]');if(!c||c.dataset.altOn)return;c.dataset.altOn=1;const ph=c.querySelector('.ph');const im=document.createElement('img');im.className='alt';im.alt='';im.decoding='async';im.src=c.dataset.alt;ph.insertBefore(im,ph.children[1]||null)});
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let instEv=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;const b=$('#inst');if(b)b.hidden=false});
 document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){instEv.prompt();instEv.userChoice.finally(()=>{instEv=null;$('#inst').hidden=true})}});
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261202i',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202j',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
