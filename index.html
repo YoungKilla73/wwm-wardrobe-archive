@@ -422,7 +422,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
   <button class="sbtn" id="sbtn" type="button" aria-label="Search the archive" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
-<div class="sp" id="sp" role="dialog" aria-modal="true" aria-label="Search the archive" hidden><div class="spin"><div class="sprow"><input id="sq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the archive"><button type="button" id="spx" aria-label="Close search">✕</button></div><div id="sres" class="hres"></div><p class="sphint">Tip: press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> to search from anywhere.</p></div></div>
+<div class="sp" id="sp" role="dialog" aria-modal="true" aria-label="Search the archive" hidden><div class="spin"><div class="sprow"><input id="sq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the archive"><button type="button" id="spx" aria-label="Close search">✕</button></div><div id="sres" class="hres"></div><p class="sphint">Tip: press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> to search from anywhere. On an item: <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>F</kbd> full screen.</p></div></div>
 <nav class="tabbar" id="tabbar" aria-label="Quick links"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#now" data-tab="now"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg><span>Now</span></a><a href="#wardrobe" data-tab="wardrobe"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0z"/></svg><span>Wardrobe</span></a><button type="button" id="tbsearch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><a href="#list" data-tab="list"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>My list</span><b id="tbn"></b></a></nav>
 <main id="view"><div class="loading">Loading the archive…</div></main>
 <noscript><p style="text-align:center;padding:120px 20px">WWM Archive needs JavaScript turned on to show the catalogue.</p></noscript>
@@ -497,7 +497,7 @@ function avBadge(it){if(it.st!=='global')return '';const a=avState(it);if(a.k===
   return `<span class="av ${cls}"${a.est&&t!=='Available'?' title="Estimated end date"':''}>${esc(t)}</span>`}
 let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
-const F=Object.assign({av:'all',ty:'all',saved:false,xk:'all',rf:false},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
+const F=Object.assign({av:'all',ty:'all',saved:false,xk:'all',rf:false,fo:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
 const saved=new Set(store.get('saved',[]));let savedDirty=false;
 const canStore=(()=>{try{localStorage.setItem('wwa-t','1');localStorage.removeItem('wwa-t');return true}catch(e){return false}})();
@@ -506,7 +506,7 @@ function navCount(){const n=$('#navn');if(n)n.textContent=saved.size||'';const t
 let recent=store.get('recent',[]);
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,16);store.set('recent',recent)}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
-function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(F.vid)n++;if(kind==='weapons'&&F.rf)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
+function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(kind==='extras'&&F.xk==='Effect'&&F.fo!=='all')n++;if(F.vid)n++;if(kind==='weapons'&&F.rf)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
 function updFilterUI(){const n=activeFilters(cur);const c=$('#fcount');if(c)c.textContent=n?`(${n})`:'';const b=$('#fclear');if(b)b.hidden=!n}
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
@@ -623,7 +623,7 @@ function toolbar(kind){
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Type</span>${['all',...TYPES].filter(s=>s==='all'||cnt(i=>i.ty===s)).map(s=>`<button class="chip" data-f="ty" data-v="${s}" aria-pressed="${F.ty===s}">${s==='all'?'Any':s}<span class="n">${s==='all'?pool.length:cnt(i=>i.ty===s)}</span></button>`).join('')}</div>
    ${kind==='weapons'?`<div class="trow chips-scroll"><span class="lbl">Weapon</span>${['all',...wts].map(s=>`<button class="chip" data-f="wt" data-v="${esc(s)}" aria-pressed="${F.wt===s}">${s==='all'?'All':esc(s)}</button>`).join('')}</div>`:''}
-   ${kind==='extras'?`<div class="trow chips-scroll"><span class="lbl">Kind</span>${['all',...XK.filter(k=>cnt(i=>i.k===k))].map(s=>`<button class="chip" data-f="xk" data-v="${s}" aria-pressed="${F.xk===s}">${s==='all'?'All':XKL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.k===s)}</span></button>`).join('')}</div>`:''}
+   ${kind==='extras'&&F.xk==='Effect'?(()=>{const fs=[...new Set(pool.filter(i=>i.k==='Effect'&&i.for).map(i=>i.for))].sort();return `<div class="trow"><span class="lbl">Skill</span><select class="sel" id="fosel" aria-label="VFX for which skill" style="max-width:320px"><option value="all">Every skill (${pool.filter(i=>i.k==='Effect').length})</option>${fs.map(f=>`<option value="${esc(f)}"${F.fo===f?' selected':''}>${esc(f)} (${pool.filter(i=>i.for===f).length})</option>`).join('')}</select></div>`})():''}${kind==='extras'?`<div class="trow chips-scroll"><span class="lbl">Kind</span>${['all',...XK.filter(k=>cnt(i=>i.k===k))].map(s=>`<button class="chip" data-f="xk" data-v="${s}" aria-pressed="${F.xk===s}">${s==='all'?'All':XKL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.k===s)}</span></button>`).join('')}</div>`:''}
    <div class="trow"><button class="chip" id="cplink" title="Copy a link that opens this page with the same filters">🔗 Copy link to this view</button></div>
    </div>
   </div></div>`;
@@ -664,6 +664,7 @@ function filtered(kind){
   if(F.ty!=='all')p=p.filter(i=>i.ty===F.ty);
   if(kind==='weapons'&&F.wt!=='all')p=p.filter(i=>i.sub===F.wt);
   if(kind==='extras'&&F.xk!=='all')p=p.filter(i=>i.k===F.xk);
+  if(kind==='extras'&&F.xk==='Effect'&&F.fo&&F.fo!=='all')p=p.filter(i=>i.for===F.fo);
   if(F.vid)p=p.filter(i=>i.vid&&i.vid.length);
   if(kind==='weapons'&&F.rf)p=p.filter(i=>i.rf&&(i.rf.t.length||i.rf.v.length));
   if(F.saved)p=p.filter(i=>saved.has(i.id));
@@ -867,8 +868,8 @@ function show(v,keep){
   hydrate();
   $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
 }
-function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,rf:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';if(u.has('rf'))F.rf=u.get('rf')!=='0';save()}
-function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['ty','all'],['sort','new']].forEach(([k,d])=>{if(F[k]!==d)u.set(k,F[k])});if(cur==='weapons'&&F.wt!=='all')u.set('wt',F.wt);if(cur==='extras'&&F.xk!=='all')u.set('xk',F.xk);if(F.vid)u.set('vid','1');if(cur==='weapons'&&F.rf)u.set('rf','1');if(F.q.trim())u.set('q',F.q.trim());const q=u.toString().replace(/\+/g,'%20');return location.origin+location.pathname+'#'+cur+(q?'?'+q:'')}
+function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','fo','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';if(u.has('rf'))F.rf=u.get('rf')!=='0';save()}
+function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['ty','all'],['sort','new']].forEach(([k,d])=>{if(F[k]!==d)u.set(k,F[k])});if(cur==='weapons'&&F.wt!=='all')u.set('wt',F.wt);if(cur==='extras'&&F.xk!=='all')u.set('xk',F.xk);if(cur==='extras'&&F.xk==='Effect'&&F.fo!=='all')u.set('fo',F.fo);if(F.vid)u.set('vid','1');if(cur==='weapons'&&F.rf)u.set('rf','1');if(F.q.trim())u.set('q',F.q.trim());const q=u.toString().replace(/\+/g,'%20');return location.origin+location.pathname+'#'+cur+(q?'?'+q:'')}
 function route(){
   const raw=(location.hash||'#home').slice(1),qi=raw.indexOf('?'),h=decodeURIComponent(qi<0?raw:raw.slice(0,qi));
   if(qi>=0&&POOL[h])applyParams(raw.slice(qi+1));
@@ -893,8 +894,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
   if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
   if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
-  if(e.target.closest('#fkeepq')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,rf:false,saved:false});save();show(cur,true);return}
-  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,rf:false,saved:false,q:''});save();show(cur,true);return}
+  if(e.target.closest('#fkeepq')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false});save();show(cur,true);return}
+  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false,q:''});save();show(cur,true);return}
   if(e.target.closest('#lshare')){const b=e.target.closest('#lshare'),url=location.origin+location.pathname+'#list?ids='+[...saved].join(',');
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM Archive list',url}).catch(()=>{});return}
     copyText(url).then(()=>{b.textContent='✓ Link copied';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='🔗 Copy share link';b.classList.remove('ok')}},2200));return}
@@ -909,7 +910,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sprnd')){const l=items.filter(i=>i.img&&i.img.length);openItem(l[Math.floor(Math.random()*l.length)].id);return}
   const hb=e.target.closest('[data-hit]');if(hb){closeSearch();openItem(hb.dataset.hit);return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
-  const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;save();if(cur==='cn'){show('cn',true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
+  const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;if(ch.dataset.f==='xk')F.fo='all';save();if(cur==='cn'||ch.dataset.f==='xk'){show(cur,true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
   if(e.target.closest('#vidonly')){F.vid=!F.vid;save();$('#vidonly').setAttribute('aria-pressed',F.vid);renderGrid(cur);return}
   if(e.target.closest('#rfonly')){F.rf=!F.rf;save();$('#rfonly').setAttribute('aria-pressed',F.rf);renderGrid(cur);return}
   if(e.target.closest('#morebtn')){more();return}
@@ -930,7 +931,7 @@ document.addEventListener('click',e=>{
   const z=e.target.closest('[data-zoom]');if(z){zoomFeat(z.dataset.zoom);return}
 });
 document.addEventListener('input',e=>{if(e.target.id==='hq'||e.target.id==='sq'){const box=e.target.id==='sq'?$('#sres'):$('#hres');clearTimeout(window._ht);window._ht=setTimeout(()=>homeSearch(e.target.value,box),90);return}if(e.target.id==='q'){F.q=e.target.value;save();clearTimeout(window._qt);window._qt=setTimeout(()=>renderGrid(cur),150)}});
-document.addEventListener('change',e=>{if(e.target.id==='sort'){F.sort=e.target.value;save();renderGrid(cur)}});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){F.sort=e.target.value;save();renderGrid(cur)}if(e.target.id==='fosel'){F.fo=e.target.value;save();renderGrid(cur)}});
 $('#ovclose').addEventListener('click',closeOv);$('#ovprev').addEventListener('click',()=>step(-1));$('#ovnext').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{if(e.target.id!=='hq'&&e.target.id!=='sq')return;const bs=[...document.querySelectorAll((e.target.id==='sq'?'#sres':'#hres')+' button')];if(e.key==='Escape'&&e.target.id==='sq'){closeSearch();return}if(!bs.length)return;let k=bs.findIndex(b=>b.classList.contains('on'));
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();k=e.key==='ArrowDown'?Math.min(bs.length-1,k+1):Math.max(0,k-1);bs.forEach((b,j)=>b.classList.toggle('on',j===k));bs[k].scrollIntoView({block:'nearest'})}
@@ -940,6 +941,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
 document.addEventListener('keydown',e=>{if(!$('#ov').classList.contains('on')||!$('#sp').hidden)return;
   const fs=$('#stage.full');
   if(fs){if(e.key==='Escape')fs.classList.remove('full');else if(e.key==='ArrowRight')setMedia(mi+1);else if(e.key==='ArrowLeft')setMedia(mi-1);return}
+  if(!e.target.closest('input,textarea,select')&&!e.ctrlKey&&!e.metaKey){if(e.key==='s'){const sv=$('#save');if(sv){sv.click();return}}if(e.key==='f'){const fb=$('.stage .sfull');if(fb){fb.click();return}}}
   if(e.key==='Escape')closeOv();else if(e.key==='ArrowRight'&&!e.target.closest('input,video'))step(1);else if(e.key==='ArrowLeft'&&!e.target.closest('input,video'))step(-1)});
 let tx=null;$('#ov').addEventListener('touchstart',e=>{if(e.target.closest('.thumbs,video'))return;tx=e.touches[0].clientX},{passive:true});
 $('#ov').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>70)step(dx<0?1:-1)});
@@ -950,7 +952,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201q',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201r',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
