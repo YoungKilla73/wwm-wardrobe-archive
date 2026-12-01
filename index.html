@@ -60,6 +60,10 @@ img{display:block}
 .links.open a{padding:14px 24px;border:0;border-top:1px solid var(--line)}}
 .links a.dc{display:inline-flex;align-items:center;gap:7px;margin-left:8px;padding:8px 13px;border:1px solid var(--gold);color:var(--gold2);background:rgba(216,195,145,.08)}
 .links a.dc:hover{background:rgba(216,195,145,.18);color:#fff3d6}
+.links a.mylist{display:inline-flex;align-items:center;gap:6px;color:#f3b9cd}
+.links a.mylist .n{font:600 11px/1.5 "Noto Serif",serif;background:#e98fb0;color:#1a0f14;border-radius:9px;padding:0 6px;letter-spacing:0}
+.links a.mylist .n:empty{display:none}
+@media(max-width:1330px) and (min-width:1001px){.links a.mylist .t{display:none}}
 @media(max-width:1180px) and (min-width:1001px){.links a{padding:10px 8px;font-size:13px;letter-spacing:.03em}.links a.dc{padding:8px 10px}}
 @media(max-width:1000px){.links.open a.dc{margin:8px 24px 6px;justify-content:center;border:1px solid var(--gold)}}
 .ic{flex:none}
@@ -200,6 +204,7 @@ select.sel{min-height:44px;background:var(--panel);border:1px solid var(--line2)
 /* rows */
 .rowhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:28px 0 12px}
 .rowhead h3{margin:0;font:600 20px Cinzel,serif;color:var(--gold);letter-spacing:.04em}
+.rowlink{font:14px "Noto Serif",serif;letter-spacing:0;color:#f3b9cd;margin-left:10px;white-space:nowrap}
 .rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(170px,190px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
 .rail>*{scroll-snap-align:start}
 .railnav{display:flex;gap:6px}
@@ -212,7 +217,16 @@ select.sel{min-height:44px;background:var(--panel);border:1px solid var(--line2)
 .tile div{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(#0000,#000d)}
 .tile b{display:block;font:600 20px Cinzel,serif;color:var(--gold2)}
 .tile span{font-size:14px;color:#ddd}
-.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.lsum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 10px}
+.lsum div{border:1px solid var(--line2);padding:14px 14px 12px;background:rgba(216,195,145,.04)}
+.lsum b{display:block;font:600 22px/1.3 Cinzel,serif;color:var(--gold2);overflow-wrap:anywhere}
+.lsum span{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.lsum{grid-template-columns:repeat(2,minmax(0,1fr))}.lsum b{font-size:18px}}
+.lacts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.lnote{font-size:14px;margin:4px 0 12px}
+.lempty{border:1px dashed var(--line2);padding:22px;margin:10px 0 40px}
+.act.warn{border-color:var(--verm2);color:#ffc9c2}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .legend div{border:1px solid #c9bfae;padding:12px;background:#f6f4ef}
 .legend .st{position:static;display:inline-block;margin-bottom:6px}
 @media(max-width:760px){.legend{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -288,7 +302,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
     <span><b>WWM ARCHIVE</b><small>by Leon · unofficial</small></span>
   </a>
   <nav class="links" id="links" aria-label="Sections">
-    <a href="#home">Home</a><a href="#now">Now on global</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#extras">Other cosmetics</a><a href="#cn">Coming from CN</a><a href="#bosses" data-group="china">China updates</a>
+    <a href="#home">Home</a><a href="#now">Now on global</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#extras">Other cosmetics</a><a href="#cn">Coming from CN</a><a href="#bosses" data-group="china">China updates</a><a href="#list" class="mylist" aria-label="My list">♥ <span class="t">My list</span><span class="n" id="navn"></span></a>
   </nav>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
@@ -337,10 +351,11 @@ function avState(it){
   if(it.st==='cn')return{k:'coming',t:'Coming',d:'Out in China, not on global yet.'};
   if(it.st==='unconfirmed')return{k:'coming',t:'Coming',d:'In the global game files, but no global release is confirmed yet.'};
   if(a.s&&now<Date.parse(a.s))return{k:'coming',t:'Coming',d:`Arrives on global ${lt(a.s)} (your time).`,r:a.r};
+  if(a.k==='coming')return{k:'coming',t:'Coming',d:'Announced for global; no exact date yet.',r:a.r};
   if(a.e&&now>=Date.parse(a.e))return{k:'gone',t:a.est?'Probably gone':'Gone',d:`${a.est?'Probably ended':'Ended'} ${ld(a.e)}.`,r:a.r};
   if(a.k==='gone')return{k:'gone',t:'Gone',d:'No longer available on global.',r:a.r};
   const left=a.e?(Date.parse(a.e)-now)/864e5:null,dl=left===null?0:Math.max(1,Math.ceil(left));
-  return{k:'now',t:a.est?'Probably available':'Available now',d:a.e?`${a.est?'Probably until':'Until'} ${lt(a.e)} (your time)${left<14?` · ${dl} day${dl>1?'s':''} left`:''}.`:(a.est?'No end date known.':'No end date — permanent.'),r:a.r,soon:left!==null&&left<14&&!a.est};
+  return{k:'now',t:a.est?'Probably available':'Available now',d:a.e?`${a.est?'Probably until':'Until'} ${lt(a.e)} (your time)${left<14?` · ${dl} day${dl>1?'s':''} left`:''}.`:(a.est?'No end date known.':'No end date — permanent.'),r:a.r,soon:left!==null&&left<14&&!a.est,left,est:!!a.est};
 }
 const TYPES=['Shop','Gacha','Battle Pass','Event','Free'];
 function priceShort(it){if(it.pr)return it.pr;return({Gacha:'Draw only',Free:'Free','Battle Pass':'Battle Pass',Event:'Event reward',Shop:'Price not listed'})[it.ty]||''}
@@ -357,16 +372,22 @@ function elegHTML(it){
   const e=it.el;if(!e)return '<span class="muted2">Not listed yet. Elegance values come from Game8 and only cover released global outfits so far.</span>';
   return `${e.t?`<b>${e.t.toLocaleString()}</b> total`:`<b>${e.s.toLocaleString()}</b> from the listed pieces (Game8 gives no set total)`}${e.r?` · ${esc(e.r)}`:''}${e.p&&e.p.length?`<div class="elp">${e.p.map(x=>`<span>${esc(x[0])} · ${Number(x[1]).toLocaleString()}</span>`).join('')}</div>`:''}`;
 }
-function avBadge(it){if(it.st!=='global')return '';const a=avState(it);const cls=a.k==='gone'?'av-gone':(a.soon?'av-soon':'av-now');const t=a.k==='gone'?'Gone':(a.soon?'Ends '+ld(it.av.e).replace(/, \d{4}$/,''):'Available');return `<span class="av ${cls}">${esc(t)}</span>`}
+function avBadge(it){if(it.st!=='global')return '';const a=avState(it);if(a.k==='gone')return '<span class="av av-gone">Gone</span>';
+  let t='Available',cls='av-now';const sd=()=>ld(it.av.e).replace(/, \d{4}$/,'');
+  if(a.left!=null){if(!a.est&&a.left<35){t='Ends '+sd();if(a.left<14)cls='av-soon'}else if(a.est&&a.left<14){t='Ends ~'+sd();cls='av-soon'}}
+  return `<span class="av ${cls}"${a.est&&t!=='Available'?' title="Estimated end date"':''}>${esc(t)}</span>`}
 let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
-const F=Object.assign({av:'all',ty:'all',saved:false,xk:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
+const F=Object.assign({av:'all',ty:'all',saved:false,xk:'all',rf:false},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
 const saved=new Set(store.get('saved',[]));let savedDirty=false;
 const canStore=(()=>{try{localStorage.setItem('wwa-t','1');localStorage.removeItem('wwa-t');return true}catch(e){return false}})();
-function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);savedDirty=true}
+function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);savedDirty=true;navCount()}
+function navCount(){const n=$('#navn');if(n)n.textContent=saved.size||''}
+let recent=store.get('recent',[]);
+function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,16);store.set('recent',recent)}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
-function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(F.vid)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
+function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(F.vid)n++;if(kind==='weapons'&&F.rf)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
 function updFilterUI(){const n=activeFilters(cur);const c=$('#fcount');if(c)c.textContent=n?`(${n})`:'';const b=$('#fclear');if(b)b.hidden=!n}
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
@@ -384,7 +405,7 @@ function vHome(){
   const out=items.filter(i=>OUTFIT.has(i.k)),w=items.filter(i=>i.k==='Weapon skin'),cn=items.filter(i=>i.st==='cn'),vids=items.reduce((a,i)=>a+(i.vid?i.vid.length:0),0);
   const latestCN=[...cn].sort((a,b)=>(b.cd||'').localeCompare(a.cd||'')).slice(0,14);
   const latestGL=items.filter(i=>i.st==='global'&&i.gd&&(i.img||i.vid)).sort((a,b)=>b.gd.localeCompare(a.gd)).slice(0,14);
-  const soon=items.filter(i=>i.st==='soon');
+  const soon=items.filter(i=>i.st==='soon').sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
   const leaving=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&(Date.parse(i.av.e)-Date.now())<35*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));
   return `<section class="hero"><img class="bg" src="img/hero_main.webp" alt=""><div class="in">
    <h1>The Wardrobe Archive</h1>
@@ -395,8 +416,9 @@ function vHome(){
   <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
   <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?vid=1','Outfits with clips'],['#extras','Hairstyles &amp; companions']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
   <section class="band"><div class="wrap">
-   ${soon.length?`<div class="rowhead"><h3>Dated for global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
-   ${saved.size?`<div class="rowhead"><h3>Your saved items ♥</h3><div class="railnav"><button data-rail="rs" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rs" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rs">${items.filter(i=>saved.has(i.id)).map(card).join('')}</div>`:''}
+   ${soon.length?`<div class="rowhead"><h3>Coming to global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
+   ${saved.size?`<div class="rowhead"><h3>Your saved items ♥ <a class="rowlink" href="#list">Open my list →</a></h3><div class="railnav"><button data-rail="rs" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rs" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rs">${items.filter(i=>saved.has(i.id)).map(card).join('')}</div>`:''}
+   ${(()=>{const r=recent.map(id=>byId[id]).filter(Boolean).filter(i=>!saved.has(i.id)).slice(0,14);return r.length>=2?`<div class="rowhead"><h3>Recently viewed</h3><div class="railnav"><button data-rail="rv" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rv" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rv">${r.map(card).join('')}</div>`:''})()}
    ${leaving.length?`<div class="rowhead"><h3>Leaving global soon</h3><div class="railnav"><button data-rail="r0" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r0" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="r0">${leaving.map(card).join('')}</div>`:''}
    <div class="rowhead"><h3>Newest on the Chinese server</h3><div class="railnav"><button data-rail="r1" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r1" data-d="1" aria-label="Scroll right">›</button></div></div>
    <div class="rail" id="r1">${latestCN.map(card).join('')}</div>
@@ -406,7 +428,7 @@ function vHome(){
   <section class="band mist"><div class="wrap">
    <h2 class="h2">How to read a card <span class="brush">识</span></h2>
    <p class="lead muted">Tap any card for the full gallery, clips, every piece in the set and how to get it. Use ‹ › or your arrow keys to flip through items.</p>
-   <div class="legend"><div><span class="st s-global">Global</span><br>Released on the global server.</div><div><span class="st s-soon">Coming to global</span><br>Dated for global by an official post or the game's shop schedule.</div><div><span class="st s-cn">CN only</span><br>Out in China, not on global yet.</div><div><span class="st s-unconfirmed">Unconfirmed</span><br>In the global files, release not verified.</div><div><span class="av av-now" style="position:static">Available</span> <span class="av av-soon" style="position:static">Ends Dec 10</span> <span class="av av-gone" style="position:static">Gone</span><br>Whether you can get it on global right now. Limited items show the day they leave.</div></div>
+   <div class="legend"><div><span class="st s-global">Global</span><br>Released on the global server.</div><div><span class="st s-soon">Coming to global</span><br>Dated for global by an official post or the game's shop schedule.</div><div><span class="st s-cn">CN only</span><br>Out in China, not on global yet.</div><div><span class="st s-unconfirmed">Unconfirmed</span><br>In the global files, release not verified.</div><div><span class="av av-now" style="position:static">Available</span> <span class="av av-soon" style="position:static">Ends Dec 10</span> <span class="av av-gone" style="position:static">Gone</span><br>Whether you can get it on global right now. Limited items show the day they leave; "~" means the date is our estimate.</div><div><span class="tag" style="color:#5b4a2c;border-color:#b9a27a">Shop</span> <span class="tag" style="color:#5b3f6b;border-color:#a98bbb">Gacha</span> <span class="tag" style="color:#4d4a44;border-color:#b5aea2">Battle Pass</span><br>How you get it. The line above shows the price; tap the card for draw estimates, elegance and every piece.</div></div>
   </div></section>
   <section class="band"><div class="wrap"><h2 class="h2">More from the Chinese server</h2>
    <div class="tiles">
@@ -414,6 +436,38 @@ function vHome(){
     <a class="tile" href="#world"><img loading="lazy" src="${esc(D.regions[0].img[0][0])}" alt=""><div><b>Regions &amp; modes</b><span>${D.regions.length} regions · ${D.modes.length} modes</span></div></a>
     <a class="tile" href="#timeline"><img loading="lazy" src="img/hero_cn.webp" alt=""><div><b>Timeline</b><span>What landed in China, month by month</span></div></a>
    </div></div></section>`;
+}
+/* ---------- my list ---------- */
+let sharedIds=null;
+const CUR={EB:['Echo Bead','Echo Beads'],HC:['Harmonic Core','Harmonic Cores'],SJ:['Sound Jade','Sound Jade'],ET:['event token','event tokens']};
+function listCost(arr){const c={},other=[];let draws=0,el=0,elN=0,approx=false;
+  arr.forEach(i=>{const m=(i.pr||'').match(/^(~)?([\d,]+) (Echo Beads?|Harmonic Cores?|Sound Jade|event tokens?)( each)?$/);
+    if(m){const k=m[3].startsWith('Echo')?'EB':m[3].startsWith('Harm')?'HC':m[3].startsWith('Sound')?'SJ':'ET';c[k]=(c[k]||0)+ +m[2].replace(/,/g,'');if(m[1])approx=true}else other.push(i);
+    if(i.pd)draws+=i.pd;const e=i.el&&(i.el.t||i.el.s);if(e){el+=e;elN++}});
+  return{c,other,draws,el,elN,approx}}
+const curTxt=(k,n)=>`${n.toLocaleString()} ${CUR[k][n===1?0:1]}`;
+function listGroups(arr){const g={now:[],coming:[],gone:[]};arr.forEach(i=>g[avState(i).k].push(i));
+  g.now.sort((a,b)=>((a.av&&a.av.e)||'9').localeCompare((b.av&&b.av.e)||'9'));g.coming.sort((a,b)=>(a.gd||a.cd||'9').localeCompare(b.gd||b.cd||'9'));return g}
+function listText(arr){return `WWM Archive list (${arr.length} item${arr.length>1?'s':''}):\n`+arr.map(i=>{const a=avState(i);const st=i.st==='global'?(a.k==='gone'?'gone':(i.av&&i.av.e&&a.left!=null&&a.left<60?`until ${a.est?'~':''}${ld(i.av.e).replace(/, \d{4}$/,'')}`:'available')):ST[i.st].toLowerCase();return `• ${i.en} — ${priceShort(i)||'—'} (${st})`}).join('\n')+'\n'+location.origin+location.pathname+'#list?ids='+arr.map(i=>i.id).join(',')}
+function vList(){
+  const ids=sharedIds||[...saved],arr=ids.map(id=>byId[id]).filter(Boolean),sh=!!sharedIds;
+  const head=`<section class="band" style="padding-top:96px;padding-bottom:6px"><div class="wrap"><h2 class="h2">${sh?'Shared list':'My list'} <span class="brush">藏</span></h2>
+   <p class="lead">${sh?`Someone shared ${arr.length} item${arr.length===1?'':'s'} with you. Add them to your own list, or tap any card for details.`:'Everything you saved with ♡ Save, grouped by whether you can get it now, with what it all costs. Saves live in this browser only, so use the share link to send the list to friends or open it on another device.'}</p>`;
+  if(!arr.length)return head+`<div class="lempty"><p>${sh?'This link has no items we recognise.':'Nothing saved yet. Open any outfit, weapon skin or VFX and tap <b>♡ Save</b>.'}</p><div class="lacts"><a class="act" href="#wardrobe">Browse wardrobe</a><a class="act" href="#weapons">Weapon skins</a><a class="act" href="#now">Now on global</a>${sh?'<a class="act" href="#list">Open my own list</a>':''}</div>${canStore||sh?'':'<p class="muted2">This browser blocks saving (private mode or an in-app browser). Open the site in Safari or Chrome to keep a list.</p>'}</div></div></section>`;
+  const k=listCost(arr),g=listGroups(arr);
+  const ebT=k.c.EB?`${k.approx?'~':''}${k.c.EB.toLocaleString()}`:'0';
+  const gacha=['HC','SJ'].filter(x=>k.c[x]).map(x=>curTxt(x,k.c[x])).join(' + ');
+  const tiles=`<div class="lsum">
+    <div><b>${arr.length}</b><span>${g.now.length} available now · ${g.coming.length} coming · ${g.gone.length} gone</span></div>
+    <div><b>${ebT}</b><span>Echo Beads for the shop items${k.c.ET?` · plus ${curTxt('ET',k.c.ET)}`:''}</span></div>
+    <div><b>${gacha||'—'}</b><span>${k.draws?`≈ ${k.draws.toLocaleString()} Celestial Echo draws at the guaranteed rate`:'No gacha currency items'}</span></div>
+    <div><b>${k.el?k.el.toLocaleString():'—'}</b><span>${k.el?`elegance from ${k.elN} of ${arr.length} items with a listed value`:'No elegance values listed for these items'}</span></div></div>
+   ${k.other.length?`<p class="muted lnote">${k.other.length} item${k.other.length>1?'s have':' has'} no set price (draw-only banners, events, Battle Pass or packs) and ${k.other.length>1?'are':'is'} not in the totals.</p>`:''}`;
+  const acts=sh?`<div class="lacts"><button class="act saved" id="limport" type="button">♥ Add all ${arr.length} to my list</button><a class="act" href="#list">Open my own list</a><button class="act" id="ltext" type="button">📋 Copy as text</button></div>`
+   :`<div class="lacts"><button class="act" id="lshare" type="button">🔗 Copy share link</button><button class="act" id="ltext" type="button">📋 Copy as text</button><button class="act" id="lclear" type="button">Clear list</button></div>${canStore?'':'<p class="avwhy">This browser blocks saving (private mode or an in-app browser), so this list is lost when you close the page.</p>'}`;
+  const sec=(t,a,note)=>a.length?`<div class="rowhead"><h3>${t} <span class="muted" style="font:14px 'Noto Serif',serif;letter-spacing:0">${a.length}</span></h3></div>${note?`<p class="muted lnote">${note}</p>`:''}<div class="grid">${a.map(card).join('')}</div>`:'';
+  list=[...g.now,...g.coming,...g.gone];
+  return head+tiles+acts+`</div></section><section class="band" style="padding-top:0"><div class="wrap">${sec('Available now',g.now,'Soonest to leave first.')}${sec('Coming',g.coming,'Not on global yet, soonest first.')}${sec('Gone',g.gone,'Left global. Many come back in later reruns.')}</div></section>`;
 }
 function toolbar(kind){
   const pool=items.filter(POOL[kind]);
@@ -424,7 +478,7 @@ function toolbar(kind){
   return `<div class="tools"><div class="wrap">
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search name, price, how to get…" value="${esc(F.q)}" aria-label="Search">
    <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
-   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button><button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
+   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
    <div class="frows">
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
@@ -450,6 +504,7 @@ function filtered(kind){
   if(kind==='weapons'&&F.wt!=='all')p=p.filter(i=>i.sub===F.wt);
   if(kind==='extras'&&F.xk!=='all')p=p.filter(i=>i.k===F.xk);
   if(F.vid)p=p.filter(i=>i.vid&&i.vid.length);
+  if(kind==='weapons'&&F.rf)p=p.filter(i=>i.rf&&(i.rf.t.length||i.rf.v.length));
   if(F.saved)p=p.filter(i=>saved.has(i.id));
   if(F.sort==='az')p.sort((a,b)=>a.en.localeCompare(b.en));
   else if(F.sort==='el')p.sort((a,b)=>((b.el&&(b.el.t||b.el.s))||-1)-((a.el&&(a.el.t||a.el.s))||-1));
@@ -504,7 +559,7 @@ function vNow(){
   const bp=live.filter(i=>i.ty==='Battle Pass').sort(bySoon);
   const gacha=live.filter(i=>i.ty==='Gacha').sort(bySoon);
   const lim=live.filter(i=>!['Battle Pass','Gacha'].includes(i.ty)).sort(bySoon);
-  const next=items.filter(i=>A(i).k==='coming'&&(i.st==='soon'||(i.av&&i.av.s&&Date.parse(i.av.s)>now))).sort((a,b)=>(a.gd||'').localeCompare(b.gd||''));
+  const next=items.filter(i=>A(i).k==='coming'&&(i.st==='soon'||(i.av&&i.av.s&&Date.parse(i.av.s)>now))).sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
   const gone=items.filter(i=>i.st==='global'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)<=now&&now-Date.parse(i.av.e)<45*864e5).sort((a,b)=>b.av.e.localeCompare(a.av.e));
   const perm=items.filter(i=>i.st==='global'&&i.ty==='Gacha'&&A(i).k==='now'&&!(i.av&&i.av.e)).length;
   const bph=items.filter(i=>i.ty==='Battle Pass'&&i.st==='global'&&i.gd).sort((a,b)=>b.gd.localeCompare(a.gd));
@@ -515,7 +570,7 @@ function vNow(){
    ${sec('Battle Pass',bp,'','No Battle Pass outfit with a known end date right now.')}
    ${sec('Gacha banners',gacha,`Limited draws with an official end date. ${perm} more gacha items sit on permanent banners like Solemn Echo — <a href="#wardrobe?ty=Gacha&av=now">see all gacha available now</a>.`,'No limited banners with a known end date right now.')}
    ${sec('Limited shop sets &amp; events',lim,'','Nothing limited in the shop with a known end date right now.')}
-   ${sec('Coming next',next,'Dated for global by an official post or the game\'s shop schedule.','Nothing dated for global yet.')}
+   ${sec('Coming next',next,'Announced in an official post or dated by the game\'s shop schedule.','Nothing dated for global yet.')}
    ${sec('Gone in the last 45 days',gone,'Limited items that just left. Many come back in later reruns.','Nothing left recently.')}
    <div class="nsec"><div class="rowhead"><h3>Battle Pass history</h3></div><p class="muted">Every global Battle Pass outfit we have, newest first. Willow Breeze showed old pass outfits can return.</p>
    <table class="bph"><thead><tr><th>Global</th><th>Outfit</th><th class="hide-s">China</th><th>Now</th></tr></thead><tbody>${bph.map(i=>`<tr><td>${esc(fd(i.gd))}</td><td><a href="#${esc(i.id)}">${esc(i.en)}</a> <span class="muted sc">${esc(i.cn||'')}</span></td><td class="hide-s">${esc(fd(i.cd)||'—')}</td><td>${esc(A(i).t)}</td></tr>`).join('')}</tbody></table></div>
@@ -566,10 +621,10 @@ function openItem(id,push){
   const it=byId[id];if(!it)return;
   ovList=(list.length&&list.some(x=>x.id===id))?list:(cur==='cn'?items.filter(i=>i.st==='cn'):items.filter(i=>i.k===it.k||(OUTFIT.has(i.k)&&OUTFIT.has(it.k))));
   ovIdx=ovList.findIndex(x=>x.id===id);
-  curIt=it;mi=0;loadingMedia=false;media=mediaOf(it);
+  curIt=it;mi=0;loadingMedia=false;media=mediaOf(it);if(!it.direct)addRecent(it.id);
   const tag=it.et==='official'?'':(it.et==='game files'?' · name from the game files, not yet announced':' · our translation');
   const kind=it.k==='Weapon skin'?`Weapon skin${it.sub?' · '+it.sub:''}`:it.k;
-  const gl=it.st==='global'?(it.gd?`Released ${fd(it.gd)}`:'Released (date not tracked)'):it.st==='soon'?`Coming ${fd(it.gd)} (UTC+8)`:it.st==='cn'?'Not on global yet':'In the global game files; release not verified';
+  const gl=it.st==='global'?(it.gd?`Released ${fd(it.gd)}`:'Released (date not tracked)'):it.st==='soon'?(it.gd?`Coming ${fd(it.gd)} (UTC+8)`:'Announced, no date yet'):it.st==='cn'?'Not on global yet':'In the global game files; release not verified';
   $('#ovin').innerHTML=`<div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
@@ -598,28 +653,29 @@ function openItem(id,push){
   if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 function setMedia(k){if(!media.length)return;mi=(k+media.length)%media.length;$('#stage').innerHTML=stageHTML(curIt);document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===mi))}
-function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur);document.title=viewTitle(cur);
-  if(savedDirty){savedDirty=false;if(cur==='home'||cur==='now'||(POOL[cur]&&F.saved)){show(cur,true);return}if(POOL[cur]){const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length}}
+function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur+(cur==='list'&&sharedIds?'?ids='+sharedIds.join(','):''));document.title=viewTitle(cur);
+  if(savedDirty){savedDirty=false;if(cur==='home'||cur==='now'||cur==='list'||(POOL[cur]&&F.saved)){show(cur,true);return}if(POOL[cur]){const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length}}
   if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 function step(d){if(ovIdx<0||!ovList.length)return;ovIdx=(ovIdx+d+ovList.length)%ovList.length;openItem(ovList[ovIdx].id)}
 function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id===id);if(!b)return;
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
   byId[b.id]=fake;list=[];openItem(b.id)}
 /* ---------- router ---------- */
-const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline'};
+const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list'};
 function viewTitle(v){return v==='home'?TITLES.home:`${TITLES[v]||'WWM Archive'} · WWM Archive`}
-const VIEWS={home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px')};
+const VIEWS={home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList};
 function show(v,keep){
   const y=scrollY;cur=v;list=[];$('#view').innerHTML=VIEWS[v]();setNav();document.title=viewTitle(v);window.scrollTo(0,keep?y:0);
   if(POOL[v]){$('#sort').value=F.sort;renderGrid(v)}
   hydrate();
   $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
 }
-function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';save()}
-function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['ty','all'],['sort','new']].forEach(([k,d])=>{if(F[k]!==d)u.set(k,F[k])});if(cur==='weapons'&&F.wt!=='all')u.set('wt',F.wt);if(cur==='extras'&&F.xk!=='all')u.set('xk',F.xk);if(F.vid)u.set('vid','1');if(F.q.trim())u.set('q',F.q.trim());const q=u.toString().replace(/\+/g,'%20');return location.origin+location.pathname+'#'+cur+(q?'?'+q:'')}
+function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,rf:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';if(u.has('rf'))F.rf=u.get('rf')!=='0';save()}
+function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['ty','all'],['sort','new']].forEach(([k,d])=>{if(F[k]!==d)u.set(k,F[k])});if(cur==='weapons'&&F.wt!=='all')u.set('wt',F.wt);if(cur==='extras'&&F.xk!=='all')u.set('xk',F.xk);if(F.vid)u.set('vid','1');if(cur==='weapons'&&F.rf)u.set('rf','1');if(F.q.trim())u.set('q',F.q.trim());const q=u.toString().replace(/\+/g,'%20');return location.origin+location.pathname+'#'+cur+(q?'?'+q:'')}
 function route(){
   const raw=(location.hash||'#home').slice(1),qi=raw.indexOf('?'),h=decodeURIComponent(qi<0?raw:raw.slice(0,qi));
   if(qi>=0&&POOL[h])applyParams(raw.slice(qi+1));
+  if(h==='list'){const ids=qi>=0?new URLSearchParams(raw.slice(qi+1)).get('ids'):null;sharedIds=ids?[...new Set(ids.split(',').map(x=>x.trim()).filter(x=>byId[x]))]:null}
   if(VIEWS[h]){if($('#ov').classList.contains('on')){$('#ov').classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML=''}show(h);return}
   if(byId[h]){if(!$('#view').dataset.ready){const it=byId[h];show(it.st==='cn'?'cn':(it.k==='Weapon skin'?'weapons':(OUTFIT.has(it.k)?'wardrobe':'extras')))}openItem(h,false);return}
   const f=[...D.bosses,...D.regions,...D.modes].find(x=>x.id===h);
@@ -639,10 +695,18 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
   if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
   if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
-  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,saved:false,q:''});save();show(cur,true);return}
+  if(e.target.closest('#fclear')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,rf:false,saved:false,q:''});save();show(cur,true);return}
+  if(e.target.closest('#lshare')){const b=e.target.closest('#lshare'),url=location.origin+location.pathname+'#list?ids='+[...saved].join(',');
+    if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM Archive list',url}).catch(()=>{});return}
+    copyText(url).then(()=>{b.textContent='✓ Link copied';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='🔗 Copy share link';b.classList.remove('ok')}},2200));return}
+  if(e.target.closest('#ltext')){const b=e.target.closest('#ltext');copyText(listText(list)).then(()=>{b.textContent='✓ Copied — paste it anywhere';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='📋 Copy as text';b.classList.remove('ok')}},2400));return}
+  if(e.target.closest('#lclear')){const b=e.target.closest('#lclear');if(!b.classList.contains('warn')){b.classList.add('warn');b.textContent=`Tap again to remove all ${saved.size}`;setTimeout(()=>{if(b.isConnected){b.classList.remove('warn');b.textContent='Clear list'}},3500);return}
+    saved.clear();store.set('saved',[]);navCount();show('list');return}
+  if(e.target.closest('#limport')){(sharedIds||[]).forEach(id=>saved.add(id));store.set('saved',[...saved]);navCount();location.hash='#list';return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
   const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;save();if(cur==='cn'){show('cn',true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
   if(e.target.closest('#vidonly')){F.vid=!F.vid;save();$('#vidonly').setAttribute('aria-pressed',F.vid);renderGrid(cur);return}
+  if(e.target.closest('#rfonly')){F.rf=!F.rf;save();$('#rfonly').setAttribute('aria-pressed',F.rf);renderGrid(cur);return}
   if(e.target.closest('#morebtn')){more();return}
   const r=e.target.closest('[data-rail]');if(r){const el=document.getElementById(r.dataset.rail);el.scrollBy({left:(+r.dataset.d)*el.clientWidth*.85,behavior:'smooth'});return}
   const th=e.target.closest('[data-mi]');if(th){setMedia(+th.dataset.mi);return}
@@ -661,7 +725,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201a',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201b',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
