@@ -346,6 +346,8 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold);color:#1d1609;padding:10px 16px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
+#view:focus{outline:none}
 .urg{background:linear-gradient(90deg,#5c1b16,#3a1410);border-top:1px solid #a8352c;border-bottom:1px solid #a8352c}
 .urg .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:10px;padding-bottom:10px}
 .urg b{font:600 13px Cinzel,serif;letter-spacing:.1em;color:#ffd7cf;text-transform:uppercase}
@@ -428,6 +430,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
 </style>
 </head>
 <body>
+<a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">Skip to content</a>
 <header class="nav" id="nav">
   <a class="brand" href="#home" aria-label="WWM Archive home">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#d8c391" stroke-width="1.4"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" fill="#8f2620" stroke="#e2c27c" stroke-width=".8"/><text x="20" y="25.5" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="15" fill="#fff3d6">风</text></svg>
@@ -441,7 +444,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
 </header>
 <div class="sp" id="sp" role="dialog" aria-modal="true" aria-label="Search the archive" hidden><div class="spin"><div class="sprow"><input id="sq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the archive"><button type="button" id="spx" aria-label="Close search">✕</button></div><div id="sres" class="hres"></div><p class="sphint">Tip: press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> to search from anywhere. On an item: <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>F</kbd> full screen.</p></div></div>
 <nav class="tabbar" id="tabbar" aria-label="Quick links"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#now" data-tab="now"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg><span>Now</span></a><a href="#wardrobe" data-tab="wardrobe"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0z"/></svg><span>Wardrobe</span></a><button type="button" id="tbsearch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><a href="#list" data-tab="list"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>My list</span><b id="tbn"></b></a></nav>
-<main id="view"><div class="loading">Loading the archive…</div></main>
+<main id="view" tabindex="-1"><div class="loading">Loading the archive…</div></main>
 <noscript><p style="text-align:center;padding:120px 20px">WWM Archive needs JavaScript turned on to show the catalogue.</p></noscript>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Item details">
   <div class="ovbar"><span class="pos" id="ovpos"></span><button id="ovprev" aria-label="Previous item">‹ Prev</button><button id="ovnext" aria-label="Next item">Next ›</button><button id="ovclose" aria-label="Close">✕ Close</button></div>
@@ -827,13 +830,23 @@ function linksHTML(it){
   return a.join('');
 }
 function seriesOf(it){const m=it.en.match(/^([^:]+):/);return m?m[1].trim():null}
+let LAG=null;
+function lagHTML(it){if(!it.cd)return '';
+  const grp=i=>OUTFIT.has(i.k)?'o':i.k,D=864e5,now=Date.now();
+  if(!LAG){LAG={};const by={};items.forEach(i=>{if(i.st!=='global'||!i.gd||!i.cd||i.gd<=i.cd)return;const g=grp(i),d=(Date.parse(i.gd)-Date.parse(i.cd))/D,age=(now-Date.parse(i.gd))/D;(by[g]=by[g]||[]).push([d,age])});
+    for(const g in by){let v=by[g].filter(x=>x[1]<240).map(x=>x[0]);if(v.length<8)v=by[g].map(x=>x[0]);v.sort((a,b)=>a-b);if(v.length>=5)LAG[g]={n:v.length,lo:v[Math.floor(v.length*.25)],md:v[Math.floor(v.length/2)],hi:v[Math.floor(v.length*.75)]}}}
+  const L=LAG[grp(it)];if(!L)return '';
+  const c=Date.parse(it.cd),mo=d=>Math.round(d/30.4),f=t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'});
+  const kind=OUTFIT.has(it.k)?'outfits':it.k==='Weapon skin'?'weapon skins':it.k==='Effect'?'VFX':it.k.toLowerCase()+'s';
+  const hi=c+L.hi*D;const tail=hi<now?' That window has passed, so it may be skipped or come later; nothing is announced yet.':'';
+  return `<span class="avwhy">Our guess, not official: recent ${kind} reached global about ${mo(L.md)} months after China (middle half: ${mo(L.lo)}–${mo(L.hi)} months, from ${L.n} items). That points to roughly ${f(c+L.lo*D)} – ${f(hi)}.${tail}</span>`}
 function simHTML(it){
   const ser=seriesOf(it),grp=i=>OUTFIT.has(i.k)?'o':i.k;
   let p=ser?items.filter(i=>i.id!==it.id&&seriesOf(i)===ser):[];
   let title=ser?`More from the ${ser} series`:'More like this';
   if(p.length<4){const ex=new Set(p.map(i=>i.id));const near=items.filter(i=>i.id!==it.id&&!ex.has(i.id)&&grp(i)===grp(it)&&i.ty===it.ty&&(i.th!==undefined)).sort((a,b)=>Math.abs(Date.parse(sortDate(a)||0)-Date.parse(sortDate(it)||0))-Math.abs(Date.parse(sortDate(b)||0)-Date.parse(sortDate(it)||0)));p=p.concat(near).slice(0,12)}
-  if(!p.length)return '';
-  return `<div class="sim"><h3>${esc(title)}</h3><div class="rail">${p.slice(0,12).map(card).join('')}</div></div>`;
+  const rd=it.st==='global'?it.gd:it.cd,same=rd?items.filter(i=>i.id!==it.id&&(it.st==='global'?(i.st==='global'&&i.gd===rd):(i.st==='cn'&&i.cd===rd))).slice(0,12):[];
+  return `${p.length?`<div class="sim"><h3>${esc(title)}</h3><div class="rail">${p.slice(0,12).map(card).join('')}</div></div>`:''}${same.length?`<div class="sim"><h3>Same update · ${esc(fd(rd))}${it.st==='global'?'':' (China)'}</h3><div class="rail">${same.map(card).join('')}</div></div>`:''}`;
 }
 function howText(it){const s=it.src&&it.src!=='Other'?it.src:'',h=it.how||'';if(!h)return s||'Not listed';if(!s||h.toLowerCase().includes(s.toLowerCase())||(s==='Shop'&&/shop|purchase|echo beads/i.test(h)))return h;return s+' — '+h}
 function openItem(id,push){
@@ -851,7 +864,7 @@ function openItem(id,push){
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
     <div><dt>Availability</dt><dd>${(()=>{const a=avState(it);return `<span class="avline"><span class="av av-${a.k==='now'?(a.soon?'soon':'now'):(a.k==='gone'?'gone':'soon')}">${esc(a.t)}</span>${esc(a.d)}</span>${a.r?`<span class="avwhy">${esc(a.r)}</span>`:''}`})()}</dd></div>
-    <div><dt>Global</dt><dd>${esc(gl)}</dd></div>
+    <div><dt>Global</dt><dd>${esc(gl)}${it.st==='cn'?lagHTML(it):''}</dd></div>
     <div><dt>China</dt><dd>${it.cd?'Released '+fd(it.cd):'Date not listed'}</dd></div>
     <div><dt>How to get</dt><dd>${esc(howText(it))}</dd></div>
     <div><dt>Type</dt><dd>${esc(it.ty||'Other')}</dd></div>
@@ -987,7 +1000,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201v',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201w',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
