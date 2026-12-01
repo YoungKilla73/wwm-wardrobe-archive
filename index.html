@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WWM Wardrobe Archive</title>
+<title>WWM Archive — Where Winds Meet outfits &amp; weapon skins</title>
 <meta name="description" content="Unofficial fan archive of every Where Winds Meet outfit and weapon skin on the global and Chinese servers, with official art, clips, how to get each item and release dates.">
 <meta name="theme-color" content="#0b0d12">
 <meta name="author" content="Leon">
@@ -11,9 +11,11 @@
 <script>if(/github\.io$/.test(location.hostname))location.replace("https://wwmarchive.pages.dev/"+location.hash)</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="WWM Archive">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="WWM Wardrobe Archive">
-<meta property="og:title" content="WWM Wardrobe Archive — every Where Winds Meet outfit">
+<meta property="og:site_name" content="WWM Archive">
+<meta property="og:title" content="WWM Archive — every Where Winds Meet outfit &amp; weapon skin">
 <meta property="og:description" content="Every outfit and weapon skin on global and CN, with official art, clips, how to get them and release dates. Unofficial fan archive.">
 <meta property="og:url" content="https://wwmarchive.pages.dev/">
 <meta property="og:image" content="https://wwmarchive.pages.dev/img/og.jpg">
@@ -75,6 +77,10 @@ img{display:block}
 .credits dd{margin:0;color:#cfc7b8}
 footer a{color:var(--gold2)}
 .fbar{border-top:1px solid var(--line);margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between;font-size:13px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 16px}
+.act{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--line2);background:#1a1e27;color:#e8dcc0;font:14px "Noto Serif",serif;text-decoration:none;cursor:pointer}
+.act:hover{border-color:var(--gold2);color:#fff3d6}
+.act.ok{border-color:var(--jade);color:#bfe6dd}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--gold);background:linear-gradient(#b8892e,#8c6424);color:#fff6df;text-decoration:none;font:600 15px Cinzel,serif;letter-spacing:.08em;cursor:pointer}
 .btn:before,.btn:after{content:"◆";font-size:8px;color:#ffe6a6}
@@ -232,7 +238,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 </head>
 <body>
 <header class="nav" id="nav">
-  <a class="brand" href="#home" aria-label="WWM Wardrobe Archive home">
+  <a class="brand" href="#home" aria-label="WWM Archive home">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#d8c391" stroke-width="1.4"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" fill="#8f2620" stroke="#e2c27c" stroke-width=".8"/><text x="20" y="25.5" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="15" fill="#fff3d6">风</text></svg>
     <span><b>WWM ARCHIVE</b><small>by Leon · unofficial</small></span>
   </a>
@@ -242,6 +248,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
 </header>
 <main id="view"><div class="loading">Loading the archive…</div></main>
+<noscript><p style="text-align:center;padding:120px 20px">WWM Archive needs JavaScript turned on to show the catalogue.</p></noscript>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Item details">
   <div class="ovbar"><span class="pos" id="ovpos"></span><button id="ovprev" aria-label="Previous item">‹ Prev</button><button id="ovnext" aria-label="Next item">Next ›</button><button id="ovclose" aria-label="Close">✕ Close</button></div>
   <div class="ovin" id="ovin"></div>
@@ -249,7 +256,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 <button class="totop" id="totop" aria-label="Back to top">▲</button>
 <footer id="credits">
   <div class="wrap credits">
-    <div><div class="maker">Created &amp; maintained by</div><div class="name">Leon</div><p class="role">Site owner, curator and editor of the WWM Wardrobe Archive.</p>
+    <div><div class="maker">Created &amp; maintained by</div><div class="name">Leon</div><p class="role">Site owner, curator and editor of WWM Archive.</p>
       <a class="btn dc" href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H10l-4.5 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="12" cy="11" r="1.2" fill="currentColor"/><circle cx="15.5" cy="11" r="1.2" fill="currentColor"/></svg>Join our Discord</a></div>
     <div><h4>Credits</h4><dl>
       <dt>Created by</dt><dd><b>Leon</b> — idea, curation and upkeep of the archive.</dd>
@@ -265,7 +272,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
     <div><h4>Where the facts come from</h4><p>Pictures, clips and Chinese-server dates: the official 燕云十六声 posts on TapTap and Bilibili and the official global news site. Global names, set contents and global release dates were cross-checked with <a href="https://www.whereguildsmeet.org/cosmetics/all">Where Guilds Meet</a> and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814">Game8</a>.</p></div>
     <div><h4>Reading the labels</h4><p><b>Global</b> = released on the global server. <b>Coming to global</b> = officially dated. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p></div>
   </div>
-  <div class="wrap fbar"><span>WWM Wardrobe Archive · made by <b>Leon</b></span><span>Unofficial fan site · not affiliated with NetEase Games or Everstone Studio · <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">Discord</a></span></div>
+  <div class="wrap fbar"><span>WWM Archive · made by <b>Leon</b></span><span>Unofficial fan site · not affiliated with NetEase Games or Everstone Studio · <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">Discord</a></span></div>
 </footer>
 <script>
 {
@@ -282,11 +289,8 @@ const F=store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kin
 const save=()=>store.set('f',F);
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
-const packs={},urls={};
-function pack(u){return packs[u]||(packs[u]=fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).catch(e=>{delete packs[u];throw e}))}
-function thumbSrc(it){return pack(`t/${it.th}.json`).then(p=>{const u=p[it.id];if(!u)throw new Error('missing');return u})}
 const thObs='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(en=>{if(!en.isIntersecting)return;thObs.unobserve(en.target);loadTh(en.target)})},{rootMargin:'500px 300px'}):null;
-function loadTh(img){const it=byId[img.dataset.th];if(it&&it.th!==undefined)thumbSrc(it).then(u=>{img.src=u}).catch(()=>{img.removeAttribute('data-th')})}
+function loadTh(img){const it=byId[img.dataset.th];if(it&&it.th!==undefined){img.onerror=()=>{img.removeAttribute('data-th');img.removeAttribute('src')};img.src=`th/${it.id}.webp`}}
 function hydrate(){document.querySelectorAll('img[data-th]:not([src])').forEach(i=>{if(i.dataset.obs)return;i.dataset.obs=1;thObs?thObs.observe(i):loadTh(i)})}
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
@@ -403,9 +407,9 @@ function vWorld(){return `<section class="band" style="padding-top:96px"><div cl
 function vTimeline(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Chinese-server timeline <span class="brush">时</span></h2><p class="lead">The big Chinese updates since June 2026, oldest first.</p><ol class="tl">${D.tl.map(t=>`<li><time>${esc(t[3]||fd(t[0]))}</time><b>${esc(t[1])}</b><span class="muted">${esc(t[2])}</span></li>`).join('')}</ol></div></section>`}
 /* ---------- detail overlay ---------- */
 let ovList=[],ovIdx=-1,media=[],mi=0,lastFocus=null,curIt=null,loadingMedia=false;
-function mediaOf(it,buf){const m=[];
+function mediaOf(it){const m=[];
   if(it.direct){(it.img||[]).forEach(i=>m.push({t:'img',src:i[0],w:i[1],h:i[2]}));return m}
-  (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:buf.p[k]}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:buf.i[k],w:x[0],h:x[1]}));
+  (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1]}));
   const v=m.filter(x=>x.t==='video'),a=m.filter(x=>x.t==='anim'),im=m.filter(x=>x.t==='img');return im.length?[im[0],...v,...a,...im.slice(1)]:[...v,...a]}
 function stageHTML(it){
   if(loadingMedia)return `<div class="none">Loading pictures and clips…</div>`;
@@ -432,13 +436,14 @@ function openItem(id,push){
   const it=byId[id];if(!it)return;
   ovList=(list.length&&list.some(x=>x.id===id))?list:(cur==='cn'?items.filter(i=>i.st==='cn'):items.filter(i=>i.k===it.k||(OUTFIT.has(i.k)&&OUTFIT.has(it.k))));
   ovIdx=ovList.findIndex(x=>x.id===id);
-  curIt=it;mi=0;const hasM=(it.img&&it.img.length)||(it.vid&&it.vid.length);loadingMedia=!!hasM&&!it.direct;media=it.direct?mediaOf(it):[];
+  curIt=it;mi=0;loadingMedia=false;media=mediaOf(it);
   const tag=it.et==='official'?'':(it.et==='game files'?' · name from the game files, not yet announced':' · our translation');
   const kind=it.k==='Weapon skin'?`Weapon skin${it.sub?' · '+it.sub:''}`:it.k;
   const gl=it.st==='global'?(it.gd?`Released ${fd(it.gd)}`:'Released (date not tracked)'):it.st==='soon'?`Coming ${fd(it.gd)} (UTC+8)`:it.st==='cn'?'Not on global yet':'In the global game files; release not verified';
   $('#ovin').innerHTML=`<div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
+   <div class="acts"><button class="act" id="share" type="button">⤴ Share this item</button><a class="act" href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">⚑ Report a mistake</a></div>
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
     <div><dt>Global</dt><dd>${esc(gl)}</dd></div>
@@ -450,22 +455,25 @@ function openItem(id,push){
    </dl>
    ${it.nt?`<p class="note">${esc(it.nt)}</p>`:''}
    <div class="lk">${linksHTML(it)}</div></div>`;
+  document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
-  if(loadingMedia){pack(`m/${it.id}.json`).then(buf=>{if(curIt!==it)return;loadingMedia=false;media=mediaOf(it,buf);$('#stage').innerHTML=stageHTML(it);$('#th').innerHTML=thumbsHTML();$('#vcap').textContent=media.some(m=>m.t!=='img')?'Clips are official showcase videos and animations, shortened and re-encoded for size.':''}).catch(()=>{if(curIt!==it)return;loadingMedia=false;$('#stage').innerHTML='<div class="none">The pictures could not load. Check your connection and reopen this item.</div>'})}
+  $('#vcap').textContent=media.some(m=>m.t!=='img')?'Clips are official showcase videos and animations, shortened and re-encoded for size.':'';
   const ov=$('#ov');if(!ov.classList.contains('on')){lastFocus=document.activeElement;ov.classList.add('on');document.body.style.overflow='hidden'}
   ov.scrollTop=0;$('#ovclose').focus({preventScroll:true});
   if(push!==false&&location.hash!=='#'+id)history.replaceState(null,'','#'+id);
 }
 function setMedia(k){if(!media.length)return;mi=(k+media.length)%media.length;$('#stage').innerHTML=stageHTML(curIt);document.querySelectorAll('.thumbs button').forEach((b,j)=>b.setAttribute('aria-current',j===mi))}
-function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
+function closeOv(){const ov=$('#ov');ov.classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML='';history.replaceState(null,'','#'+cur);document.title=viewTitle(cur);if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true})}
 function step(d){if(ovIdx<0||!ovList.length)return;ovIdx=(ovIdx+d+ovList.length)%ovList.length;openItem(ovList[ovIdx].id)}
 function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id===id);if(!b)return;
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
   byId[b.id]=fake;list=[];openItem(b.id)}
 /* ---------- router ---------- */
+const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',wardrobe:'Wardrobe',weapons:'Weapon skins',cn:'Coming from CN',bosses:'Bosses',world:'Regions & modes',timeline:'Timeline'};
+function viewTitle(v){return v==='home'?TITLES.home:`${TITLES[v]||'WWM Archive'} · WWM Archive`}
 const VIEWS={home:vHome,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),cn:vCN,bosses:vBosses,world:vWorld,timeline:vTimeline};
 function show(v,keep){
-  const y=scrollY;cur=v;list=[];$('#view').innerHTML=VIEWS[v]();setNav();window.scrollTo(0,keep?y:0);
+  const y=scrollY;cur=v;list=[];$('#view').innerHTML=VIEWS[v]();setNav();document.title=viewTitle(v);window.scrollTo(0,keep?y:0);
   if(v==='wardrobe'||v==='weapons'){$('#sort').value=F.sort;renderGrid(v)}
   hydrate();
   $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
@@ -479,7 +487,13 @@ function route(){
   show('home');
 }
 /* ---------- events ---------- */
+function itemURL(it){return location.origin+location.pathname+'#'+it.id}
+function copyText(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise((ok,no)=>{const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')?ok():no()}catch(err){no(err)}a.remove()})}
+function shareItem(it,btn){const url=itemURL(it),title=`${it.en} · WWM Archive`;
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title,url}).catch(()=>{});return}
+  copyText(url).then(()=>{btn.textContent='✓ Link copied';btn.classList.add('ok')},()=>{btn.textContent='Copy failed — use the address bar';}).finally(()=>setTimeout(()=>{if(btn.isConnected){btn.textContent='⤴ Share this item';btn.classList.remove('ok')}},2200))}
 document.addEventListener('click',e=>{
+  const sh=e.target.closest('#share');if(sh&&curIt){shareItem(curIt,sh);return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
   const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;save();if(cur==='cn'){show('cn',true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
   if(e.target.closest('#vidonly')){F.vid=!F.vid;save();$('#vidonly').setAttribute('aria-pressed',F.vid);renderGrid(cur);return}
