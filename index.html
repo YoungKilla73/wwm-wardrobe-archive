@@ -339,6 +339,24 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.spotb{padding-top:34px;padding-bottom:6px}
+.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:1px solid var(--line2);background:linear-gradient(135deg,#161a22,#0e1016);overflow:hidden}
+.spimg{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/4.2;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
+.spimg .sbg{position:absolute;inset:-50px;background:center/cover no-repeat;filter:blur(30px) brightness(.45) saturate(1.2)}
+.spimg img{position:relative;max-width:100%;max-height:100%;object-fit:contain;transition:transform .6s ease}
+.spimg:hover img{transform:scale(1.03)}
+.spimg .play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:#0009;color:var(--gold2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.spinfo{padding:clamp(20px,3vw,38px);display:flex;flex-direction:column;gap:10px;justify-content:center}
+.spk{font:600 13px Cinzel,serif;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+.spinfo h3{margin:0;font:700 clamp(28px,3.6vw,44px)/1.1 "Noto Serif",serif;color:#fff6e4}
+.spcn{font:clamp(26px,3vw,38px)/1.1 "Ma Shan Zheng",serif;color:var(--gold)}
+.spmeta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;color:var(--muted);font-size:14px}
+.spmeta .st{position:static}
+.spav{margin:0;color:var(--text)}.spd{margin:0;color:#cfc6b6;font-size:15px}
+.sppc{display:flex;flex-wrap:wrap;gap:6px}.sppc img{width:56px;height:56px;object-fit:cover;border:1px solid var(--line);background:#0d0f14}
+.spact{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.spact .btn{cursor:pointer;font-size:13px}
+@media(max-width:860px){.spot{grid-template-columns:minmax(0,1fr)}.spimg{aspect-ratio:4/3.4}}
 .tl{--lw:230px;position:relative;border:1px solid var(--line);background:var(--ink2);padding:6px 0 10px}
 .tlrow{display:grid;grid-template-columns:var(--lw) 1fr;align-items:center;min-height:30px;text-decoration:none;color:var(--text)}
 a.tlrow:hover{background:rgba(216,195,145,.06)}a.tlrow:hover .tln{color:var(--gold2)}
@@ -489,6 +507,22 @@ function card(it){
 }
 function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
+function spotHTML(){
+  const pool=items.filter(i=>i.img&&i.img.length&&i.rc!=='wgm'&&i.k==='Outfit set'&&i.st!=='unconfirmed'&&i.img[0][1]>=i.img[0][0]*1.05&&(i.ri==null||i.ri>0)&&avState(i).k!=='gone').sort((a,b)=>a.id.localeCompare(b.id));
+  if(!pool.length)return '';
+  const now=new Date(),day=Math.floor((now.getTime()-now.getTimezoneOffset()*6e4)/864e5),it=pool[(day*7919)%pool.length],a=avState(it);
+  const kind=it.k==='Weapon skin'?`Weapon skin${it.sub?' · '+it.sub:''}`:it.k,src=`g/${it.id}_0.webp`;
+  const pcs=(it.pc||[]).map((p,k)=>p[2]?`<img loading="lazy" src="p/${esc(it.id)}_${k}_${p[2].includes(pg)?pg:p[2][0]}.webp" alt="${esc(p[0])}" title="${esc(p[0])}">`:'').filter(Boolean).slice(0,8).join('');
+  const txt=it.d||it.nt||'';
+  return `<section class="band spotb"><div class="wrap"><div class="spot">
+   <button type="button" class="spimg" data-open="${esc(it.id)}" aria-label="Open ${esc(it.en)}"><span class="sbg" style="background-image:url(&quot;${esc(src)}&quot;)"></span><img src="${esc(src)}" alt="" loading="lazy">${it.vid&&it.vid.length?'<span class="play" aria-hidden="true">▶</span>':''}</button>
+   <div class="spinfo"><div class="spk">Spotlight of the day · ${esc(now.toLocaleDateString(undefined,{month:'long',day:'numeric'}))}</div>
+    <h3>${esc(it.en)}</h3>${it.cn?`<div class="spcn">${esc(it.cn)}</div>`:''}
+    <div class="spmeta">${stBadge(it)}<span>${esc(kind)}</span><span>${esc(priceShort(it))}</span></div>
+    <p class="spav">${esc(a.d)}</p>${txt?`<p class="spd">${esc(txt.length>220?txt.slice(0,217)+'…':txt)}</p>`:''}
+    ${pcs?`<div class="sppc">${pcs}</div>`:''}
+    <div class="spact"><button type="button" class="btn red" data-open="${esc(it.id)}">${it.k==='Outfit set'?'See the full set':'See the skin'}</button><button type="button" class="btn ghost" id="sprnd">🎲 Surprise me</button></div>
+   </div></div></div></section>`}
 function vHome(){
   const out=items.filter(i=>OUTFIT.has(i.k)),w=items.filter(i=>i.k==='Weapon skin'),cn=items.filter(i=>i.st==='cn'),vids=items.reduce((a,i)=>a+(i.vid?i.vid.length:0),0);
   const latestCN=[...cn].sort((a,b)=>(b.cd||'').localeCompare(a.cd||'')).slice(0,14);
@@ -504,6 +538,7 @@ function vHome(){
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
   <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
   <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?vid=1','Outfits with clips'],['#extras','Hairstyles &amp; companions']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
+  ${spotHTML()}
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Coming to global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
    ${saved.size?`<div class="rowhead"><h3>Your saved items ♥ <a class="rowlink" href="#list">Open my list →</a></h3><div class="railnav"><button data-rail="rs" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rs" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rs">${items.filter(i=>saved.has(i.id)).map(card).join('')}</div>`:''}
@@ -853,6 +888,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sbtn,#tbsearch')){openSearch();return}
   if(e.target.closest('#spx')||e.target.id==='sp'){closeSearch();return}
   if(e.target.closest('#sres a.all')){closeSearch()}
+  const op=e.target.closest('[data-open]');if(op){openItem(op.dataset.open);return}
+  if(e.target.closest('#sprnd')){const l=items.filter(i=>i.img&&i.img.length);openItem(l[Math.floor(Math.random()*l.length)].id);return}
   const hb=e.target.closest('[data-hit]');if(hb){closeSearch();openItem(hb.dataset.hit);return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
   const ch=e.target.closest('.chip[data-f]');if(ch){F[ch.dataset.f]=ch.dataset.v;save();if(cur==='cn'){show('cn',true);return}document.querySelectorAll(`.chip[data-f="${ch.dataset.f}"]`).forEach(b=>b.setAttribute('aria-pressed',b===ch));renderGrid(cur);return}
@@ -894,7 +931,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201m',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201n',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
