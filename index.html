@@ -180,7 +180,8 @@ select.sel{min-height:44px;background:var(--panel);border:1px solid var(--line2)
 .cb .en{font-weight:600;font-size:15px;line-height:1.3;color:#f3ecdf}
 .cb .cn{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--gold)}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
-.tag{font-size:11.5px;line-height:1;padding:5px 6px;border:1px solid var(--line2);color:#cfc6b6;white-space:nowrap}
+.tag{font-size:11.5px;line-height:1;padding:5px 6px;border:1px solid var(--line2);color:#cfc6b6;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cb{overflow:hidden}
 .tag.t-Gacha{border-color:#9b6fd0;color:#e3d2ff;background:#2a1f3a}
 .tag.t-Shop{border-color:var(--gold);color:var(--gold2);background:#2a2314}
 .tag.t-Free{border-color:var(--jade);color:#bff3e6}
@@ -237,7 +238,8 @@ table.gt{width:100%;border-collapse:collapse;font-size:15px}
 .gt th,.gt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 .gt th{font:600 13px Cinzel,serif;color:var(--gold);letter-spacing:.05em}
 /* detail overlay */
-.ov{position:fixed;inset:0;z-index:60;background:#07080c;display:none;overflow:auto}
+.ov{position:fixed;inset:0;z-index:60;background:#07080c;display:none;overflow-y:auto;overflow-x:hidden}
+.sim{min-width:0;max-width:100%}.sim .rail{max-width:100%}
 .ov.on{display:block}
 .ovin{max-width:1240px;margin:0 auto;padding:72px max(3vw,14px) 40px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px}
 @media(max-width:900px){.ovin{grid-template-columns:minmax(0,1fr);padding-top:62px}}
@@ -326,7 +328,7 @@ const fm=d=>{const[y,m]=d.split('-');return `${['January','February','March','Ap
 const ST={global:'Global',soon:'Coming to global',cn:'CN only',unconfirmed:'Unconfirmed'};
 const OUTFIT=new Set(['Outfit set','Outfit']);
 const POOL={wardrobe:i=>OUTFIT.has(i.k),weapons:i=>i.k==='Weapon skin',extras:i=>!OUTFIT.has(i.k)&&i.k!=='Weapon skin'};
-const XK=['Hairstyle','Effect','Companion','Mount','Extra'],XKL={Hairstyle:'Hairstyles',Effect:'Effects',Companion:'Companions',Mount:'Mounts',Extra:'Extras'};
+const XK=['Hairstyle','Effect','Companion','Mount','Extra'],XKL={Hairstyle:'Hairstyles',Effect:'VFX & effects',Companion:'Companions',Mount:'Mounts',Extra:'Extras'};
 const AVL={all:'All',now:'Available now',gone:'Gone',coming:'Coming'};
 const lt=iso=>{try{return new Date(iso).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return iso.slice(0,10)}};
 const ld=iso=>{try{return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return iso.slice(0,10)}};
@@ -373,7 +375,7 @@ function loadTh(img){const it=byId[img.dataset.th];if(it&&it.th!==undefined){img
 function hydrate(){document.querySelectorAll('img[data-th]:not([src])').forEach(i=>{if(i.dataset.obs)return;i.dataset.obs=1;thObs?thObs.observe(i):loadTh(i)})}
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
-  const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':it.k)].filter(Boolean);const ps=priceShort(it);
+  const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:''].filter(Boolean);const ps=priceShort(it);
   return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
@@ -435,13 +437,13 @@ function toolbar(kind){
 }
 function vCatalog(kind){
   const title={wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics'}[kind],zh={wardrobe:'衣',weapons:'兵',extras:'饰'}[kind];
-  const intro=kind==='extras'?'Hairstyles, effects, companion outfits, mounts and other extras, on both servers. Most were announced on the Chinese server, so many are CN only for now.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
+  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. VFX pictures and clips come from the official posts.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
   return `<section class="band" style="padding-top:96px;padding-bottom:10px"><div class="wrap"><h2 class="h2">${title} <span class="brush">${zh}</span></h2><p class="lead">${intro}</p></div></section>${toolbar(kind)}<section class="band" style="padding-top:6px"><div class="wrap"><div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div></section>`;
 }
 function filtered(kind){
   let p=items.filter(POOL[kind]);
   const q=F.q.trim().toLowerCase();
-  if(q)p=p.filter(i=>(i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')).toLowerCase().includes(q));
+  if(q)p=p.filter(i=>(i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q));
   if(F.av!=='all')p=p.filter(i=>avState(i).k===F.av);
   if(F.st!=='all')p=p.filter(i=>i.st===F.st);
   if(F.ty!=='all')p=p.filter(i=>i.ty===F.ty);
@@ -581,6 +583,8 @@ function openItem(id,push){
     <div><dt>Type</dt><dd>${esc(it.ty||'Other')}</dd></div>
     <div><dt>Price</dt><dd>${priceLong(it)}</dd></div>
     ${OUTFIT.has(it.k)?`<div><dt>Elegance</dt><dd>${elegHTML(it)}</dd></div>`:''}
+    ${it.k==='Effect'&&(it.for||it.rar)?`<div><dt>Applies to</dt><dd>${esc(it.for||'—')}${it.sub?` <span class="muted">(${esc(it.sub.replace(' VFX',''))})</span>`:''}${it.rar&&it.rar!=='Shop'?` · ${esc(it.rar)}`:''}</dd></div>`:''}
+    ${it.rf?`<div><dt>Reforges</dt><dd>${it.rf.t.length?`<div class="pieces">${it.rf.t.map((n,k)=>`<span>Tier ${['I','II','III','IV','V','VI','VII'][k]}${n&&!/ [IVX]+$/.test(n)?` <i>· ${esc(n)}</i>`:''}</span>`).join('')}</div>`:''}${it.rf.v.length?`<div class="avwhy" style="margin-top:8px">Reforge variants:</div><div class="pieces">${it.rf.v.map(v=>`<span>${esc(v[0])} <i>· ${esc(v[1])}</i></span>`).join('')}</div>`:''}<span class="avwhy">Upgrading the weapon changes its look at each tier.${it.lk&&it.lk.wgm?` Pictures of every tier: <a href="${esc(it.lk.wgm)}" target="_blank" rel="noopener">Where Guilds Meet ↗</a>`:''}</span></dd></div>`:''}
     ${it.pc&&it.pc.length?`<div><dt>In the set</dt><dd><div class="pieces">${it.pc.map(p=>`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`).join('')}</div></dd></div>`:''}
     ${it.var?`<div><dt>Variants</dt><dd>${it.var} versions of this set exist in the game files (for example a separate top-and-bottom version).</dd></div>`:''}
    </dl>
@@ -657,7 +661,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261130i',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201a',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
