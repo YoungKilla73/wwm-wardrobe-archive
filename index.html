@@ -81,6 +81,13 @@ footer a{color:var(--gold2)}
 .act{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--line2);background:#1a1e27;color:#e8dcc0;font:14px "Noto Serif",serif;text-decoration:none;cursor:pointer}
 .act:hover{border-color:var(--gold2);color:#fff3d6}
 .act.ok{border-color:var(--jade);color:#bfe6dd}
+.av{position:absolute;left:8px;bottom:8px;font:600 11px "Noto Serif",serif;padding:4px 7px;white-space:nowrap;border:1px solid}
+.av-now{background:#0f2a25e8;color:#bff3e6;border-color:var(--jade)}
+.av-gone{background:#18191ce8;color:#b7b2a9;border-color:#5b5a57}
+.av-soon{background:#3a2a0ee8;color:#ffe2a6;border-color:#d8a64a}
+.avline{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.avline .av{position:static}
+.avwhy{display:block;color:var(--muted);font-size:13.5px;margin-top:4px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border:1px solid var(--gold);background:linear-gradient(#b8892e,#8c6424);color:#fff6df;text-decoration:none;font:600 15px Cinzel,serif;letter-spacing:.08em;cursor:pointer}
 .btn:before,.btn:after{content:"◆";font-size:8px;color:#ffe6a6}
@@ -270,7 +277,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
   <div class="wrap fcols">
     <div><h4>About this archive</h4><p>An unofficial, fan-made reference for <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">our Discord</a>. It is not affiliated with, endorsed by or connected to NetEase Games or Everstone Studio. All game art and clips belong to their owners and are shown from the official posts linked on each item.</p></div>
     <div><h4>Where the facts come from</h4><p>Pictures, clips and Chinese-server dates: the official 燕云十六声 posts on TapTap and Bilibili and the official global news site. Global names, set contents and global release dates were cross-checked with <a href="https://www.whereguildsmeet.org/cosmetics/all">Where Guilds Meet</a> and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814">Game8</a>.</p></div>
-    <div><h4>Reading the labels</h4><p><b>Global</b> = released on the global server. <b>Coming to global</b> = officially dated. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p></div>
+    <div><h4>Reading the labels</h4><p><b>Global</b> = released on the global server. <b>Coming to global</b> = dated by an official post or the game's shop schedule. <b>Available / Gone</b> = whether you can get it on global right now, worked out from official end dates and banner and Battle Pass schedules; "probably" marks estimates. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p></div>
   </div>
   <div class="wrap fbar"><span>WWM Archive · made by <b>Leon</b></span><span>Unofficial fan site · not affiliated with NetEase Games or Everstone Studio · <a href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">Discord</a></span></div>
 </footer>
@@ -283,9 +290,23 @@ const fd=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return `${MON[+m-1]} ${+d
 const fm=d=>{const[y,m]=d.split('-');return `${['January','February','March','April','May','June','July','August','September','October','November','December'][+m-1]} ${y}`};
 const ST={global:'Global',soon:'Coming to global',cn:'CN only',unconfirmed:'Unconfirmed'};
 const OUTFIT=new Set(['Outfit set','Outfit']);
+const AVL={all:'All',now:'Available now',gone:'Gone',coming:'Coming'};
+const lt=iso=>{try{return new Date(iso).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return iso.slice(0,10)}};
+const ld=iso=>{try{return new Date(iso).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}catch(e){return iso.slice(0,10)}};
+function avState(it){
+  const now=Date.now(),a=it.av||{};
+  if(it.st==='cn')return{k:'coming',t:'Coming',d:'Out in China, not on global yet.'};
+  if(it.st==='unconfirmed')return{k:'coming',t:'Coming',d:'In the global game files, but no global release is confirmed yet.'};
+  if(a.s&&now<Date.parse(a.s))return{k:'coming',t:'Coming',d:`Arrives on global ${lt(a.s)} (your time).`,r:a.r};
+  if(a.e&&now>=Date.parse(a.e))return{k:'gone',t:a.est?'Probably gone':'Gone',d:`${a.est?'Probably ended':'Ended'} ${ld(a.e)}.`,r:a.r};
+  if(a.k==='gone')return{k:'gone',t:'Gone',d:'No longer available on global.',r:a.r};
+  const left=a.e?(Date.parse(a.e)-now)/864e5:null,dl=left===null?0:Math.max(1,Math.ceil(left));
+  return{k:'now',t:a.est?'Probably available':'Available now',d:a.e?`${a.est?'Probably until':'Until'} ${lt(a.e)} (your time)${left<14?` · ${dl} day${dl>1?'s':''} left`:''}.`:(a.est?'No end date known.':'No end date — permanent.'),r:a.r,soon:left!==null&&left<14&&!a.est};
+}
+function avBadge(it){if(it.st!=='global')return '';const a=avState(it);const cls=a.k==='gone'?'av-gone':(a.soon?'av-soon':'av-now');const t=a.k==='gone'?'Gone':(a.soon?'Ends '+ld(it.av.e).replace(/, \d{4}$/,''):'Available');return `<span class="av ${cls}">${esc(t)}</span>`}
 let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
-const F=store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'});
+const F=Object.assign({av:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
@@ -295,7 +316,7 @@ function hydrate(){document.querySelectorAll('img[data-th]:not([src])').forEach(
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':it.k),it.src&&it.src!=='Other'?it.src:''].filter(Boolean);
-  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span><span class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
+  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span><span class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
@@ -304,6 +325,7 @@ function vHome(){
   const latestCN=[...cn].sort((a,b)=>(b.cd||'').localeCompare(a.cd||'')).slice(0,14);
   const latestGL=items.filter(i=>i.st==='global'&&i.gd&&(i.img||i.vid)).sort((a,b)=>b.gd.localeCompare(a.gd)).slice(0,14);
   const soon=items.filter(i=>i.st==='soon');
+  const leaving=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&(Date.parse(i.av.e)-Date.now())<35*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));
   return `<section class="hero"><img class="bg" src="img/hero_main.webp" alt=""><div class="in">
    <h1>The Wardrobe Archive</h1>
    <div class="sub">Where Winds Meet · <span>Global</span> &amp; <span>Chinese</span> server</div>
@@ -313,6 +335,7 @@ function vHome(){
   <div class="stats"><div><b>${out.length}</b><span>outfits</span></div><div><b>${w.length}</b><span>weapon skins</span></div><div><b>${cn.length}</b><span>items only on CN</span></div><div><b>${vids}</b><span>official clips</span></div></div>
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Dated for global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
+   ${leaving.length?`<div class="rowhead"><h3>Leaving global soon</h3><div class="railnav"><button data-rail="r0" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r0" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="r0">${leaving.map(card).join('')}</div>`:''}
    <div class="rowhead"><h3>Newest on the Chinese server</h3><div class="railnav"><button data-rail="r1" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r1" data-d="1" aria-label="Scroll right">›</button></div></div>
    <div class="rail" id="r1">${latestCN.map(card).join('')}</div>
    <div class="rowhead"><h3>Latest arrivals on global</h3><div class="railnav"><button data-rail="r2" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r2" data-d="1" aria-label="Scroll right">›</button></div></div>
@@ -321,7 +344,7 @@ function vHome(){
   <section class="band mist"><div class="wrap">
    <h2 class="h2">How to read a card <span class="brush">识</span></h2>
    <p class="lead muted">Tap any card for the full gallery, clips, every piece in the set and how to get it. Use ‹ › or your arrow keys to flip through items.</p>
-   <div class="legend"><div><span class="st s-global">Global</span><br>Released on the global server.</div><div><span class="st s-soon">Coming to global</span><br>Officially dated for global.</div><div><span class="st s-cn">CN only</span><br>Out in China, not on global yet.</div><div><span class="st s-unconfirmed">Unconfirmed</span><br>In the global files, release not verified.</div></div>
+   <div class="legend"><div><span class="st s-global">Global</span><br>Released on the global server.</div><div><span class="st s-soon">Coming to global</span><br>Dated for global by an official post or the game's shop schedule.</div><div><span class="st s-cn">CN only</span><br>Out in China, not on global yet.</div><div><span class="st s-unconfirmed">Unconfirmed</span><br>In the global files, release not verified.</div><div><span class="av av-now" style="position:static">Available</span> <span class="av av-soon" style="position:static">Ends Dec 10</span> <span class="av av-gone" style="position:static">Gone</span><br>Whether you can get it on global right now. Limited items show the day they leave.</div></div>
   </div></section>
   <section class="band"><div class="wrap"><h2 class="h2">More from the Chinese server</h2>
    <div class="tiles">
@@ -340,6 +363,7 @@ function toolbar(kind){
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search English or Chinese name…" value="${esc(F.q)}" aria-label="Search">
    <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option></select>
    <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button></div>
+   <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">How to get</span>${srcs.map(s=>`<button class="chip" data-f="src" data-v="${s}" aria-pressed="${F.src===s}">${s==='all'?'Any':s}<span class="n">${s==='all'?pool.length:cnt(i=>i.src===s)}</span></button>`).join('')}</div>
    ${kind==='weapons'?`<div class="trow chips-scroll"><span class="lbl">Weapon</span>${['all',...wts].map(s=>`<button class="chip" data-f="wt" data-v="${esc(s)}" aria-pressed="${F.wt===s}">${s==='all'?'All':esc(s)}</button>`).join('')}</div>`:''}
@@ -354,6 +378,7 @@ function filtered(kind){
   let p=items.filter(kind==='wardrobe'?i=>OUTFIT.has(i.k):i=>i.k==='Weapon skin');
   const q=F.q.trim().toLowerCase();
   if(q)p=p.filter(i=>(i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')).toLowerCase().includes(q));
+  if(F.av!=='all')p=p.filter(i=>avState(i).k===F.av);
   if(F.st!=='all')p=p.filter(i=>i.st===F.st);
   if(F.src!=='all')p=p.filter(i=>i.src===F.src);
   if(kind==='weapons'&&F.wt!=='all')p=p.filter(i=>i.sub===F.wt);
@@ -446,6 +471,7 @@ function openItem(id,push){
    <div class="acts"><button class="act" id="share" type="button">⤴ Share this item</button><a class="act" href="https://discord.gg/85FNubm4aU" target="_blank" rel="noopener">⚑ Report a mistake</a></div>
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
+    <div><dt>Availability</dt><dd>${(()=>{const a=avState(it);return `<span class="avline"><span class="av av-${a.k==='now'?(a.soon?'soon':'now'):(a.k==='gone'?'gone':'soon')}">${esc(a.t)}</span>${esc(a.d)}</span>${a.r?`<span class="avwhy">${esc(a.r)}</span>`:''}`})()}</dd></div>
     <div><dt>Global</dt><dd>${esc(gl)}</dd></div>
     <div><dt>China</dt><dd>${it.cd?'Released '+fd(it.cd):'Date not listed'}</dd></div>
     <div><dt>How to get</dt><dd>${esc(howText(it))}</dd></div>
