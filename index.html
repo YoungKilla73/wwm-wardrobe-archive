@@ -153,6 +153,14 @@ select.sel{min-height:44px;background:var(--panel);border:1px solid var(--line2)
 .cb .cn{font-family:"Noto Serif SC",serif;font-size:13px;color:var(--gold)}
 .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
 .tag{font-size:11.5px;line-height:1;padding:5px 6px;border:1px solid var(--line2);color:#cfc6b6;white-space:nowrap}
+.tag.t-Gacha{border-color:#9b6fd0;color:#e3d2ff;background:#2a1f3a}
+.tag.t-Shop{border-color:var(--gold);color:var(--gold2);background:#2a2314}
+.tag.t-Free{border-color:var(--jade);color:#bff3e6}
+.pm{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12.5px;color:#d9cfbd;margin-top:2px}
+.pm .el{color:#f0c9e8}
+.elp{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.elp span{font-size:13px;padding:4px 7px;background:var(--panel2);border:1px solid var(--line)}
+.muted2{color:var(--muted);font-size:13.5px}
 .st{position:absolute;left:8px;top:8px;font:600 11px "Noto Serif",serif;padding:5px 7px;letter-spacing:.02em;white-space:nowrap}
 .s-global{background:#1b1710e6;color:var(--gold2);border:1px solid var(--gold)}
 .s-cn{background:#8f2620ee;color:#fff0e8;border:1px solid #e2776c}
@@ -268,7 +276,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
     <div><h4>Credits</h4><dl>
       <dt>Created by</dt><dd><b>Leon</b> — idea, curation and upkeep of the archive.</dd>
       <dt>Official sources</dt><dd>燕云十六声 official posts on <a href="https://www.taptap.cn/app/239372" target="_blank" rel="noopener">TapTap</a> and <a href="https://space.bilibili.com/1567141152" target="_blank" rel="noopener">Bilibili</a>, and the <a href="https://www.wherewindsmeetgame.com/news/" target="_blank" rel="noopener">Where Winds Meet global news</a>.</dd>
-      <dt>Data cross-checks</dt><dd><a href="https://www.whereguildsmeet.org/cosmetics/all" target="_blank" rel="noopener">Where Guilds Meet</a> for set contents and global dates, and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814" target="_blank" rel="noopener">Game8</a> for released outfits. Thank you to both fan teams.</dd>
+      <dt>Data cross-checks</dt><dd><a href="https://www.whereguildsmeet.org/cosmetics/all" target="_blank" rel="noopener">Where Guilds Meet</a> for set contents and global dates, and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814" target="_blank" rel="noopener">Game8</a> for released outfits and elegance values. Gacha cost maths uses Game8's rates (1 Harmonic Core every 131 Celestial Echo draws; 1 Core = 5 Sound Jade). Thank you to both fan teams.</dd>
       <dt>Game art &amp; clips</dt><dd>Where Winds Meet and all game art, clips, names and logos belong to NetEase Games and Everstone Studio. Shown for fan reference from the official posts linked on each item.</dd>
       <dt>Fonts</dt><dd>Cinzel, Noto Serif, Noto Serif SC and Ma Shan Zheng from Google Fonts.</dd>
     </dl></div>
@@ -302,10 +310,25 @@ function avState(it){
   const left=a.e?(Date.parse(a.e)-now)/864e5:null,dl=left===null?0:Math.max(1,Math.ceil(left));
   return{k:'now',t:a.est?'Probably available':'Available now',d:a.e?`${a.est?'Probably until':'Until'} ${lt(a.e)} (your time)${left<14?` · ${dl} day${dl>1?'s':''} left`:''}.`:(a.est?'No end date known.':'No end date — permanent.'),r:a.r,soon:left!==null&&left<14&&!a.est};
 }
+const TYPES=['Shop','Gacha','Battle Pass','Event','Free'];
+function priceShort(it){if(it.pr)return it.pr;return({Gacha:'Draw only',Free:'Free','Battle Pass':'Battle Pass',Event:'Event reward',Shop:'Price not listed'})[it.ty]||''}
+function priceLong(it){
+  const cn=it.st==='cn'?' (Chinese server price)':'';
+  if(it.pr){let t=esc(it.pr)+cn;if(it.pd)t+=`<span class="avwhy">Gacha currency: about ${it.pd.toLocaleString()} Celestial Echo draws at the guaranteed rate (1 Harmonic Core every 131 draws; 1 Core = 5 Sound Jade). Lucky pulls can cost less.</span>`;else if(it.ty==='Gacha')t+='<span class="avwhy">Gacha item: the price is in the banner\'s own currency.</span>';return t}
+  if(it.ty==='Gacha')return 'Draw only, no direct price.<span class="avwhy">You get it by drawing on the banner; how much it costs depends on luck.</span>';
+  if(it.ty==='Free')return 'Free';
+  if(it.ty==='Battle Pass')return 'Battle Pass reward (paid track).';
+  if(it.ty==='Event')return 'Event reward.';
+  return '<span class="muted2">Price not listed yet.</span>';
+}
+function elegHTML(it){
+  const e=it.el;if(!e)return '<span class="muted2">Not listed yet. Elegance values come from Game8 and only cover released global outfits so far.</span>';
+  return `<b>${e.t.toLocaleString()}</b> total${e.r?` · ${esc(e.r)}`:''}${e.p&&e.p.length?`<div class="elp">${e.p.map(x=>`<span>${esc(x[0])} · ${Number(x[1]).toLocaleString()}</span>`).join('')}</div>`:''}`;
+}
 function avBadge(it){if(it.st!=='global')return '';const a=avState(it);const cls=a.k==='gone'?'av-gone':(a.soon?'av-soon':'av-now');const t=a.k==='gone'?'Gone':(a.soon?'Ends '+ld(it.av.e).replace(/, \d{4}$/,''):'Available');return `<span class="av ${cls}">${esc(t)}</span>`}
 let D=null,items=[],byId={},cur='home',list=[],shown=0,obs=null;
 const store={get(k,d){try{const v=localStorage.getItem('wwa-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('wwa-'+k,JSON.stringify(v))}catch(e){}}};
-const F=Object.assign({av:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
+const F=Object.assign({av:'all',ty:'all'},store.get('f',{q:'',st:'all',src:'all',sort:'new',vid:false,wt:'all',kind:'all'}));
 const save=()=>store.set('f',F);
 function stBadge(it){let t=ST[it.st];if(it.st==='soon'&&it.gd)t+=' · '+fd(it.gd).replace(/, \d+$/,'');return `<span class="st s-${it.st}">${esc(t)}</span>`}
 function sortDate(it){return it.st==='global'?(it.gd||it.cd||''):(it.cd||it.gd||'')}
@@ -314,8 +337,8 @@ function loadTh(img){const it=byId[img.dataset.th];if(it&&it.th!==undefined){img
 function hydrate(){document.querySelectorAll('img[data-th]:not([src])').forEach(i=>{if(i.dataset.obs)return;i.dataset.obs=1;thObs?thObs.observe(i):loadTh(i)})}
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
-  const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':it.k),it.src&&it.src!=='Other'?it.src:''].filter(Boolean);
-  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span><span class="tags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
+  const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':it.k)].filter(Boolean);const ps=priceShort(it);
+  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${it.el.t.toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
@@ -360,11 +383,11 @@ function toolbar(kind){
   const wts=[...new Set(pool.map(i=>i.sub).filter(Boolean))].sort();
   return `<div class="tools"><div class="wrap">
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search English or Chinese name…" value="${esc(F.q)}" aria-label="Search">
-   <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option></select>
+   <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="el">Most elegance</option></select>
    <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button></div>
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
-   <div class="trow chips-scroll"><span class="lbl">How to get</span>${srcs.map(s=>`<button class="chip" data-f="src" data-v="${s}" aria-pressed="${F.src===s}">${s==='all'?'Any':s}<span class="n">${s==='all'?pool.length:cnt(i=>i.src===s)}</span></button>`).join('')}</div>
+   <div class="trow chips-scroll"><span class="lbl">Type</span>${['all',...TYPES].filter(s=>s==='all'||cnt(i=>i.ty===s)).map(s=>`<button class="chip" data-f="ty" data-v="${s}" aria-pressed="${F.ty===s}">${s==='all'?'Any':s}<span class="n">${s==='all'?pool.length:cnt(i=>i.ty===s)}</span></button>`).join('')}</div>
    ${kind==='weapons'?`<div class="trow chips-scroll"><span class="lbl">Weapon</span>${['all',...wts].map(s=>`<button class="chip" data-f="wt" data-v="${esc(s)}" aria-pressed="${F.wt===s}">${s==='all'?'All':esc(s)}</button>`).join('')}</div>`:''}
   </div></div>`;
 }
@@ -379,12 +402,13 @@ function filtered(kind){
   if(q)p=p.filter(i=>(i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')).toLowerCase().includes(q));
   if(F.av!=='all')p=p.filter(i=>avState(i).k===F.av);
   if(F.st!=='all')p=p.filter(i=>i.st===F.st);
-  if(F.src!=='all')p=p.filter(i=>i.src===F.src);
+  if(F.ty!=='all')p=p.filter(i=>i.ty===F.ty);
   if(kind==='weapons'&&F.wt!=='all')p=p.filter(i=>i.sub===F.wt);
   if(F.vid)p=p.filter(i=>i.vid&&i.vid.length);
   if(F.sort==='az')p.sort((a,b)=>a.en.localeCompare(b.en));
+  else if(F.sort==='el')p.sort((a,b)=>((b.el&&b.el.t)||-1)-((a.el&&a.el.t)||-1));
   else p.sort((a,b)=>{const c=sortDate(b).localeCompare(sortDate(a));return F.sort==='old'?-c:c});
-  if(F.sort!=='az'){const nd=p.filter(i=>!sortDate(i));p=p.filter(i=>sortDate(i)).concat(nd)}
+  if(F.sort!=='az'&&F.sort!=='el'){const nd=p.filter(i=>!sortDate(i));p=p.filter(i=>sortDate(i)).concat(nd)}
   return p;
 }
 function renderGrid(kind){
@@ -474,7 +498,9 @@ function openItem(id,push){
     <div><dt>Global</dt><dd>${esc(gl)}</dd></div>
     <div><dt>China</dt><dd>${it.cd?'Released '+fd(it.cd):'Date not listed'}</dd></div>
     <div><dt>How to get</dt><dd>${esc(howText(it))}</dd></div>
-    ${it.pr?`<div><dt>Price</dt><dd>${esc(it.pr)}${it.st==='cn'?' (Chinese server)':''}</dd></div>`:''}
+    <div><dt>Type</dt><dd>${esc(it.ty||'Other')}</dd></div>
+    <div><dt>Price</dt><dd>${priceLong(it)}</dd></div>
+    ${OUTFIT.has(it.k)?`<div><dt>Elegance</dt><dd>${elegHTML(it)}</dd></div>`:''}
     ${it.pc&&it.pc.length?`<div><dt>In the set</dt><dd><div class="pieces">${it.pc.map(p=>`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`).join('')}</div></dd></div>`:''}
     ${it.var?`<div><dt>Variants</dt><dd>${it.var} versions of this set exist in the game files (for example a separate top-and-bottom version).</dd></div>`:''}
    </dl>
@@ -539,7 +565,7 @@ window.addEventListener('scroll',()=>{$('#nav').classList.toggle('solid',scrollY
 $('#totop').addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 window.addEventListener('hashchange',route);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261130c',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261130d',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
