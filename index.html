@@ -343,6 +343,9 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.ph .nw{position:absolute;right:8px;top:8px;z-index:2;font:700 10.5px/1 "Noto Serif",serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;background:linear-gradient(#e2776c,#a8352c);color:#fff3e6;border:1px solid #f2a59b;box-shadow:0 2px 8px #0008}
+.ph:has(.sv) .nw{top:40px}
+#ovin.fade{animation:vfade .24s ease-out}
 #view.fade{animation:vfade .28s ease-out}
 @keyframes vfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#view.fade,.ph{animation:none!important}}
@@ -510,7 +513,8 @@ function hydrate(){document.querySelectorAll('.ph>img').forEach(i=>{if(i.complet
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:''].filter(Boolean);const ps=priceShort(it);
-  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
+  const rd=it.st==='global'?it.gd:(it.st==='cn'?it.cd:''),age=rd?(Date.now()-Date.parse(rd+'T05:00:00+08:00'))/864e5:99,nw=age>=0&&age<14;
+  return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
 function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
@@ -826,6 +830,7 @@ function openItem(id,push){
    </dl>
    ${it.nt?`<p class="note">${esc(it.nt)}</p>`:''}
    <div class="lk">${linksHTML(it)}</div></div>${simHTML(it)}`;
+  {const oi=$('#ovin');oi.classList.remove('fade');void oi.offsetWidth;oi.classList.add('fade')}
   document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
   {const W=`<a href="${esc((it.lk&&it.lk.wgm)||'https://www.whereguildsmeet.org/cosmetics/all')}">Where Guilds Meet ↗</a>`,pcs=it.pc&&it.pc.some(p=>p[2]);const c=[];
@@ -940,7 +945,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201o',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201p',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
