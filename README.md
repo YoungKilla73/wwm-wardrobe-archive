@@ -1,0 +1,7 @@
+# WWM Wardrobe Archive
+
+Unofficial fan archive of every Where Winds Meet (燕云十六声) outfit and weapon skin on the global and Chinese servers: official art and clips, every piece in each set, how to get it, prices and release dates.
+
+Not affiliated with or endorsed by NetEase or Everstone Studio. Game art and clips belong to their owners.
+
+Static site: open `index.html` or serve the folder with any web server.
