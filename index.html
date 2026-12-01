@@ -345,6 +345,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.cdn{display:inline-block;margin:0 6px 4px 0;font:600 12px/1.6 "Noto Serif",serif;color:#1d1609;background:linear-gradient(#ecd08a,#c9a45c);padding:0 7px}
 .bpn{display:flex;align-items:center;gap:10px;text-decoration:none}.bpn img{width:34px;height:42px;object-fit:cover;border:1px solid var(--line);flex:none}.bpn .bpt{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.bpn:hover .bpt{color:var(--gold2)}
 .ph .nw{position:absolute;right:8px;top:8px;z-index:2;font:700 10.5px/1 "Noto Serif",serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;background:linear-gradient(#e2776c,#a8352c);color:#fff3e6;border:1px solid #f2a59b;box-shadow:0 2px 8px #0008}
 .ph:has(.sv) .nw{top:40px}
@@ -735,7 +736,7 @@ function vNow(){
   const gone=items.filter(i=>i.st==='global'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)<=now&&now-Date.parse(i.av.e)<45*864e5).sort((a,b)=>b.av.e.localeCompare(a.av.e));
   const perm=items.filter(i=>i.st==='global'&&i.ty==='Gacha'&&A(i).k==='now'&&!(i.av&&i.av.e)).length;
   const bph=items.filter(i=>i.ty==='Battle Pass'&&i.st==='global'&&i.gd).sort((a,b)=>b.gd.localeCompare(a.gd));
-  const nc=i=>`<div class="nc">${card(i)}<div class="ncap">${esc(A(i).d)}</div></div>`;
+  const nc=i=>{const e=i.av&&i.av.e&&!i.av.est?Date.parse(i.av.e):0,cd=e&&e>now&&e-now<7*864e5;return `<div class="nc">${card(i)}<div class="ncap">${cd?`<span class="cdn" data-end="${e}"></span>`:''}${esc(A(i).d)}</div></div>`};
   const sec=(t,l,note,empty)=>`<div class="nsec"><div class="rowhead"><h3>${t}</h3></div>${note?`<p class="muted">${note}</p>`:''}${l.length?`<div class="ngrid">${l.map(nc).join('')}</div>`:`<p class="muted">${empty}</p>`}</div>`;
   return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Now on global <span class="brush">今</span></h2>
    <p class="lead">What you can get on the global server right now and when it leaves. End times are in your own time zone and update by themselves.</p>
@@ -777,6 +778,12 @@ function piecesHTML(it){
   const both=it.pc.some(p=>p[2]&&p[2].length>1);
   return `${both?`<div class="pgsw" role="group" aria-label="Show the pieces on"><button type="button" data-pg="f" aria-pressed="${pg==='f'}">Female</button><button type="button" data-pg="m" aria-pressed="${pg==='m'}">Male</button></div>`:''}<div class="pieces pimg">${it.pc.map((p,k)=>{const g=p[2]?(p[2].includes(pg)?pg:p[2][0]):'';
     return g?`<button type="button" class="pc" data-k="${k}" data-gs="${esc(p[2])}" aria-label="${esc(p[0]+(p[1]?': '+p[1]:''))}, show larger"><img loading="lazy" src="p/${esc(it.id)}_${k}_${g}.webp" alt=""><b>${esc(p[0])}</b>${p[1]?`<i>${esc(p[1])}</i>`:''}</button>`:`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`}).join('')}</div><p class="pcap">Tap a piece to see it larger.</p>`}
+function remindable(it){const a=it.av||{},now=Date.now();if(it.st==='global'&&a.e&&!a.est&&Date.parse(a.e)>now+3600e3)return 'end';if(a.s&&Date.parse(a.s)>now)return 'start';return ''}
+function icsFor(it){const a=it.av,kind=remindable(it),t=Date.parse(kind==='end'?a.e:a.s),at=kind==='end'?t-864e5:t,z=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+  const url=location.origin+location.pathname.replace(/[^/]*$/,'')+'i/'+it.id,sum=kind==='end'?`${it.en} leaves WWM tomorrow`:`${it.en} arrives in WWM`;
+  const desc=(kind==='end'?`Last day to get ${it.en} (${priceShort(it)}). It leaves on ${new Date(t).toLocaleString()}.`:`${it.en} arrives on global.`)+' '+url;
+  const esc2=x=>x.replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WWM Archive//EN','BEGIN:VEVENT',`UID:${it.id}-${kind}@wwmarchive.pages.dev`,`DTSTAMP:${z(Date.now())}`,`DTSTART:${z(at)}`,`DTEND:${z(at+30*6e4)}`,`SUMMARY:${esc2(sum)}`,`DESCRIPTION:${esc2(desc)}`,`URL:${url}`,'BEGIN:VALARM','TRIGGER:-PT1H','ACTION:DISPLAY',`DESCRIPTION:${esc2(sum)}`,'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function stageHTML(it){
   if(loadingMedia)return `<div class="none">Loading pictures and clips…</div>`;
   if(!media.length)return `<div class="none"><span class="brush">${esc(it.cn||'')}</span>No official art or clip found for this item yet.${it.lk&&it.lk.wgm?`<br><a href="${esc(it.lk.wgm)}">See in-game renders on Where Guilds Meet ↗</a>`:''}</div>`;
@@ -818,7 +825,7 @@ function openItem(id,push){
   $('#ovin').innerHTML=`<div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
-   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button>${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
+   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button>${remindable(it)?`<button class="act" id="remind" type="button" title="Download a calendar reminder">⏰ ${remindable(it)==="end"?"Remind me before it leaves":"Remind me when it arrives"}</button>`:""}${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
     <div><dt>Availability</dt><dd>${(()=>{const a=avState(it);return `<span class="avline"><span class="av av-${a.k==='now'?(a.soon?'soon':'now'):(a.k==='gone'?'gone':'soon')}">${esc(a.t)}</span>${esc(a.d)}</span>${a.r?`<span class="avwhy">${esc(a.r)}</span>`:''}`})()}</dd></div>
@@ -862,10 +869,12 @@ const VIEWS={home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>v
 let tObs=null;
 function stickTools(){if(tObs)tObs.disconnect();const s=$('#tsent'),t=$('.tools');if(!s||!t||!('IntersectionObserver' in window))return;
   tObs=new IntersectionObserver(([en])=>{const st=!en.isIntersecting&&en.boundingClientRect.top<80;t.classList.toggle('stuck',st);if(!st)t.classList.remove('open')},{rootMargin:'-66px 0px 0px 0px'});tObs.observe(s)}
+function tickCd(){document.querySelectorAll('.cdn[data-end]').forEach(el=>{const ms=+el.dataset.end-Date.now();if(ms<=0){el.textContent='Ended';return}const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);el.textContent=d?`${d}d ${String(h).padStart(2,'0')}h left`:`${h}h ${String(m).padStart(2,'0')}m left`})}
+setInterval(tickCd,30000);
 function show(v,keep){
   const y=scrollY;cur=v;list=[];const vw=$('#view');vw.innerHTML=VIEWS[v]();if(!keep){vw.classList.remove('fade');void vw.offsetWidth;vw.classList.add('fade')}setNav();document.title=viewTitle(v);window.scrollTo(0,keep?y:0);
   if(POOL[v]){$('#sort').value=F.sort;renderGrid(v);stickTools()}
-  hydrate();
+  hydrate();tickCd();
   $('#links').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
 }
 function applyParams(qs){const u=new URLSearchParams(qs);Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',fo:'all',vid:false,rf:false,saved:false,q:'',sort:'new'});['av','st','ty','wt','xk','fo','sort','q'].forEach(k=>{if(u.has(k))F[k]=u.get(k)});if(u.has('vid'))F.vid=u.get('vid')!=='0';if(u.has('rf'))F.rf=u.get('rf')!=='0';save()}
@@ -888,6 +897,7 @@ function shareItem(it,btn){const url=itemURL(it),title=`${it.en} · WWM Archive`
   copyText(url).then(()=>{btn.textContent='✓ Link copied';btn.classList.add('ok')},()=>{btn.textContent='Copy failed — use the address bar';}).finally(()=>setTimeout(()=>{if(btn.isConnected){btn.textContent='⤴ Share this item';btn.classList.remove('ok')}},2200))}
 document.addEventListener('click',e=>{
   const sh=e.target.closest('#share');if(sh&&curIt){shareItem(curIt,sh);return}
+  const rm=e.target.closest('#remind');if(rm&&curIt){const b=new Blob([icsFor(curIt)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=curIt.id+'-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);rm.textContent='✓ Added: open the downloaded file';rm.classList.add('ok');return}
   const sv=e.target.closest('#save');if(sv&&curIt){toggleSave(curIt.id);const on=saved.has(curIt.id);sv.textContent=on?'♥ Saved':'♡ Save';sv.classList.toggle('saved',on);sv.setAttribute('aria-pressed',on);document.querySelectorAll(`.card[data-id="${curIt.id}"] .ph`).forEach(ph=>{const h=ph.querySelector('.sv');if(on&&!h)ph.insertAdjacentHTML('beforeend','<span class="sv" aria-label="Saved">♥</span>');if(!on&&h)h.remove()});const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length;return}
   const cl=e.target.closest('#cplink');if(cl){copyText(viewLink()).then(()=>{cl.textContent='✓ Link copied'},()=>{cl.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(cl.isConnected)cl.textContent='🔗 Copy link to this view'},2200));return}
   if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
@@ -952,7 +962,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201r',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201s',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
