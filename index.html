@@ -348,6 +348,20 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.stc{border:1px solid var(--line);background:var(--ink2);padding:18px 18px 14px;margin:18px 0}
+.stc h3{margin:0 0 4px;font:600 19px Cinzel,serif;color:var(--gold);letter-spacing:.04em}.stc .sm{font-size:12.5px;text-align:center;margin:4px 0 0}
+.sbars{display:flex;align-items:flex-end;gap:6px;height:220px;margin-top:14px;padding-top:18px}
+.sbar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0}
+.sbs{display:flex;flex-direction:column-reverse;min-height:2px;border-radius:2px 2px 0 0;overflow:hidden}.sbs i{display:block;min-height:2px}
+.sbn{text-align:center;font-size:12px;color:var(--muted);margin-bottom:3px}
+.sbl{text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden}
+.hbars{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hbar{display:grid;grid-template-columns:130px 1fr 40px;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:14px}
+.hbar b{height:14px;border-radius:2px;min-width:3px}.hbar b:not([class]){background:linear-gradient(90deg,#a57c4d,#ecd08a)}.hbar em{font-style:normal;color:var(--muted);font-size:13px}
+.hbar:hover span{color:var(--gold2)}
+.k-fr{background:linear-gradient(90deg,#3e6aa0,#86b3e8)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+@media(max-width:760px){.sgrid{grid-template-columns:1fr}.sbars{gap:3px;height:180px}.sbl{font-size:9.5px}.hbar{grid-template-columns:110px 1fr 34px}}
 .loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted);font:15px Cinzel,serif;letter-spacing:.12em}
 .loading svg{animation:lspin 2.4s ease-in-out infinite}.loading .lr1{transform-origin:20px 20px}
 @keyframes lspin{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
@@ -577,6 +591,7 @@ function vHome(){
   ${(()=>{const now=Date.now(),u=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<4*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));if(!u.length)return '';const left=i=>{const h=Math.max(1,Math.round((Date.parse(i.av.e)-now)/36e5));return h<48?`${h}h left`:`${Math.ceil(h/24)} days left`};return `<div class="urg" role="status"><div class="wrap"><b>⏳ Last chance</b>${u.map(i=>`<a href="#${esc(i.id)}">${esc(i.en)} <span>${left(i)}</span></a>`).join('')}</div></div>`})()}
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
   <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
+  <div class="wrap" style="text-align:right;margin-top:8px"><a class="rowlink" style="color:var(--gold2)" href="#stats">See the archive in numbers →</a></div>
   <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?sort=end','Leaving soonest'],['#wardrobe?vid=1','Outfits with clips'],['#extras?xk=Hairstyle','Hairstyles'],['#extras?xk=Effect','VFX'],['#weapons?rf=1','Reforge weapons']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
   ${spotHTML()}
   <section class="band"><div class="wrap">
@@ -757,6 +772,26 @@ function timelineHTML(rows){
    <div class="tlrow tlhead"><span class="tln"></span><span class="tltr">${ticks.filter(t=>Math.abs(pct(t)-pct(now))>5).map(t=>`<i style="left:${pct(t).toFixed(2)}%">${md(t)}</i>`).join('')}<b class="tltoday">Today</b></span></div>
    ${rows.map(r=>{const L=pct(r.s),R=pct(r.e),over=r.e>t1;return `<a class="tlrow" href="#${esc(r.it.id)}"><span class="tln">${esc(r.it.en)}</span><span class="tltr"><span class="tlb k-${r.coming?'co':(K[r.it.ty]||'sh')}" style="left:${L.toFixed(2)}%;width:${Math.max(.8,R-L).toFixed(2)}%" title="${esc(r.it.en)}: ${esc(md(r.s))} – ${esc(md(r.e))}"></span><em style="${over?'right:6px':R>86?`right:calc(${(100-R).toFixed(2)}% + 6px)`:`left:calc(${R.toFixed(2)}% + 6px)`}"${over||R>86?' class="in"':''}>${over?'→ ':''}${esc(md(r.e))}</em></span></a>`}).join('')}
   </div><div class="tllg"><span><i class="k-bp"></i>Battle Pass</span><span><i class="k-ga"></i>Gacha</span><span><i class="k-sh"></i>Shop</span><span><i class="k-ev"></i>Event</span><span><i class="k-co"></i>Coming</span></div>`}
+function vStats(){
+  const D=864e5,now=new Date(),G=items.filter(i=>i.st==='global'&&i.gd),TY=['Shop','Gacha','Battle Pass','Event','Free'],TC={Shop:'k-sh',Gacha:'k-ga','Battle Pass':'k-bp',Event:'k-ev',Free:'k-fr'};
+  const months=[];for(let k=11;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push(d.toISOString().slice(0,7))}
+  const per=months.map(m=>{const l=G.filter(i=>i.gd.slice(0,7)===m);return {m,n:l.length,t:TY.map(t=>l.filter(i=>i.ty===t).length)}});const mx=Math.max(1,...per.map(x=>x.n));
+  const ml=m=>new Date(m+'-15').toLocaleDateString(undefined,{month:'short'})+(m.endsWith('-01')?` ’${m.slice(2,4)}`:'');
+  const bars=`<div class="sbars">${per.map(x=>`<div class="sbar" title="${x.n} releases in ${esc(ml(x.m))}"><span class="sbn">${x.n||''}</span><div class="sbs" style="height:${(x.n/mx*100).toFixed(1)}%">${x.t.map((c,k)=>c?`<i class="${TC[TY[k]]}" style="flex:${c}"></i>`:'').join('')}</div><span class="sbl">${esc(ml(x.m))}</span></div>`).join('')}</div>`;
+  const lag={};items.forEach(i=>{if(i.st==='global'&&i.gd&&i.cd&&i.gd>i.cd){const mo=Math.min(14,Math.round((Date.parse(i.gd)-Date.parse(i.cd))/D/30.4));lag[mo]=(lag[mo]||0)+1}});
+  const lmx=Math.max(1,...Object.values(lag)),lk=[...Array(15).keys()];
+  const hist=`<div class="sbars">${lk.map(k=>`<div class="sbar"><span class="sbn">${lag[k]||''}</span><div class="sbs" style="height:${((lag[k]||0)/lmx*100).toFixed(1)}%"><i class="k-ga" style="flex:1"></i></div><span class="sbl">${k===14?'14+':k}</span></div>`).join('')}</div>`;
+  const price={};items.filter(i=>OUTFIT.has(i.k)&&i.ty==='Shop'&&/^[\d,]+ Echo Beads$/.test(i.pr||'')).forEach(i=>{price[i.pr]=(price[i.pr]||0)+1});
+  const pl=Object.entries(price).sort((a,b)=>parseInt(a[0].replace(/,/g,''))-parseInt(b[0].replace(/,/g,''))),pmx=Math.max(1,...pl.map(x=>x[1]));
+  const pbars=`<div class="hbars">${pl.map(([k,v])=>`<a class="hbar" href="#wardrobe?ty=Shop&q=${encodeURIComponent(k)}"><span>${esc(k)}</span><b style="width:${(v/pmx*100).toFixed(1)}%"></b><em>${v}</em></a>`).join('')}</div>`;
+  const typ=TY.map(t=>[t,items.filter(i=>i.st==='global'&&i.ty===t).length]),tmx=Math.max(1,...typ.map(x=>x[1]));
+  const tbars=`<div class="hbars">${typ.map(([t,v])=>`<a class="hbar" href="#wardrobe?ty=${encodeURIComponent(t)}"><span>${esc(t)}</span><b class="${TC[t]}" style="width:${(v/tmx*100).toFixed(1)}%"></b><em>${v}</em></a>`).join('')}</div>`;
+  return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">The archive in numbers <span class="brush">数</span></h2>
+   <p class="lead">Worked out live from everything on this site. Tap a bar to see those items.</p>
+   <div class="stc"><h3>New on global, month by month</h3><p class="muted">Everything released on the global server in the last 12 months, by how you get it.</p>${bars}<div class="tllg">${TY.map(t=>`<span><i class="${TC[t]}"></i>${t}</span>`).join('')}</div></div>
+   <div class="stc"><h3>How long China items take to reach global</h3><p class="muted">Months between the Chinese and global release, for every item out on both servers.</p>${hist}<p class="muted sm">Months after China</p></div>
+   <div class="sgrid"><div class="stc"><h3>What shop outfits cost</h3>${pbars}</div><div class="stc"><h3>Global items by how you get them</h3>${tbars}</div></div>
+  </div></section>`}
 function vNow(){
   const now=Date.now(),A=avState;
   const live=items.filter(i=>i.st==='global'&&A(i).k==='now'&&i.av&&i.av.e&&!i.av.est);
@@ -906,9 +941,9 @@ function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
   byId[b.id]=fake;list=[];openItem(b.id)}
 /* ---------- router ---------- */
-const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list'};
+const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list',stats:'Archive in numbers'};
 function viewTitle(v){return v==='home'?TITLES.home:`${TITLES[v]||'WWM Archive'} · WWM Archive`}
-const VIEWS={home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList};
+const VIEWS={home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList,stats:vStats};
 let tObs=null;
 function stickTools(){if(tObs)tObs.disconnect();const s=$('#tsent'),t=$('.tools');if(!s||!t||!('IntersectionObserver' in window))return;
   tObs=new IntersectionObserver(([en])=>{const st=!en.isIntersecting&&en.boundingClientRect.top<80;t.classList.toggle('stuck',st);if(!st)t.classList.remove('open')},{rootMargin:'-66px 0px 0px 0px'});tObs.observe(s)}
@@ -1008,7 +1043,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201z',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202a',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
