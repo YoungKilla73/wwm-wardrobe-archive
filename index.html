@@ -1053,7 +1053,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261202e',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202f',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
