@@ -348,6 +348,8 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.cncopy{display:block;background:none;border:0;padding:0;cursor:copy;text-align:left;position:relative}
+.cncopy[data-done]:after{content:"Copied";position:absolute;left:100%;top:50%;transform:translate(10px,-50%);font:600 12px "Noto Serif",serif;color:#1d1609;background:var(--gold);padding:2px 8px;white-space:nowrap}
 .stc{border:1px solid var(--line);background:var(--ink2);padding:18px 18px 14px;margin:18px 0}
 .stc h3{margin:0 0 4px;font:600 19px Cinzel,serif;color:var(--gold);letter-spacing:.04em}.stc .sm{font-size:12.5px;text-align:center;margin:4px 0 0}
 .sbars{display:flex;align-items:flex-end;gap:6px;height:220px;margin-top:14px;padding-top:18px}
@@ -554,7 +556,7 @@ function loadTh(img){const it=byId[img.dataset.th];if(it&&it.th!==undefined){img
 function hydrate(){document.querySelectorAll('.ph>img').forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add('ld')});document.querySelectorAll('img[data-th]:not([src])').forEach(i=>{if(i.dataset.obs)return;i.dataset.obs=1;thObs?thObs.observe(i):loadTh(i)})}
 function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
-  const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:''].filter(Boolean);const ps=priceShort(it);
+  const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:'',OUTFIT.has(it.k)&&it.pc&&it.pc.length>1?`${it.pc.length} pieces`:''].filter(Boolean);const ps=priceShort(it);
   const nw=isNew(it);
   return `<button class="card" data-id="${esc(it.id)}"><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
@@ -901,7 +903,7 @@ function openItem(id,push){
   const gl=it.st==='global'?(it.gd?`Released ${fd(it.gd)}${relD(it.gd)}`:'Released (date not tracked)'):it.st==='soon'?(it.gd?`Coming ${fd(it.gd)} (UTC+8)${relD(it.gd)}`:'Announced, no date yet'):it.st==='cn'?'Not on global yet':'In the global game files; release not verified';
   $('#ovin').innerHTML=`<div class="ovg"><div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
-   <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
+   <h2>${esc(it.en)}</h2>${it.cn?`<button type="button" class="cnbig brush cncopy" title="Copy the Chinese name" aria-label="Copy the Chinese name ${esc(it.cn)}">${esc(it.cn)}</button>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
    <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button>${remindable(it)?`<button class="act" id="remind" type="button" title="Download a calendar reminder">⏰ ${remindable(it)==="end"?"Remind me before it leaves":"Remind me when it arrives"}</button>`:""}${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
@@ -975,6 +977,7 @@ function shareItem(it,btn){const url=itemURL(it),title=`${it.en} · WWM Archive`
   copyText(url).then(()=>{btn.textContent='✓ Link copied';btn.classList.add('ok')},()=>{btn.textContent='Copy failed — use the address bar';}).finally(()=>setTimeout(()=>{if(btn.isConnected){btn.textContent='⤴ Share this item';btn.classList.remove('ok')}},2200))}
 document.addEventListener('click',e=>{
   const sh=e.target.closest('#share');if(sh&&curIt){shareItem(curIt,sh);return}
+  const cc=e.target.closest('.cncopy');if(cc&&curIt){copyText(curIt.cn).then(()=>{cc.dataset.done='1';setTimeout(()=>{if(cc.isConnected)delete cc.dataset.done},1600)});return}
   const rm=e.target.closest('#remind');if(rm&&curIt){const b=new Blob([icsFor(curIt)],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=curIt.id+'-reminder.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);rm.textContent='✓ Added: open the downloaded file';rm.classList.add('ok');return}
   const sv=e.target.closest('#save');if(sv&&curIt){toggleSave(curIt.id);const on=saved.has(curIt.id);sv.textContent=on?'♥ Saved':'♡ Save';sv.classList.toggle('saved',on);sv.setAttribute('aria-pressed',on);document.querySelectorAll(`.card[data-id="${curIt.id}"] .ph`).forEach(ph=>{const h=ph.querySelector('.sv');if(on&&!h)ph.insertAdjacentHTML('beforeend','<span class="sv" aria-label="Saved">♥</span>');if(!on&&h)h.remove()});const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length;return}
   const cl=e.target.closest('#cplink');if(cl){copyText(viewLink()).then(()=>{cl.textContent='✓ Link copied'},()=>{cl.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(cl.isConnected)cl.textContent='🔗 Copy link to this view'},2200));return}
@@ -1043,7 +1046,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261202a',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202b',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
