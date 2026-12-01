@@ -348,6 +348,8 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.frx{width:auto!important;padding:0 12px!important;font-size:.82rem}
+.rowhead h3 .cnt{font-size:.8rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 7px;margin-left:6px;vertical-align:middle;font-family:inherit;letter-spacing:0}
 .ph>img.alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;background:#0d0f14}
 .card:hover .ph>img.alt.ld{opacity:1}
 .cod a{display:inline-flex;align-items:center;margin-right:14px;color:var(--text);text-decoration:none;border-bottom:1px dotted var(--line2)}.cod a:hover{color:var(--gold2)}
@@ -568,6 +570,7 @@ const canStore=(()=>{try{localStorage.setItem('wwa-t','1');localStorage.removeIt
 function toggleSave(id){saved.has(id)?saved.delete(id):saved.add(id);store.set('saved',[...saved]);savedDirty=true;navCount()}
 function navCount(){const n=$('#navn');if(n)n.textContent=saved.size||'';const t=$('#tbn');if(t)t.textContent=saved.size||''}
 let recent=store.get('recent',[]);
+let fresh=store.get('fresh',{ids:[],t:0});
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,16);store.set('recent',recent)}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
 function activeFilters(kind){let n=0;if(F.av!=='all')n++;if(F.st!=='all')n++;if(F.ty!=='all')n++;if(kind==='weapons'&&F.wt!=='all')n++;if(kind==='extras'&&F.xk!=='all')n++;if(kind==='extras'&&F.xk==='Effect'&&F.fo!=='all')n++;if(F.vid)n++;if(F.nw)n++;if(F.co&&F.co!=='all')n++;if(kind==='weapons'&&F.rf)n++;if(F.saved)n++;if(F.q.trim())n++;return n}
@@ -623,6 +626,7 @@ function vHome(){
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Coming to global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
    ${saved.size?`<div class="rowhead"><h3>Your saved items ♥ <a class="rowlink" href="#list">Open my list →</a></h3><div class="railnav"><button data-rail="rs" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rs" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rs">${items.filter(i=>saved.has(i.id)).map(card).join('')}</div>`:''}
+   ${(()=>{const f=fresh.ids.map(id=>byId[id]).filter(Boolean);return f.length&&Date.now()-fresh.t<5*864e5?`<div class="rowhead"><h3>New since your last visit <span class="cnt">${f.length}</span></h3><div class="railnav"><button id="frx" class="frx" type="button">Dismiss</button>${f.length>4?'<button data-rail="frl" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="frl" data-d="1" aria-label="Scroll right">›</button>':''}</div></div><div class="rail" id="frl">${f.map(card).join('')}</div>`:''})()}
    ${(()=>{const r=recent.map(id=>byId[id]).filter(Boolean).filter(i=>!saved.has(i.id)).slice(0,14);return r.length>=2?`<div class="rowhead"><h3>Recently viewed</h3><div class="railnav"><button data-rail="rv" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rv" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rv">${r.map(card).join('')}</div>`:''})()}
    ${leaving.length?`<div class="rowhead"><h3>Leaving global soon</h3><div class="railnav"><button data-rail="r0" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r0" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="r0">${leaving.map(card).join('')}</div>`:''}
    <div class="rowhead"><h3>Newest on the Chinese server</h3><div class="railnav"><button data-rail="r1" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="r1" data-d="1" aria-label="Scroll right">›</button></div></div>
@@ -1044,6 +1048,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#sres a.all')){closeSearch()}
   const lv=e.target.closest('[data-lview]');if(lv){store.set('lview',lv.dataset.lview);show('list',true);return}
   const op=e.target.closest('[data-open]');if(op){openItem(op.dataset.open);return}
+  if(e.target.closest('#frx')){fresh={ids:[],t:0};store.set('fresh',fresh);const r=e.target.closest('.rowhead');if(r){r.nextElementSibling&&r.nextElementSibling.remove();r.remove()}return}
   if(e.target.closest('#sprnd')){const l=items.filter(i=>i.img&&i.img.length);openItem(l[Math.floor(Math.random()*l.length)].id);return}
   const hb=e.target.closest('[data-hit]');if(hb){closeSearch();openItem(hb.dataset.hit);return}
   const c=e.target.closest('.card');if(c){openItem(c.dataset.id);return}
@@ -1095,7 +1100,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261202j',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261202k',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
