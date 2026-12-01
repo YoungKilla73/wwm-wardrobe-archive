@@ -285,8 +285,10 @@ table.gt{width:100%;border-collapse:collapse;font-size:15px}
 .ov{position:fixed;inset:0;z-index:60;background:#07080c;display:none;overflow-y:auto;overflow-x:hidden}
 .sim{min-width:0;max-width:100%}.sim .rail{max-width:100%}
 .ov.on{display:block}
-.ovin{max-width:1240px;margin:0 auto;padding:72px max(3vw,14px) 40px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px}
-@media(max-width:900px){.ovin{grid-template-columns:minmax(0,1fr);padding-top:62px}}
+.ovin{max-width:1240px;margin:0 auto;padding:72px max(3vw,14px) 40px}
+.ovg{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px;margin-bottom:26px}
+@media(max-width:900px){.ovin{padding-top:62px}.ovg{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.ovg>div:first-child{position:sticky;top:72px;align-self:start}}
 .ovbar{position:fixed;top:0;left:0;right:0;z-index:61;display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px max(3vw,14px);background:linear-gradient(#000e,#0000)}
 .ovbar{background:rgba(9,11,15,.94);border-bottom:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ovbar button{min-width:44px;min-height:44px;border:1px solid var(--line2);background:#111520;color:var(--gold2);cursor:pointer;font-size:15px;padding:0 12px}
@@ -725,7 +727,7 @@ function vCN(){
   return `<section class="hero" style="min-height:min(60vh,520px)"><img class="bg" src="img/hero_cn.webp" alt=""><div class="in"><h1 style="font-size:clamp(32px,5.4vw,64px)">Coming from China</h1><div class="sub">${pool.length} items live on the Chinese server, not on global yet</div></div></section>
   <div class="tools"><div class="wrap"><div class="trow chips-scroll"><span class="lbl">Show</span>${kinds.map(k=>`<button class="chip" data-f="kind" data-v="${esc(k)}" aria-pressed="${F.kind===k}">${k==='all'?'Everything':label[k]}<span class="n">${k==='all'?pool.length:pool.filter(i=>i.k===k).length}</span></button>`).join('')}</div></div></div>
   <section class="band" style="padding-top:20px"><div class="wrap">
-  <p class="lead muted">Newest first, grouped by the month each item launched in China. Global normally gets these several months later, but some now arrive within weeks. Names marked "our translation" are not official.</p>
+  <p class="lead muted">Newest first, grouped by the month each item launched in China. ${(()=>{lagHTML({cd:'2026-01-01',k:'Outfit set'});const L=LAG&&LAG.o;return L?`Recently, outfits have reached global about ${Math.round(L.md/30.4)} months after China (middle half ${Math.round(L.lo/30.4)}–${Math.round(L.hi/30.4)} months), and some now arrive within weeks. Each item shows our guess for its own window.`:'Global normally gets these several months later, but some now arrive within weeks.'})()} Names marked "our translation" are not official.</p>
   ${soon.length?`<div class="month">Coming to global</div><div class="grid">${soon.map(card).join('')}</div>`:''}
   ${Object.keys(groups).sort().reverse().map(m=>`<div class="month">${m==='0000-00'?'Date not listed':fm(m)}</div><div class="grid">${groups[m].map(card).join('')}</div>`).join('')}
   </div></section>`;
@@ -857,7 +859,7 @@ function openItem(id,push){
   const tag=it.et==='official'?'':(it.et==='game files'?' · name from the game files, not yet announced':' · our translation');
   const kind=it.k==='Weapon skin'?`Weapon skin${it.sub?' · '+it.sub:''}`:it.k;
   const gl=it.st==='global'?(it.gd?`Released ${fd(it.gd)}${relD(it.gd)}`:'Released (date not tracked)'):it.st==='soon'?(it.gd?`Coming ${fd(it.gd)} (UTC+8)${relD(it.gd)}`:'Announced, no date yet'):it.st==='cn'?'Not on global yet':'In the global game files; release not verified';
-  $('#ovin').innerHTML=`<div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
+  $('#ovin').innerHTML=`<div class="ovg"><div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<div class="cnbig brush">${esc(it.cn)}</div>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
    <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act" id="share" type="button">⤴ Share this item</button>${remindable(it)?`<button class="act" id="remind" type="button" title="Download a calendar reminder">⏰ ${remindable(it)==="end"?"Remind me before it leaves":"Remind me when it arrives"}</button>`:""}${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
@@ -876,7 +878,7 @@ function openItem(id,push){
     ${it.var?`<div><dt>Variants</dt><dd>${it.var} versions of this set exist in the game files (for example a separate top-and-bottom version).</dd></div>`:''}
    </dl>
    ${it.nt?`<p class="note">${esc(it.nt)}</p>`:''}
-   <div class="lk">${linksHTML(it)}</div></div>${simHTML(it)}`;
+   <div class="lk">${linksHTML(it)}</div></div></div>${simHTML(it)}`;
   {const oi=$('#ovin');oi.classList.remove('fade');void oi.offsetWidth;oi.classList.add('fade')}navTips();
   document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
@@ -970,11 +972,11 @@ document.addEventListener('click',e=>{
     const on=document.querySelector('.pieces .pc.on');if(on)on.click();return}
   const rz=e.target.closest('.pieces .rz');if(rz&&curIt){document.querySelectorAll('.pieces .pc').forEach(b=>b.classList.toggle('on',b===rz));document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current','false'));
     $('#stage').innerHTML=`<img class="pzimg" src="${esc(rz.dataset.src)}" alt="${esc(rz.dataset.lab)}"><div class="pzcap">${esc(curIt.en)} · ${esc(rz.dataset.lab)} · in-game render, Where Guilds Meet</div><button type="button" class="sfull" aria-label="Full screen" title="Full screen">⤢</button>`;
-    const st=$('#stage').getBoundingClientRect();if(st.top<0||st.top>innerHeight*.5)$('#stage').scrollIntoView({block:'start',behavior:'smooth'});return}
+    const st=$('#stage').getBoundingClientRect();if(st.top<0||st.bottom>innerHeight)$('#stage').scrollIntoView({block:'start',behavior:'smooth'});return}
   const pz=e.target.closest('.pieces .pc');if(pz&&curIt){const p=curIt.pc[+pz.dataset.k];document.querySelectorAll('.pieces .pc').forEach(b=>b.classList.toggle('on',b===pz));
     document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current','false'));
     $('#stage').innerHTML=`<img class="pzimg" src="${esc(pz.querySelector('img').src)}" alt="${esc(p[0])}"><div class="pzcap">${esc(p[0])}${p[1]?' · '+esc(p[1]):''} · in-game render, Where Guilds Meet</div><button type="button" class="sfull" aria-label="Full screen" title="Full screen">⤢</button>`;
-    const st=$('#stage').getBoundingClientRect();if(st.top<0||st.top>innerHeight*.5)$('#stage').scrollIntoView({block:'start',behavior:'smooth'});return}
+    const st=$('#stage').getBoundingClientRect();if(st.top<0||st.bottom>innerHeight)$('#stage').scrollIntoView({block:'start',behavior:'smooth'});return}
   const z=e.target.closest('[data-zoom]');if(z){zoomFeat(z.dataset.zoom);return}
 });
 document.addEventListener('input',e=>{if(e.target.id==='hq'||e.target.id==='sq'){const box=e.target.id==='sq'?$('#sres'):$('#hres');clearTimeout(window._ht);window._ht=setTimeout(()=>homeSearch(e.target.value,box),90);return}if(e.target.id==='q'){F.q=e.target.value;save();clearTimeout(window._qt);window._qt=setTimeout(()=>renderGrid(cur),150)}});
@@ -1000,7 +1002,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201w',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201x',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
