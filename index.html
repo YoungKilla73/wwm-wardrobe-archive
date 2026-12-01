@@ -348,6 +348,9 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.loading{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:var(--muted);font:15px Cinzel,serif;letter-spacing:.12em}
+.loading svg{animation:lspin 2.4s ease-in-out infinite}.loading .lr1{transform-origin:20px 20px}
+@keyframes lspin{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
 .thumbs .pl.rl{background:#1d2230e6;color:#cfd6e6}
 .skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--gold);color:#1d1609;padding:10px 16px;font-weight:600;text-decoration:none;transition:top .15s}.skip:focus{top:12px}
 #view:focus{outline:none}
@@ -429,7 +432,6 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
  .tabbar b:empty{display:none}
  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
  .totop{bottom:calc(72px + env(safe-area-inset-bottom))}}
-.loading{min-height:60vh;display:grid;place-items:center;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -447,7 +449,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
 </header>
 <div class="sp" id="sp" role="dialog" aria-modal="true" aria-label="Search the archive" hidden><div class="spin"><div class="sprow"><input id="sq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the archive"><button type="button" id="spx" aria-label="Close search">✕</button></div><div id="sres" class="hres"></div><p class="sphint">Tip: press <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> to search from anywhere. On an item: <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>F</kbd> full screen.</p></div></div>
 <nav class="tabbar" id="tabbar" aria-label="Quick links"><a href="#home" data-tab="home"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#now" data-tab="now"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9"/></svg><span>Now</span></a><a href="#wardrobe" data-tab="wardrobe"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0z"/></svg><span>Wardrobe</span></a><button type="button" id="tbsearch"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><span>Search</span></button><a href="#list" data-tab="list"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>My list</span><b id="tbn"></b></a></nav>
-<main id="view" tabindex="-1"><div class="loading">Loading the archive…</div></main>
+<main id="view" tabindex="-1"><div class="loading" role="status"><svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><rect class="lr1" x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#d8c391" stroke-width="1.2"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" fill="#8f2620" stroke="#e2c27c" stroke-width=".8"/><text x="20" y="25.5" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="15" fill="#fff3d6">风</text></svg><span>Opening the archive…</span></div></main>
 <noscript><p style="text-align:center;padding:120px 20px">WWM Archive needs JavaScript turned on to show the catalogue.</p></noscript>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Item details">
   <div class="ovbar"><span class="pos" id="ovpos"></span><button id="ovprev" aria-label="Previous item">‹ Prev</button><button id="ovnext" aria-label="Next item">Next ›</button><button id="ovclose" aria-label="Close">✕ Close</button></div>
@@ -1006,7 +1008,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201y',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201z',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
