@@ -190,7 +190,9 @@ select.sel{min-height:44px;background:var(--panel);border:1px solid var(--line2)
 .count{font-size:14px;color:var(--muted);margin:16px 0 8px}
 @media(max-width:600px){.hide-s{display:none}.chips-scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.tools{top:64px}.lbl{display:none}}
 /* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cw,190px),1fr));gap:16px}
+body.cs-s{--cw:136px}body.cs-l{--cw:250px}
+body.cs-s .card .cb{padding:8px}body.cs-s .card .en{font-size:13.5px}
 @media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .card{position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;transition:border-color .2s,transform .2s}
 .card:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -343,6 +345,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.bpn{display:flex;align-items:center;gap:10px;text-decoration:none}.bpn img{width:34px;height:42px;object-fit:cover;border:1px solid var(--line);flex:none}.bpn .bpt{text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}.bpn:hover .bpt{color:var(--gold2)}
 .ph .nw{position:absolute;right:8px;top:8px;z-index:2;font:700 10.5px/1 "Noto Serif",serif;letter-spacing:.08em;text-transform:uppercase;padding:5px 7px;background:linear-gradient(#e2776c,#a8352c);color:#fff3e6;border:1px solid #f2a59b;box-shadow:0 2px 8px #0008}
 .ph:has(.sv) .nw{top:40px}
 #ovin.fade{animation:vfade .24s ease-out}
@@ -614,7 +617,7 @@ function toolbar(kind){
   return `<div class="tools"><div class="wrap">
    <div class="trow"><input class="search" id="q" type="search" placeholder="Search name, price, how to get…" value="${esc(F.q)}" aria-label="Search">
    <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">A–Z</option><option value="el">Most elegance</option><option value="cheap">Cheapest first (Echo Beads)</option><option value="dear">Priciest first (Echo Beads)</option></select>
-   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
+   <button class="chip" id="vidonly" aria-pressed="${F.vid}">▶ Has clip</button>${kind==='weapons'?`<button class="chip" id="rfonly" aria-pressed="${F.rf}" title="Silent Voice weapons with upgrade tiers">⟡ Has reforges<span class="n">${cnt(i=>i.rf&&(i.rf.t.length||i.rf.v.length))}</span></button>`:''}<button class="chip" id="savedonly" aria-pressed="${F.saved}">♥ Saved<span class="n">${pool.filter(i=>saved.has(i.id)).length}</span></button><button class="chip" id="rnd" title="Open a random item from the current list">🎲 Random</button><button class="chip hide-s" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button><button class="chip ftog" id="ftog" aria-expanded="false">Filters <span class="n" id="fcount"></span></button><button class="chip fclear" id="fclear" hidden>✕ Clear filters</button></div>
    <div class="frows">
    <div class="trow chips-scroll"><span class="lbl">Availability</span>${['all','now','gone','coming'].map(s=>`<button class="chip" data-f="av" data-v="${s}" aria-pressed="${F.av===s}">${AVL[s]}<span class="n">${s==='all'?pool.length:cnt(i=>avState(i).k===s)}</span></button>`).join('')}</div>
    <div class="trow chips-scroll"><span class="lbl">Server</span>${sts.map(s=>`<button class="chip" data-f="st" data-v="${s}" aria-pressed="${F.st===s}">${s==='all'?'All':ST[s]}<span class="n">${s==='all'?pool.length:cnt(i=>i.st===s)}</span></button>`).join('')}</div>
@@ -745,7 +748,7 @@ function vNow(){
    ${sec('Coming next',next,'Announced in an official post or dated by the game\'s shop schedule.','Nothing dated for global yet.')}
    ${sec('Gone in the last 45 days',gone,'Limited items that just left. Many come back in later reruns.','Nothing left recently.')}
    <div class="nsec"><div class="rowhead"><h3>Battle Pass history</h3></div><p class="muted">Every global Battle Pass outfit we have, newest first. Willow Breeze showed old pass outfits can return.</p>
-   <table class="bph"><thead><tr><th>Global</th><th>Outfit</th><th class="hide-s">China</th><th>Now</th></tr></thead><tbody>${bph.map(i=>`<tr><td>${esc(fd(i.gd))}</td><td><a href="#${esc(i.id)}">${esc(i.en)}</a> <span class="muted sc">${esc(i.cn||'')}</span></td><td class="hide-s">${esc(fd(i.cd)||'—')}</td><td>${esc(A(i).t)}</td></tr>`).join('')}</tbody></table></div>
+   <table class="bph"><thead><tr><th>Global</th><th>Outfit</th><th class="hide-s">China</th><th>Now</th></tr></thead><tbody>${bph.map(i=>`<tr><td>${esc(fd(i.gd))}</td><td><a class="bpn" href="#${esc(i.id)}">${i.th!==undefined?`<img src="th/${esc(i.id)}.webp" alt="" loading="lazy">`:''}<span class="bpt">${esc(i.en)}</span><span class="muted sc">${esc(i.cn||'')}</span></a></td><td class="hide-s">${esc(fd(i.cd)||'—')}</td><td>${esc(A(i).t)}</td></tr>`).join('')}</tbody></table></div>
   </div></section>`;
 }
 function vBosses(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Bosses &amp; trials <span class="brush">敌</span></h2><p class="lead">New fights released on the Chinese server that global doesn't have yet: Campaigns, world bosses, Sword Trials and Hero's Realms.</p>${D.bosses.map(b=>feat(b)).join('')}</div></section>`}
@@ -760,6 +763,7 @@ function mediaOf(it){const m=[];
   (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1]}));
   const v=m.filter(x=>x.t==='video'),a=m.filter(x=>x.t==='anim'),im=m.filter(x=>x.t==='img');return im.length?[im[0],...v,...a,...im.slice(1)]:[...v,...a]}
 let pg=store.get('pg','f');
+let csz=store.get('csz','m');function applyCsz(){document.body.classList.toggle('cs-s',csz==='s');document.body.classList.toggle('cs-l',csz==='l')}applyCsz();
 const ROMAN=['I','II','III','IV','V','VI','VII'];
 function reforgeHTML(it){const r=it.rf,ti=r.ti||[],vi=r.vi||[];
   const tile=(src,lab,sub)=>`<button type="button" class="pc rz" data-src="${esc(src)}" data-lab="${esc(lab)}" aria-label="${esc(lab)}, show larger"><img loading="lazy" src="${esc(src)}" alt=""><b>${esc(lab)}</b>${sub?`<i>${esc(sub)}</i>`:''}</button>`;
@@ -886,6 +890,7 @@ document.addEventListener('click',e=>{
   const sv=e.target.closest('#save');if(sv&&curIt){toggleSave(curIt.id);const on=saved.has(curIt.id);sv.textContent=on?'♥ Saved':'♡ Save';sv.classList.toggle('saved',on);sv.setAttribute('aria-pressed',on);document.querySelectorAll(`.card[data-id="${curIt.id}"] .ph`).forEach(ph=>{const h=ph.querySelector('.sv');if(on&&!h)ph.insertAdjacentHTML('beforeend','<span class="sv" aria-label="Saved">♥</span>');if(!on&&h)h.remove()});const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length;return}
   const cl=e.target.closest('#cplink');if(cl){copyText(viewLink()).then(()=>{cl.textContent='✓ Link copied'},()=>{cl.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(cl.isConnected)cl.textContent='🔗 Copy link to this view'},2200));return}
   if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
+  if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
   if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
   if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
   if(e.target.closest('#fkeepq')){Object.assign(F,{av:'all',st:'all',ty:'all',wt:'all',xk:'all',vid:false,rf:false,saved:false});save();show(cur,true);return}
@@ -945,7 +950,7 @@ window.addEventListener('hashchange',route);
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261201p',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261201q',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
