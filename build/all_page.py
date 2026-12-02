@@ -29,10 +29,16 @@ def when(it):
     if it['st'] == 'global' and it.get('gd'):
         return fd(it['gd'])
     if it['st'] == 'soon' and it.get('gd'):
-        return 'Coming ' + fd(it['gd'])
+        return fd(it['gd'])
     if it.get('cd'):
         return 'China ' + fd(it['cd'])
     return ''
+
+
+def server(it):
+    if it['st'] == 'soon' and it.get('gd'):
+        return 'Global from ' + fd(it['gd'])
+    return ST.get(it['st'], '')
 
 
 def kind(it):
@@ -54,7 +60,7 @@ def main():
             continue
         rows = '\n'.join(
             f'<tr><td><a href="/#{E(i["id"])}">{E(i["en"])}</a></td><td lang="zh">{E(i.get("cn") or "")}</td>'
-            f'<td>{E(kind(i))}</td><td>{E(ST.get(i["st"], ""))}</td><td>{E(when(i))}</td>'
+            f'<td>{E(kind(i))}</td><td>{E(server(i))}</td><td>{E(when(i))}</td>'
             f'<td>{E(i.get("pr") or PRICE.get(i.get("ty"), ""))}</td></tr>' for i in g)
         sections.append(f'<h2 id="{E(title.split()[0].lower())}">{E(title)} <small>{len(g)}</small></h2>'
                         f'<div class="tw"><table><thead><tr><th>Name</th><th>Chinese name</th><th>Type</th><th>Server</th>'
