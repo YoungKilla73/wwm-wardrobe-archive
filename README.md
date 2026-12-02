@@ -36,7 +36,7 @@ Full list page: `all.html` lists every item by name (English and Chinese) so sea
 
 ## What visitors keep in their browser
 
-Saved items, owned items (the collection tracker), recent searches and filter choices are stored in each visitor's own browser (localStorage), not on the server. Visitors move them between devices with the share links on My list.
+Saved items, owned items (the collection tracker), personal notes, recent searches and filter choices are stored in each visitor's own browser (localStorage), not on the server. Visitors move them between devices with the share links on My list, or with the backup file (Download backup / Restore from file at the bottom of My list).
 
 ## Using the data in a bot or another tool
 
