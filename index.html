@@ -384,6 +384,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .tipown{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid #3f7d5c;background:rgba(111,207,151,.06);padding:10px 14px;margin:0 0 12px;font-size:.93rem}.tipown button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
 .lsec{margin:22px 0 10px;font:600 16px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}.lsec .cnt{font-family:inherit;font-size:.8rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 7px;margin-left:6px;vertical-align:middle}
 .tlown{font-style:normal;color:#8fe0b0;margin-right:6px;font-weight:700}
+.rail.avr{grid-auto-columns:minmax(240px,280px)}
 .avf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.avc[hidden]{display:none}
 .avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .avc{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line2);background:#11141b;color:var(--text);text-align:left;cursor:pointer;font:inherit;overflow:hidden;transition:border-color .2s,transform .2s}
@@ -522,7 +523,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
 @media(max-width:760px){.sp{padding-top:12px}.sphint{display:none}}
 .tabbar{display:none}
 @media(max-width:760px){.tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:rgba(9,11,15,.96);border-top:1px solid var(--line2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding-bottom:env(safe-area-inset-bottom)}
- .tabbar{transition:transform .25s ease}.tabbar.hid{transform:translateY(100%)}
+ .tabbar{transition:transform .25s ease,visibility 0s linear 0s}.tabbar.hid{transform:translateY(100%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
  .tabbar a,.tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;color:#bfb6a6;text-decoration:none;background:none;border:0;font:11.5px "Noto Serif",serif;cursor:pointer}
  .tabbar [aria-current=page]{color:var(--gold2)}
  .tabbar [aria-current=page]:before{content:"";position:absolute;top:0;left:28%;right:28%;height:2px;background:var(--gold)}
@@ -689,6 +690,7 @@ function vHome(){
   ${spotHTML()}
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Coming to global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
+   ${(()=>{const A=items.filter(i=>i.ava!=null&&i.img&&i.img[i.ava]).sort((a,b)=>(b.cd||b.gd||'').localeCompare(a.cd||a.gd||'')).slice(0,10);return A.length?`<div class="rowhead"><h3>Avatar portraits</h3><div class="railnav"><a class="rowlink" href="#avatars">See all →</a></div></div><div class="rail avr">${A.map(i=>`<button type="button" class="avc" data-avo="${esc(i.id)}" data-avk="${i.ava}"><img src="g/${esc(i.id)}_${i.ava}.webp" alt="${esc(i.en)} avatar portraits" loading="lazy" width="${i.img[i.ava][0]}" height="${i.img[i.ava][1]}"><span><b>${esc(i.en)}</b><small>${esc(i.cn||'')}</small></span></button>`).join('')}</div>`:''})()}
    ${saved.size?`<div class="rowhead"><h3>Your saved items ♥ <a class="rowlink" href="#list">Open my list →</a></h3><div class="railnav"><button data-rail="rs" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rs" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rs">${items.filter(i=>saved.has(i.id)).map(card).join('')}</div>`:''}
    ${(()=>{const f=fresh.ids.map(id=>byId[id]).filter(Boolean);return f.length&&Date.now()-fresh.t<5*864e5?`<div class="rowhead"><h3>New since your last visit <span class="cnt">${f.length}</span></h3><div class="railnav"><button id="frx" class="frx" type="button">Dismiss</button>${f.length>4?'<button data-rail="frl" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="frl" data-d="1" aria-label="Scroll right">›</button>':''}</div></div><div class="rail" id="frl">${f.map(card).join('')}</div>`:''})()}
    ${(()=>{const r=recent.map(id=>byId[id]).filter(Boolean).filter(i=>!saved.has(i.id)).slice(0,14);return r.length>=2?`<div class="rowhead"><h3>Recently viewed</h3><div class="railnav"><button data-rail="rv" data-d="-1" aria-label="Scroll left">‹</button><button data-rail="rv" data-d="1" aria-label="Scroll right">›</button></div></div><div class="rail" id="rv">${r.map(card).join('')}</div>`:''})()}
