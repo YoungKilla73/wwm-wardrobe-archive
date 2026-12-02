@@ -307,7 +307,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:15px}
 .stage{position:relative;background:#000;border:1px solid var(--line2);height:min(72vh,720px);display:flex;align-items:center;justify-content:center}
 @media(max-width:900px){.stage{height:auto;min-height:220px}.stage img,.stage video{max-height:min(66vh,620px)}}
 .stage img,.stage video{max-width:100%;max-height:100%;object-fit:contain;position:relative;z-index:1}
-.stage{overflow:hidden}
+.stage{overflow:hidden;overflow:clip}
 .stage .sbg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(34px) brightness(.4) saturate(1.2);z-index:0}
 .stage .sfull{position:absolute;right:10px;top:10px;z-index:3;width:40px;height:40px;border:1px solid var(--line2);background:rgba(9,11,15,.7);color:var(--gold2);font-size:20px;line-height:1;cursor:pointer;opacity:.75;transition:opacity .2s}
 .stage:hover .sfull,.stage .sfull:focus-visible{opacity:1}
@@ -388,7 +388,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .cod a{display:inline-flex;align-items:center;margin-right:14px;color:var(--text);text-decoration:none;border-bottom:1px dotted var(--line2)}.cod a:hover{color:var(--gold2)}
 .bw{position:fixed;inset:0;z-index:58;background:#000}
 .bwl{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;outline:none;scrollbar-width:none}
-.bws{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bws{position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;justify-content:center;overflow:hidden;overflow:clip}
 .bws .sbg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(34px) brightness(.38) saturate(1.2)}
 .bws>img{position:relative;max-width:100%;max-height:100%;object-fit:contain;padding-bottom:120px}
 .bws .none{position:relative;color:var(--muted)}
@@ -450,7 +450,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 @keyframes vfade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#view.fade,.ph{animation:none!important}}
 .spotb{padding-top:34px;padding-bottom:6px}
-.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:1px solid var(--line2);background:linear-gradient(135deg,#161a22,#0e1016);overflow:hidden}
+.spot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border:1px solid var(--line2);background:linear-gradient(135deg,#161a22,#0e1016);overflow:hidden;overflow:clip}
 .spimg{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/4.2;padding:0;border:0;background:#000;cursor:pointer;overflow:hidden}
 .spimg .sbg{position:absolute;inset:-50px;background:center/cover no-repeat;filter:blur(30px) brightness(.45) saturate(1.2)}
 .spimg img{position:relative;max-width:100%;max-height:100%;object-fit:contain;transition:transform .6s ease}
@@ -958,12 +958,13 @@ function openBrowse(){const l=(list.length?list:filtered(cur)).filter(i=>(i.img&
   bw.innerHTML=`<div class="bwbar"><span id="bwpos">1 / ${l.length}</span><button type="button" id="bwx" aria-label="Close browse">✕ Close</button></div><div class="bwl" tabindex="0">${l.map((i,k)=>{const src=i.img&&i.img.length?`g/${i.id}_0.webp`:(i.vid&&i.vid.length?`g/${i.id}_p0.webp`:(i.th!==undefined?`th/${i.id}.webp`:''));
     return `<section class="bws" data-k="${k}"><span class="sbg" data-bg="${esc(src)}"></span>${src?`<img data-src="${esc(src)}" alt="${esc(i.en)}">`:`<div class="none"><span class="brush">${esc(i.cn||'')}</span></div>`}
      <div class="bwi"><div class="spmeta">${stBadge(i)}${avBadge(i).replace('class="av','style="position:static" class="av')}<span>${esc(kl(i))}</span><span>${esc(priceShort(i))}</span></div><h3>${esc(i.en)}</h3>${i.cn?`<div class="spcn">${esc(i.cn)}</div>`:''}
-     <div class="bwa"><button type="button" class="btn red" data-open="${esc(i.id)}">Details</button><button type="button" class="act${saved.has(i.id)?' saved':''}" data-sv="${esc(i.id)}">${saved.has(i.id)?'♥ Saved':'♡ Save'}</button></div></div></section>`}).join('')}</div><p class="bwhint">Swipe or scroll ↕</p>`;
+     <div class="bwa"><button type="button" class="btn red" data-open="${esc(i.id)}">Details</button><button type="button" class="act${saved.has(i.id)?' saved':''}" data-sv="${esc(i.id)}">${saved.has(i.id)?'♥ Saved':'♡ Save'}</button><button type="button" class="act${owned.has(i.id)?' owned':''}" data-ow="${esc(i.id)}">${owned.has(i.id)?'✓ Owned':'☐ Own'}</button></div></div></section>`}).join('')}</div><p class="bwhint">Swipe or scroll ↕</p>`;
   document.body.appendChild(bw);document.body.style.overflow='hidden';const box=bw.querySelector('.bwl');box.focus({preventScroll:true});
   const io=new IntersectionObserver(es=>es.forEach(en=>{const sct=en.target;if(en.isIntersecting){const im=sct.querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src')}const bg=sct.querySelector('.sbg[data-bg]');if(bg){if(bg.dataset.bg)bg.style.backgroundImage=`url("${bg.dataset.bg}")`;bg.removeAttribute('data-bg')}}}),{root:box,rootMargin:'120% 0px'});
   bw.querySelectorAll('.bws').forEach(x=>io.observe(x));
   box.addEventListener('scroll',()=>{const k=Math.round(box.scrollTop/box.clientHeight);const p=$('#bwpos');if(p)p.textContent=`${Math.min(l.length,k+1)} / ${l.length}`;const h=bw.querySelector('.bwhint');if(h&&k>0)h.remove()},{passive:true})}
-function closeBrowse(){const bw=$('#bw');if(!bw)return;bw.remove();if(!$('#ov').classList.contains('on'))document.body.style.overflow=''}
+function syncMarks(){document.querySelectorAll('.card[data-id] .ph').forEach(ph=>{const id=ph.parentElement.dataset.id,sv=ph.querySelector('.sv'),ow=ph.querySelector('.ow');if(saved.has(id)&&!sv)ph.insertAdjacentHTML('beforeend','<span class="sv" aria-label="Saved">♥</span>');if(!saved.has(id)&&sv)sv.remove();if(owned.has(id)&&!ow)ph.insertAdjacentHTML('beforeend','<span class="ow" aria-label="Owned">✓</span>');if(!owned.has(id)&&ow)ow.remove()})}
+function closeBrowse(){const bw=$('#bw');if(!bw)return;bw.remove();if(!$('#ov').classList.contains('on'))document.body.style.overflow='';syncMarks()}
 function stageHTML(it){
   if(loadingMedia)return `<div class="none">Loading pictures and clips…</div>`;
   if(!media.length)return `<div class="none"><span class="brush">${esc(it.cn||'')}</span>No official art or clip found for this item yet.${it.lk&&it.lk.wgm?`<br><a href="${esc(it.lk.wgm)}">See in-game renders on Where Guilds Meet ↗</a>`:''}</div>`;
@@ -1104,6 +1105,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
   if(e.target.closest('#brw')){openBrowse();return}
   if(e.target.closest('#bwx')){closeBrowse();return}
+  const bow=e.target.closest('#bw [data-ow]');if(bow){toggleOwn(bow.dataset.ow);const on=owned.has(bow.dataset.ow);bow.textContent=on?'✓ Owned':'☐ Own';bow.classList.toggle('owned',on);return}
   const bsv=e.target.closest('#bw [data-sv]');if(bsv){toggleSave(bsv.dataset.sv);const on=saved.has(bsv.dataset.sv);bsv.textContent=on?'♥ Saved':'♡ Save';bsv.classList.toggle('saved',on);return}
   if(e.target.closest('#rnd')){const l=list.length?list:filtered(cur);if(l.length)openItem(l[Math.floor(Math.random()*l.length)].id);return}
   if(e.target.closest('#ftog')){const t=$('.tools');const o=t.classList.toggle('open');$('#ftog').setAttribute('aria-expanded',o);return}
