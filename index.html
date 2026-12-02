@@ -1017,7 +1017,7 @@ function stageHTML(it){
   if(m.t==='anim')return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" autoplay muted loop playsinline></video>${fsb}`;
   return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" controls playsinline preload="metadata"></video>`;
 }
-function thumbsHTML(){if(media.length<2)return'';return `<div class="thumbs" role="group" aria-label="Pictures">${media.map((m,k)=>`<button data-mi="${k}" aria-current="${k===mi}" aria-label="${m.t==='img'?'Picture':'Clip'} ${k+1}"><img loading="lazy" src="${esc(m.t==='img'?m.src:m.poster)}" alt="">${m.t!=='img'?`<span class="pl">▶ ${m.t==='video'?'Video':'Clip'}</span>`:(m.r&&curIt&&curIt.rc!=='wgm'?'<span class="pl rl">Render</span>':'')}</button>`).join('')}</div>`}
+function thumbsHTML(){if(media.length<2)return'';return `<div class="thumbs" role="group" aria-label="Pictures">${media.map((m,k)=>`<button data-mi="${k}" aria-current="${k===mi}" aria-label="${m.t==='img'?(curIt&&curIt.ava!=null&&m.src===`g/${curIt.id}_${curIt.ava}.webp`?'Avatar picture':'Picture'):'Clip'} ${k+1}"><img loading="lazy" src="${esc(m.t==='img'?m.src:m.poster)}" alt="">${m.t!=='img'?`<span class="pl">▶ ${m.t==='video'?'Video':'Clip'}</span>`:(m.r&&curIt&&curIt.rc!=='wgm'?'<span class="pl rl">Render</span>':(curIt&&curIt.ava!=null&&m.src===`g/${curIt.id}_${curIt.ava}.webp`?'<span class="pl rl">Avatar</span>':''))}</button>`).join('')}</div>`}
 function linksHTML(it){
   const L=it.lk||{},a=[];
   (L.gl||[]).forEach(f=>a.push(`<a href="https://www.wherewindsmeetgame.com/news/official/${esc(f)}">Official global post ↗</a>`));
