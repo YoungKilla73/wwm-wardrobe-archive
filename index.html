@@ -886,7 +886,7 @@ function vCN(){
   const label={'Outfit set':'Outfit sets','Outfit':'Outfits','Weapon skin':'Weapon skins','Hairstyle':'Hairstyles','Effect':'VFX & effects','Companion':'Companions','Mount':'Mounts','Extra':'Extras'};
   let p=F.kind==='all'?pool:pool.filter(i=>i.k===F.kind);
   const cno=F.cno==='guess'?'guess':'china',D0=864e5,nowT=Date.now();
-  const gk=i=>{if(!i.cd)return null;lagHTML(i);const L=LAG&&LAG[OUTFIT.has(i.k)?'o':i.k];return L?Date.parse(i.cd)+L.md*D0:null};
+  const gk=i=>{if(!i.cd)return null;lagHTML(i);const L=LAG&&(LAG[OUTFIT.has(i.k)?'o':i.k]||LAG.all);return L?Date.parse(i.cd)+L.md*D0:null};
   const ym=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};
   if(cno==='guess'){const K=new Map(p.map(i=>[i.id,gk(i)]));p=[...p].sort((a,b)=>(K.get(a.id)??9e15)-(K.get(b.id)??9e15))}else p=[...p].sort((a,b)=>(b.cd||'').localeCompare(a.cd||''));
   const groups={};p.forEach(i=>{let m;if(cno==='guess'){const t=gk(i);m=t==null?'zz':(t<nowT?'od':ym(t))}else m=(i.cd||'0000-00').slice(0,7);(groups[m]=groups[m]||[]).push(i)});
@@ -1064,14 +1064,14 @@ function seriesOf(it){const m=it.en.match(/^([^:]+):/);return m?m[1].trim():null
 let LAG=null;
 function lagHTML(it){if(!it.cd)return '';
   const grp=i=>OUTFIT.has(i.k)?'o':i.k,D=864e5,now=Date.now();
-  if(!LAG){LAG={};const by={};items.forEach(i=>{if(i.st!=='global'||!i.gd||!i.cd||i.gd<=i.cd)return;const g=grp(i),d=(Date.parse(i.gd)-Date.parse(i.cd))/D,age=(now-Date.parse(i.gd))/D;(by[g]=by[g]||[]).push([d,age])});
+  if(!LAG){LAG={};const by={};items.forEach(i=>{if(i.st!=='global'||!i.gd||!i.cd||i.gd<=i.cd)return;const g=grp(i),d=(Date.parse(i.gd)-Date.parse(i.cd))/D,age=(now-Date.parse(i.gd))/D;(by[g]=by[g]||[]).push([d,age]);(by.all=by.all||[]).push([d,age])});
     for(const g in by){let v=by[g].filter(x=>x[1]<240).map(x=>x[0]);if(v.length<8)v=by[g].map(x=>x[0]);v.sort((a,b)=>a-b);if(v.length>=5)LAG[g]={n:v.length,lo:v[Math.floor(v.length*.25)],md:v[Math.floor(v.length/2)],hi:v[Math.floor(v.length*.75)]}}}
-  const L=LAG[grp(it)];if(!L)return '';
+  const own=LAG[grp(it)],L=own||LAG.all;if(!L)return '';
   const c=Date.parse(it.cd),mo=d=>Math.round(d/30.4),f=t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'});
-  const kind=OUTFIT.has(it.k)?'outfits':it.k==='Weapon skin'?'weapon skins':it.k==='Effect'?'VFX':it.k.toLowerCase()+'s';
+  const kind=own?(OUTFIT.has(it.k)?'outfits':it.k==='Weapon skin'?'weapon skins':it.k==='Effect'?'VFX':it.k.toLowerCase()+'s'):`cosmetics of all kinds (too few ${it.k.toLowerCase()}s have made the trip to judge on their own)`;
   const hi=c+L.hi*D;const tail=hi<now?' That window has passed, so it may be skipped or come later; nothing is announced yet.':'';
   return `<span class="avwhy">Our guess, not official: recent ${kind} reached global about ${mo(L.md)} months after China (middle half: ${mo(L.lo)}–${mo(L.hi)} months, from ${L.n} items). That points to roughly ${f(c+L.lo*D)} – ${f(hi)}.${tail}</span>`}
-function lagShort(it){if(!it.cd)return '';lagHTML(it);const g=OUTFIT.has(it.k)?'o':it.k,L=LAG&&LAG[g];if(!L)return '';const D=864e5,c=Date.parse(it.cd),a=c+L.lo*D,b=c+L.hi*D;if(b<Date.now())return 'overdue, no date yet';
+function lagShort(it){if(!it.cd)return '';lagHTML(it);const g=OUTFIT.has(it.k)?'o':it.k,L=LAG&&(LAG[g]||LAG.all);if(!L)return '';const D=864e5,c=Date.parse(it.cd),a=c+L.lo*D,b=c+L.hi*D;if(b<Date.now())return 'overdue, no date yet';
   const f=t=>new Date(t).toLocaleDateString(undefined,{month:'short'}),y=t=>new Date(t).getFullYear();return y(a)===y(b)?`${f(a)} – ${f(b)} ${y(b)}`:`${f(a)} ${y(a)} – ${f(b)} ${y(b)}`}
 function simHTML(it){
   const ser=seriesOf(it),grp=i=>OUTFIT.has(i.k)?'o':i.k;
