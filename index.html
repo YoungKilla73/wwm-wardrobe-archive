@@ -354,6 +354,12 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.kdbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;margin-bottom:18px}
+.kdbar a{flex:1 1 300px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 12px;padding:12px 16px;border:1px solid var(--line2);background:rgba(214,178,106,.05);color:var(--text);text-decoration:none;transition:border-color .2s}
+.kdbar a:hover{border-color:var(--gold)}
+.kdbar span{font:600 12px Cinzel,serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.kdbar b{font-weight:600}.kdbar time{color:var(--muted);font-size:.9rem;white-space:nowrap}
+@media(max-width:560px){.kdbar a{grid-template-columns:auto minmax(0,1fr)}.kdbar time{grid-column:2}}
 .fixq{padding:10px 14px!important;margin:0;color:var(--muted);font-size:.92rem;border-bottom:1px solid var(--line)}.fixq b{color:var(--text)}
 .nacts{display:flex;flex-wrap:wrap;gap:8px}
 .kd{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(214,178,106,.06),transparent);padding:14px 18px 6px;margin:18px 0 6px}
@@ -638,6 +644,7 @@ function vHome(){
    <p class="lede">Every outfit and weapon skin in the game, with official art, showcase clips, what each set includes and how to get it — plus everything China has that global doesn't yet.</p>
    <div class="cta"><a class="btn red" href="#wardrobe">Browse wardrobe</a><a class="btn ghost" href="#cn">Coming from CN</a><a class="btn dc" href="#now">⏳ Now on global</a></div>
    <div class="fan">Made by <b>Leon</b> · unofficial fan archive · not affiliated with NetEase or Everstone Studio · checked ${fd(D.checked)}</div></div></section>
+  ${(()=>{const K=evList().slice(0,2);return K.length?`<div class="wrap kdbar">${K.map(e=>`<a href="#now"><span>Coming up</span><b>${esc(e.t)}</b><time datetime="${esc(e.d)}">${fd(e.d).replace(/, \d{4}$/,'')} · ${inDays(e.d)}</time></a>`).join('')}</div>`:''})()}
   ${(()=>{const now=Date.now(),u=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<4*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));if(!u.length)return '';const left=i=>{const h=Math.max(1,Math.round((Date.parse(i.av.e)-now)/36e5));return h<48?`${h}h left`:`${Math.ceil(h/24)} days left`};return `<div class="urg" role="status"><div class="wrap"><b>⏳ Last chance</b>${u.map(i=>`<a href="#${esc(i.id)}">${esc(i.en)} <span>${left(i)}</span></a>`).join('')}</div></div>`})()}
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
   <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
@@ -1149,7 +1156,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261203b',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261203c',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
