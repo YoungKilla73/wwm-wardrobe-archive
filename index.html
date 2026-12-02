@@ -354,6 +354,7 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.fixq{padding:10px 14px!important;margin:0;color:var(--muted);font-size:.92rem;border-bottom:1px solid var(--line)}.fixq b{color:var(--text)}
 .nacts{display:flex;flex-wrap:wrap;gap:8px}
 .kd{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(214,178,106,.06),transparent);padding:14px 18px 6px;margin:18px 0 6px}
 .kd h3{margin:0 0 6px;font:600 15px Cinzel,serif;letter-spacing:.06em;color:var(--gold2);text-transform:uppercase}
@@ -733,14 +734,19 @@ function relD(d){const t=Date.parse(d+'T00:00:00+08:00');if(isNaN(t))return '';c
 function openSearch(){const sp=$('#sp');sp.hidden=false;document.body.style.overflow='hidden';const q=$('#sq');q.focus();q.select();homeSearch(q.value,$('#sres'))}
 function closeSearch(){const sp=$('#sp');if(sp.hidden)return;sp.hidden=true;if(!$('#ov').classList.contains('on'))document.body.style.overflow=''}
 function homeSearch(raw,box){box=box||$('#hres');if(!box)return;const q=raw.trim().toLowerCase();if(!q){box.innerHTML=box.id==='sres'?`<div class="sugg"><span>Try</span>${['Silent Voice','Myriad Sounds','Duskgem','hairstyle','Battle Pass','2,580 Echo Beads','Harmonic Core','Mystic Skill VFX','藏音'].map(t=>`<button type="button" data-sugg="${esc(t)}">${esc(t)}</button>`).join('')}</div>`:'';return}
-  const words=q.split(/\s+/);const hit=items.filter(i=>words.every(w=>qMatch(i,w)));
+  let words=q.split(/\s+/),hit=items.filter(i=>words.every(w=>qMatch(i,w))),fixed='';
+  if(!hit.length){const w2=words.map(w=>items.some(i=>qMatch(i,w))?w:nearWord(w)||w);if(w2.join(' ')!==words.join(' ')){const h2=items.filter(i=>w2.every(w=>qMatch(i,w)));if(h2.length){hit=h2;words=w2;fixed=w2.join(' ')}}}
   const score=i=>{const e=i.en.toLowerCase();return (e===q?0:e.startsWith(q)?1:e.includes(q)?2:(i.cn||'').includes(raw.trim())?2:3)+(i.st==='global'?0:.5)};
   hit.sort((a,b)=>score(a)-score(b)||a.en.localeCompare(b.en));
   if(!hit.length){box.innerHTML=`<p>No match for “${esc(raw.trim())}”. Try the Chinese name or a shorter word.</p>`;return}
   const pages=['wardrobe','weapons','extras'].map(k=>[k,hit.filter(POOL[k]).length]).filter(x=>x[1]);
-  box.innerHTML=hit.slice(0,8).map(i=>`<button type="button" data-hit="${esc(i.id)}">${i.th!==undefined?`<img src="th/${esc(i.id)}.webp" alt="" loading="lazy">`:`<span class="noimg">${esc((i.cn||'').slice(0,1))}</span>`}<span><b>${esc(i.en)}</b><small>${esc(i.cn||'')} · ${esc(i.k==='Weapon skin'?(i.sub||'Weapon skin'):i.k==='Effect'?(i.sub||'VFX'):i.k)} · ${esc(priceShort(i))}</small></span>${stBadge(i)}</button>`).join('')+
-   (hit.length>8||pages.length>1?`<a class="all" href="#${pages[0][0]}?q=${encodeURIComponent(raw.trim())}">${hit.length} results: ${pages.map(([k,n])=>`${n} in ${TITLES[k]}`).join(' · ')} →</a>`:'');
+  box.innerHTML=(fixed?`<p class="fixq">No exact match, showing results for “<b>${esc(fixed)}</b>”</p>`:'')+hit.slice(0,8).map(i=>`<button type="button" data-hit="${esc(i.id)}">${i.th!==undefined?`<img src="th/${esc(i.id)}.webp" alt="" loading="lazy">`:`<span class="noimg">${esc((i.cn||'').slice(0,1))}</span>`}<span><b>${esc(i.en)}</b><small>${esc(i.cn||'')} · ${esc(i.k==='Weapon skin'?(i.sub||'Weapon skin'):i.k==='Effect'?(i.sub||'VFX'):i.k)} · ${esc(priceShort(i))}</small></span>${stBadge(i)}</button>`).join('')+
+   (hit.length>8||pages.length>1?`<a class="all" href="#${pages[0][0]}?q=${encodeURIComponent(fixed||raw.trim())}">${hit.length} results: ${pages.map(([k,n])=>`${n} in ${TITLES[k]}`).join(' · ')} →</a>`:'');
 }
+let VOC=null;
+function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<m)m=c[j]}if(m>max)return max+1;p=c}return p[b.length]}
+function nearWord(w){if(w.length<4||/[^a-z]/.test(w))return '';if(!VOC){const S=new Set();items.forEach(i=>(i.en+' '+(i.sub||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')).toLowerCase().split(/[^a-z]+/).forEach(x=>{if(x.length>=4)S.add(x)}));['hairstyle','outfit','weapon','battle','pass','gacha','shop','event','free','skill','mystic'].forEach(x=>S.add(x));VOC=[...S]}
+  const max=w.length>=7?2:1;let best='',bd=max+1;for(const v of VOC){const d=lev(w,v,max);if(d<bd||(d===bd&&best&&v.length<best.length)){bd=d;best=v;if(!d)break}}return bd<=max?best:''}
 function isNew(i){const rd=i.st==='global'?i.gd:(i.st==='cn'?i.cd:'');if(!rd)return false;const age=(Date.now()-Date.parse(rd+'T05:00:00+08:00'))/864e5;return age>=0&&age<14}
 function qMatch(i,q){return ((i.co||[]).join(' ')+' '+i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q)}
 function emptyHTML(kind){
@@ -750,7 +756,8 @@ function emptyHTML(kind){
     const other=['wardrobe','weapons','extras'].filter(k=>k!==kind).map(k=>[k,items.filter(POOL[k]).filter(i=>qMatch(i,q)).length]).filter(x=>x[1]);
     if(here)h=`<p>${here} item${here>1?'s match':' matches'} “${esc(F.q.trim())}” here, but other filters hide ${here>1?'them':'it'}.</p><div class="lacts" style="justify-content:center"><button class="act" id="fkeepq" type="button">Show ${here>1?'them':'it'}</button></div>`;
     else if(other.length)h=`<p>No match for “${esc(F.q.trim())}” here, but there ${other.reduce((a,x)=>a+x[1],0)>1?'are':'is'}:</p><div class="lacts" style="justify-content:center">${other.map(([k,n])=>`<a class="act" href="#${k}?q=${encodeURIComponent(F.q.trim())}">${n} in ${TITLES[k]} →</a>`).join('')}</div>`;
-    else h=`<p>No match for “${esc(F.q.trim())}” anywhere. Try the Chinese name or a shorter word.</p>`}
+    else{const fx=q.split(/\s+/).map(w=>items.some(i=>qMatch(i,w))?w:nearWord(w)||w).join(' '),fk=fx!==q?['wardrobe','weapons','extras'].sort((a,b)=>(b===kind)-(a===kind)).find(k=>items.filter(POOL[k]).some(i=>qMatch(i,fx))):null;
+      h=fk?`<p>No match for “${esc(F.q.trim())}”. Did you mean <a href="#${fk}?q=${encodeURIComponent(fx)}">${esc(fx)}</a>?</p>`:`<p>No match for “${esc(F.q.trim())}” anywhere. Try the Chinese name or a shorter word.</p>`}}
   return h}
 function filtered(kind){
   let p=items.filter(POOL[kind]);
