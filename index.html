@@ -1282,7 +1282,7 @@ document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.pa
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
 fetch('data.json?v=20261203i').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
- .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
+ .catch(()=>{$('#view').innerHTML=`<div class="loading">${navigator.onLine?'The archive data could not load.':'You\'re offline and this device has no saved copy yet.'} <button type="button" class="act" onclick="location.reload()">Try again</button></div>`});
 }
 </script>
 </body>
