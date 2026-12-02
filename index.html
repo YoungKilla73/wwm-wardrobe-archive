@@ -279,7 +279,7 @@ body.cs-s .card .cb{padding:8px}body.cs-s .card .en{font-size:13.5px}
 .feat:nth-child(even) .fimg{order:2}
 .fimg{position:relative;display:block;width:100%;padding:0;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line2);cursor:zoom-in;background:#000}
 .fimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feat h3{margin:2px 0 4px;font:600 22px/1.25 "Noto Serif",serif;color:#f6efe1}
+.feat h3,.feat .fh3{margin:2px 0 4px;font:600 22px/1.25 "Noto Serif",serif;color:#f6efe1}
 .feat .cnl{font-family:"Noto Serif SC",serif;color:var(--gold);margin-right:8px}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .feat ul{margin:8px 0 0;padding-left:20px}
@@ -842,7 +842,7 @@ function feat(b,kind){
   const im=b.img&&b.img[0];
   return `<article class="feat" id="${esc(b.id)}">${im?`<button class="fimg" data-zoom="${esc(b.id)}" aria-label="Enlarge picture"><img loading="lazy" src="${esc(im[0])}" alt=""></button>`:'<div></div>'}<div>
    <div class="meta"><span class="st s-cn" style="position:static">CN only</span><span class="tag">${esc(b.type||b.cat||'')}</span>${b.dl||b.date?`<span class="tag">China: ${esc(b.dl||fd(b.date))}</span>`:''}</div>
-   <h3><span class="cnl">${esc(b.cn)}</span>${esc(b.en)}</h3>
+   <h2 class="fh3"><span class="cnl">${esc(b.cn)}</span>${esc(b.en)}</h2>
    ${b.where?`<div class="muted">${esc(b.where)}</div>`:''}
    ${b.desc?`<p>${esc(b.desc)}</p>`:''}${b.pts?`<ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    ${b.src?`<div class="lk"><a href="${esc(b.src)}">Official post (Chinese) ↗</a></div>`:''}</div></article>`;
@@ -912,11 +912,11 @@ function vNow(){
    <table class="bph"><thead><tr><th>Global</th><th>Outfit</th><th class="hide-s">China</th><th>Now</th></tr></thead><tbody>${bph.map(i=>`<tr><td>${esc(fd(i.gd))}</td><td><a class="bpn" href="#${esc(i.id)}">${i.th!==undefined?`<img src="th/${esc(i.id)}.webp" alt="" loading="lazy">`:''}<span class="bpt">${esc(i.en)}</span><span class="muted sc">${esc(i.cn||'')}</span></a></td><td class="hide-s">${esc(fd(i.cd)||'—')}</td><td>${esc(A(i).t)}</td></tr>`).join('')}</tbody></table></div>
   </div></section>`;
 }
-function vBosses(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Bosses &amp; trials <span class="brush">敌</span></h2><p class="lead">New fights released on the Chinese server that global doesn't have yet: Campaigns, world bosses, Sword Trials and Hero's Realms.</p>${D.bosses.map(b=>feat(b)).join('')}</div></section>`}
-function vWorld(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Regions <span class="brush">地</span></h2>${D.regions.map(b=>feat(b)).join('')}
+function vBosses(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h1 class="h2">Bosses &amp; trials <span class="brush">敌</span></h1><p class="lead">New fights released on the Chinese server that global doesn't have yet: Campaigns, world bosses, Sword Trials and Hero's Realms.</p>${D.bosses.map(b=>feat(b)).join('')}</div></section>`}
+function vWorld(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h1 class="h2">Regions <span class="brush">地</span></h1>${D.regions.map(b=>feat(b)).join('')}
  <h2 class="h2" style="margin-top:40px">Modes &amp; features <span class="brush">玩</span></h2>${D.modes.map(b=>feat(b)).join('')}</div></section>
  <section class="band mist"><div class="wrap"><h2 class="h2">Already on global</h2><p class="lead muted">Chinese-server features from the same period that global has now received.</p><table class="gt stack"><thead><tr><th>Global name</th><th>Chinese name</th><th>Type</th><th>When</th></tr></thead><tbody>${D.gnc.map(g=>`<tr><td>${esc(g[0])}</td><td class="sc">${esc(g[1])}</td><td>${esc(g[2])}</td><td>${esc(g[3])}</td></tr>`).join('')}</tbody></table></div></section>`}
-function vTimeline(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Chinese-server timeline <span class="brush">时</span></h2><p class="lead">The big Chinese updates since June 2026, oldest first.</p><ol class="tl">${D.tl.map(t=>`<li><time>${esc(t[3]||fd(t[0]))}</time><b>${esc(t[1])}</b><span class="muted">${esc(t[2])}</span></li>`).join('')}</ol></div></section>`}
+function vTimeline(){return `<section class="band" style="padding-top:96px"><div class="wrap"><h1 class="h2">Chinese-server timeline <span class="brush">时</span></h1><p class="lead">The big Chinese updates since June 2026, oldest first.</p><ol class="tl">${D.tl.map(t=>`<li><time>${esc(t[3]||fd(t[0]))}</time><b>${esc(t[1])}</b><span class="muted">${esc(t[2])}</span></li>`).join('')}</ol></div></section>`}
 /* ---------- detail overlay ---------- */
 let ovList=[],ovIdx=-1,media=[],mi=0,lastFocus=null,curIt=null,loadingMedia=false;
 function mediaOf(it){const m=[];
@@ -940,7 +940,7 @@ function piecesHTML(it){
 function evList(){const n=new Date();n.setHours(0,0,0,0);return (D.ev||[]).filter(e=>new Date(e.d+'T00:00:00')>=n).sort((a,b)=>a.d.localeCompare(b.d))}
 function daysTo(ds){const t=new Date(ds+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
 function inDays(ds){const n=daysTo(ds);return n<=0?'Today':n===1?'Tomorrow':`in ${n} days`}
-function keyDatesHTML(){const L=evList();if(!L.length)return '';return `<div class="kd"><h2>Key dates</h2><ul>${L.map(e=>`<li><time datetime="${esc(e.d)}">${fd(e.d)}</time><span><b>${esc(e.t)}</b>${e.n?`<em>${esc(e.n)}</em>`:''}</span><i class="kdn">${inDays(e.d)}</i></li>`).join('')}</ul></div>`}
+function keyDatesHTML(){const L=evList();if(!L.length)return '';return `<div class="kd"><h2>Key dates</h2><ul>${L.map(e=>`<li><time datetime="${esc(e.d)}">${fd(e.d)}</time><span><b>${esc(e.t)}</b>${e.n?`<em>${esc(e.n)}${e.h?` <a href="${esc(e.h)}">${esc(e.hl||'More')} →</a>`:''}</em>`:''}</span><i class="kdn">${inDays(e.d)}</i></li>`).join('')}</ul></div>`}
 function icsMany(its,evs){const ev=[];its.filter(remindable).forEach(it=>{const l=icsFor(it).split('\r\n');ev.push(...l.slice(l.indexOf('BEGIN:VEVENT'),l.indexOf('END:VEVENT')+1))});
   const z=d=>d.replace(/-/g,''),nx=d=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`},e2=x=>x.replace(/[\\;,]/g,m=>'\\'+m);
   (evs||[]).forEach(e=>ev.push('BEGIN:VEVENT',`UID:ev-${z(e.d)}-${e.t.replace(/\W+/g,'').slice(0,24)}@wwmarchive.pages.dev`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}`,`DTSTART;VALUE=DATE:${z(e.d)}`,`DTEND;VALUE=DATE:${z(nx(e.d))}`,`SUMMARY:${e2('WWM: '+e.t)}`,...(e.n?[`DESCRIPTION:${e2(e.n)}`]:[]),'END:VEVENT'));
@@ -1182,7 +1182,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261203d',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261203e',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
