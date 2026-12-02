@@ -381,6 +381,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .kdbar a.kdl{border-color:#a8352c;background:rgba(200,52,42,.08)}.kdbar a.kdl span{color:#f2a59b}
 @media(max-width:560px){.kdbar{gap:8px}.kdbar a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px;padding:9px 14px}.kdbar a span{grid-column:1/-1}.kdbar time{font-size:.85rem}}
 .tipown{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid #3f7d5c;background:rgba(111,207,151,.06);padding:10px 14px;margin:0 0 12px;font-size:.93rem}.tipown button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
+.lsec{margin:22px 0 10px;font:600 16px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}.lsec .cnt{font-family:inherit;font-size:.8rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 7px;margin-left:6px;vertical-align:middle}
 .rqx{border:0!important;background:none!important;color:var(--muted)!important;padding:4px 8px!important}
 .fixq{padding:10px 14px!important;margin:0;color:var(--muted);font-size:.92rem;border-bottom:1px solid var(--line)}.fixq b{color:var(--text)}
 .nacts{display:flex;flex-wrap:wrap;gap:8px}
@@ -736,12 +737,12 @@ function ownImportHTML(){if(!sharedOwn)return '';const nw=sharedOwn.filter(id=>!
 function vList(){
   const ids=sharedIds||[...saved],arr=ids.map(id=>byId[id]).filter(Boolean),sh=!!sharedIds;
   const head=`<section class="band" style="padding-top:96px;padding-bottom:6px"><div class="wrap"><h1 class="h2">${sh?'Shared list':'My list'} <span class="brush">藏</span></h1>
-   <p class="lead">${sh?`Someone shared ${arr.length} item${arr.length===1?'':'s'} with you. Add them to your own list, or tap any card for details.`:'Everything you saved with ♡ Save, grouped by whether you can get it now, with what it all costs. Saves live in this browser only, so use the share link to send the list to friends or open it on another device.'}</p>${sh?'':(sharedOwn?ownImportHTML():collHTML())}`;
+   <p class="lead">${sh?`Someone shared ${arr.length} item${arr.length===1?'':'s'} with you. Add them to your own list, or tap any card for details.`:'Your collection progress and everything you saved with ♡ Save, grouped by whether you can get it now, with what it all costs. Both live in this browser only, so use the share links to send them to friends or open them on another device.'}</p>${sh?'':(sharedOwn?ownImportHTML():collHTML())}`;
   if(!arr.length)return head+`<div class="lempty"><p>${sh?'This link has no items we recognise.':'Nothing saved yet. Open any outfit, weapon skin or VFX and tap <b>♡ Save</b>.'}</p><div class="lacts"><a class="act" href="#wardrobe">Browse wardrobe</a><a class="act" href="#weapons">Weapon skins</a><a class="act" href="#now">Now on global</a>${sh?'<a class="act" href="#list">Open my own list</a>':''}</div>${canStore||sh?'':'<p class="muted2">This browser blocks saving (private mode or an in-app browser). Open the site in Safari or Chrome to keep a list.</p>'}</div></div></section>`;
   const k=listCost(arr),g=listGroups(arr);
   const ebT=k.c.EB?`${k.approx?'~':''}${k.c.EB.toLocaleString()}`:'0';
   const gacha=['HC','SJ'].filter(x=>k.c[x]).map(x=>curTxt(x,k.c[x])).join(' + ');
-  const tiles=`<div class="lsum">
+  const tiles=`${sh?'':`<h2 class="lsec">♥ Saved items <span class="cnt">${arr.length}</span></h2>`}<div class="lsum">
     <div><b>${arr.length}</b><span>${g.now.length} available now · ${g.coming.length} coming · ${g.gone.length} gone</span></div>
     <div><b>${ebT}</b><span>Echo Beads for the shop items${k.c.ET?` · plus ${curTxt('ET',k.c.ET)}`:''}</span></div>
     <div><b>${gacha||'—'}</b><span>${k.draws?`≈ ${k.draws.toLocaleString()} Celestial Echo draws at the guaranteed rate`:'No gacha currency items'}</span></div>
