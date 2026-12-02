@@ -688,7 +688,7 @@ function vHome(){
    </div></div></section>`;
 }
 /* ---------- my list ---------- */
-let sharedIds=null;
+let sharedIds=null,sharedOwn=null;
 const CUR={EB:['Echo Bead','Echo Beads'],HC:['Harmonic Core','Harmonic Cores'],SJ:['Sound Jade','Sound Jade'],ET:['event token','event tokens']};
 function listCost(arr){const c={},other=[];let draws=0,el=0,elN=0,approx=false;
   arr.forEach(i=>{const m=(i.pr||'').match(/^(~)?([\d,]+) (Echo Beads?|Harmonic Cores?|Sound Jade|event tokens?)( each)?$/);
@@ -703,11 +703,12 @@ function collHTML(){if(!owned.size)return `<div class="coll empty"><b>Track your
   const G=[['Outfits','wardrobe',i=>OUTFIT.has(i.k)],['Weapon skins','weapons',i=>i.k==='Weapon skin'],['Hairstyles','extras',i=>i.k==='Hairstyle'],['VFX & other','extras',i=>!OUTFIT.has(i.k)&&i.k!=='Weapon skin'&&i.k!=='Hairstyle']];
   const cell=([n,pg,f])=>{const all=items.filter(i=>i.st==='global'&&f(i)),h=all.filter(i=>owned.has(i.id)).length,pc=all.length?Math.round(h/all.length*100):0;return `<div class="cg"><a href="#${pg}"><span>${n}</span><b>${h}</b><small>of ${all.length} on global · ${pc}%</small><div class="cbar"><i style="width:${pc}%"></i></div></a></div>`};
   const tot=items.filter(i=>i.st==='global').length,hv=items.filter(i=>i.st==='global'&&owned.has(i.id)).length,ex=[...owned].filter(id=>byId[id]&&byId[id].st!=='global').length;
-  return `<div class="coll"><h2>My collection · ${hv} of ${tot}</h2><div class="cgrid">${G.map(cell).join('')}</div>${ex?`<p class="muted" style="margin:10px 0 0">Plus ${ex} owned item${ex>1?'s':''} not out on global.</p>`:''}</div>`}
+  return `<div class="coll"><h2>My collection · ${hv} of ${tot}</h2><div class="cgrid">${G.map(cell).join('')}</div>${ex?`<p class="muted" style="margin:10px 0 0">Plus ${ex} owned item${ex>1?'s':''} not out on global.</p>`:''}<div class="lacts" style="margin-top:12px"><button class="act" id="oshare" type="button" title="Open this link on your other phone or computer to copy your collection there">🔗 Copy collection link</button><a class="act" href="#wardrobe" id="onot">☐ What I don't own yet</a></div></div>`}
+function ownImportHTML(){if(!sharedOwn)return '';const nw=sharedOwn.filter(id=>!owned.has(id)).length;return `<div class="coll"><h2>Collection link</h2><p style="margin:0 0 10px">This link has ${sharedOwn.length} owned item${sharedOwn.length===1?'':'s'}${nw!==sharedOwn.length?`, ${nw} of them new to this browser`:''}.</p><div class="lacts"><button class="act owned" id="oimport" type="button">✓ Add ${nw} to my collection</button><a class="act" href="#list">Ignore</a></div></div>`}
 function vList(){
   const ids=sharedIds||[...saved],arr=ids.map(id=>byId[id]).filter(Boolean),sh=!!sharedIds;
   const head=`<section class="band" style="padding-top:96px;padding-bottom:6px"><div class="wrap"><h1 class="h2">${sh?'Shared list':'My list'} <span class="brush">藏</span></h1>
-   <p class="lead">${sh?`Someone shared ${arr.length} item${arr.length===1?'':'s'} with you. Add them to your own list, or tap any card for details.`:'Everything you saved with ♡ Save, grouped by whether you can get it now, with what it all costs. Saves live in this browser only, so use the share link to send the list to friends or open it on another device.'}</p>${sh?'':collHTML()}`;
+   <p class="lead">${sh?`Someone shared ${arr.length} item${arr.length===1?'':'s'} with you. Add them to your own list, or tap any card for details.`:'Everything you saved with ♡ Save, grouped by whether you can get it now, with what it all costs. Saves live in this browser only, so use the share link to send the list to friends or open it on another device.'}</p>${sh?'':(sharedOwn?ownImportHTML():collHTML())}`;
   if(!arr.length)return head+`<div class="lempty"><p>${sh?'This link has no items we recognise.':'Nothing saved yet. Open any outfit, weapon skin or VFX and tap <b>♡ Save</b>.'}</p><div class="lacts"><a class="act" href="#wardrobe">Browse wardrobe</a><a class="act" href="#weapons">Weapon skins</a><a class="act" href="#now">Now on global</a>${sh?'<a class="act" href="#list">Open my own list</a>':''}</div>${canStore||sh?'':'<p class="muted2">This browser blocks saving (private mode or an in-app browser). Open the site in Safari or Chrome to keep a list.</p>'}</div></div></section>`;
   const k=listCost(arr),g=listGroups(arr);
   const ebT=k.c.EB?`${k.approx?'~':''}${k.c.EB.toLocaleString()}`:'0';
@@ -1075,7 +1076,7 @@ function viewLink(){const u=new URLSearchParams();[['av','all'],['st','all'],['t
 function route(){
   const raw=(location.hash||'#home').slice(1),qi=raw.indexOf('?'),h=decodeURIComponent(qi<0?raw:raw.slice(0,qi));
   if(qi>=0&&POOL[h])applyParams(raw.slice(qi+1));
-  if(h==='list'){const ids=qi>=0?new URLSearchParams(raw.slice(qi+1)).get('ids'):null;sharedIds=ids?[...new Set(ids.split(',').map(x=>x.trim()).filter(x=>byId[x]))]:null}
+  if(h==='list'){const sp=qi>=0?new URLSearchParams(raw.slice(qi+1)):null,ids=sp?sp.get('ids'):null,ow=sp?sp.get('own'):null;sharedIds=ids?[...new Set(ids.split(',').map(x=>x.trim()).filter(x=>byId[x]))]:null;sharedOwn=ow?[...new Set(ow.split(',').map(x=>x.trim()).filter(x=>byId[x]))]:null}
   if(VIEWS[h]){if($('#ov').classList.contains('on')){$('#ov').classList.remove('on');document.body.style.overflow='';$('#ovin').innerHTML=''}show(h);return}
   if(byId[h]){if(!$('#view').dataset.ready){const it=byId[h];show(it.st==='cn'?'cn':(it.k==='Weapon skin'?'weapons':(OUTFIT.has(it.k)?'wardrobe':'extras')))}openItem(h,false);return}
   const f=[...D.bosses,...D.regions,...D.modes].find(x=>x.id===h);
@@ -1095,6 +1096,9 @@ document.addEventListener('click',e=>{
   const ob=e.target.closest('#own');if(ob&&curIt){toggleOwn(curIt.id);const on=owned.has(curIt.id);ob.textContent=on?'✓ Owned':'☐ I own this';ob.classList.toggle('owned',on);ob.setAttribute('aria-pressed',on);document.querySelectorAll(`.card[data-id="${curIt.id}"] .ph`).forEach(ph=>{const h=ph.querySelector('.ow');if(on&&!h)ph.insertAdjacentHTML('beforeend','<span class="ow" aria-label="Owned">✓</span>');if(!on&&h)h.remove()});return}
   const sv=e.target.closest('#save');if(sv&&curIt){toggleSave(curIt.id);const on=saved.has(curIt.id);sv.textContent=on?'♥ Saved':'♡ Save';sv.classList.toggle('saved',on);sv.setAttribute('aria-pressed',on);document.querySelectorAll(`.card[data-id="${curIt.id}"] .ph`).forEach(ph=>{const h=ph.querySelector('.sv');if(on&&!h)ph.insertAdjacentHTML('beforeend','<span class="sv" aria-label="Saved">♥</span>');if(!on&&h)h.remove()});const so=$('#savedonly .n');if(so)so.textContent=items.filter(i=>POOL[cur]&&POOL[cur](i)&&saved.has(i.id)).length;return}
   const cl=e.target.closest('#cplink');if(cl){copyText(viewLink()).then(()=>{cl.textContent='✓ Link copied'},()=>{cl.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(cl.isConnected)cl.textContent='🔗 Copy link to this view'},2200));return}
+  if(e.target.closest('#oshare')){const b=e.target.closest('#oshare'),url=location.origin+location.pathname+'#list?own='+[...owned].join(',');if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM collection',url}).catch(()=>{});return}copyText(url).then(()=>{b.textContent='✓ Link copied';setTimeout(()=>{if(b.isConnected)b.textContent='🔗 Copy collection link'},2200)});return}
+  if(e.target.closest('#onot')){F.ow='not';save();return}
+  if(e.target.closest('#oimport')){(sharedOwn||[]).forEach(id=>owned.add(id));store.set('own',[...owned]);sharedOwn=null;location.hash='#list';show('list',true);return}
   if(e.target.closest('#ownf')){F.ow={all:'own',own:'not',not:'all'}[F.ow||'all'];save();show(cur,true);return}
   if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
   if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
