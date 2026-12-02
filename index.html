@@ -871,16 +871,21 @@ function vCN(){
   const kinds=['all',...['Outfit set','Outfit','Weapon skin','Hairstyle','Effect','Companion','Mount','Extra'].filter(k=>pool.some(i=>i.k===k))];
   const label={'Outfit set':'Outfit sets','Outfit':'Outfits','Weapon skin':'Weapon skins','Hairstyle':'Hairstyles','Effect':'VFX & effects','Companion':'Companions','Mount':'Mounts','Extra':'Extras'};
   let p=F.kind==='all'?pool:pool.filter(i=>i.k===F.kind);
-  p=[...p].sort((a,b)=>(b.cd||'').localeCompare(a.cd||''));
-  const groups={};p.forEach(i=>{const m=(i.cd||'0000-00').slice(0,7);(groups[m]=groups[m]||[]).push(i)});
+  const cno=F.cno==='guess'?'guess':'china',D0=864e5,nowT=Date.now();
+  const gk=i=>{if(!i.cd)return null;lagHTML(i);const L=LAG&&LAG[OUTFIT.has(i.k)?'o':i.k];return L?Date.parse(i.cd)+L.md*D0:null};
+  const ym=t=>{const d=new Date(t);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`};
+  if(cno==='guess'){const K=new Map(p.map(i=>[i.id,gk(i)]));p=[...p].sort((a,b)=>(K.get(a.id)??9e15)-(K.get(b.id)??9e15))}else p=[...p].sort((a,b)=>(b.cd||'').localeCompare(a.cd||''));
+  const groups={};p.forEach(i=>{let m;if(cno==='guess'){const t=gk(i);m=t==null?'zz':(t<nowT?'od':ym(t))}else m=(i.cd||'0000-00').slice(0,7);(groups[m]=groups[m]||[]).push(i)});
+  const gkeys=cno==='guess'?Object.keys(groups).sort((a,b)=>{const k=x=>x==='od'?'0':x==='zz'?'z':x;return k(a)<k(b)?-1:k(a)>k(b)?1:0}):Object.keys(groups).sort().reverse();
+  const glabel=m=>cno==='guess'?(m==='od'?'Overdue: our guess has passed, still no global date':m==='zz'?'No guess yet':`Likely around ${fm(m)}`):(m==='0000-00'?'Date not listed':fm(m));
   const soon=items.filter(i=>i.st==='soon').sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
   return `<section class="hero" style="min-height:min(60vh,520px)"><img class="bg" src="img/hero_cn.webp" alt=""><div class="in"><h1 style="font-size:clamp(32px,5.4vw,64px)">Coming from China</h1><div class="sub">${pool.length} items live on the Chinese server, not on global yet</div></div></section>
-  <div class="tools"><div class="wrap"><div class="trow chips-scroll"><span class="lbl">Show</span>${kinds.map(k=>`<button class="chip" data-f="kind" data-v="${esc(k)}" aria-pressed="${F.kind===k}">${k==='all'?'Everything':label[k]}<span class="n">${k==='all'?pool.length:pool.filter(i=>i.k===k).length}</span></button>`).join('')}</div></div></div>
+  <div class="tools"><div class="wrap"><div class="trow chips-scroll"><span class="lbl">Show</span>${kinds.map(k=>`<button class="chip" data-f="kind" data-v="${esc(k)}" aria-pressed="${F.kind===k}">${k==='all'?'Everything':label[k]}<span class="n">${k==='all'?pool.length:pool.filter(i=>i.k===k).length}</span></button>`).join('')}</div><div class="trow chips-scroll"><span class="lbl">Order</span><button class="chip" data-f="cno" data-v="china" aria-pressed="${cno==='china'}">Newest in China</button><button class="chip" data-f="cno" data-v="guess" aria-pressed="${cno==='guess'}" title="Sorted by our guess of when each item reaches global">Likely next on global</button></div></div></div>
   <section class="band" style="padding-top:20px"><div class="wrap">
   <p><button class="act" id="cdisc" type="button" title="Copies the newest Chinese-server items as a short list for Discord">📋 Copy newest for Discord</button></p>
-  <p class="lead muted">Newest first, grouped by the month each item launched in China. ${(()=>{lagHTML({cd:'2026-01-01',k:'Outfit set'});const L=LAG&&LAG.o;return L?`Recently, outfits have reached global about ${Math.round(L.md/30.4)} months after China (middle half ${Math.round(L.lo/30.4)}–${Math.round(L.hi/30.4)} months), and some now arrive within weeks. Each item shows our guess for its own window.`:'Global normally gets these several months later, but some now arrive within weeks.'})()} Names marked "our translation" are not official.</p>
+  <p class="lead muted">${cno==='guess'?'Sorted by our guess of when each item reaches global, worked out from how long recent items took. These are guesses, not dates. ':'Newest first, grouped by the month each item launched in China. '}${(()=>{lagHTML({cd:'2026-01-01',k:'Outfit set'});const L=LAG&&LAG.o;return L?`Recently, outfits have reached global about ${Math.round(L.md/30.4)} months after China (middle half ${Math.round(L.lo/30.4)}–${Math.round(L.hi/30.4)} months), and some now arrive within weeks. Each item shows our guess for its own window.`:'Global normally gets these several months later, but some now arrive within weeks.'})()} Names marked "our translation" are not official.</p>
   ${soon.length?`<div class="month">Coming to global</div><div class="grid">${soon.map(card).join('')}</div>`:''}
-  ${Object.keys(groups).sort().reverse().map(m=>`<div class="month">${m==='0000-00'?'Date not listed':fm(m)}</div><div class="grid">${groups[m].map(i=>{const g=i.st==='cn'?lagShort(i):'';return g?`<div class="nc">${card(i)}<div class="ncap gcap">Global guess: ${esc(g)}</div></div>`:card(i)}).join('')}</div>`).join('')}
+  ${gkeys.map(m=>`<div class="month">${esc(glabel(m))}</div><div class="grid">${groups[m].map(i=>{const g=i.st==='cn'?lagShort(i):'';return g?`<div class="nc">${card(i)}<div class="ncap gcap">Global guess: ${esc(g)}</div></div>`:card(i)}).join('')}</div>`).join('')}
   </div></section>`;
 }
 function feat(b,kind){
