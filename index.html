@@ -380,6 +380,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .kdbar a.kdc{border-color:#3f7d5c;background:rgba(111,207,151,.05)}.kdbar a.kdc span{color:#9fe0bb}
 .kdbar a.kdl{border-color:#a8352c;background:rgba(200,52,42,.08)}.kdbar a.kdl span{color:#f2a59b}
 @media(max-width:560px){.kdbar{gap:8px}.kdbar a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 10px;padding:9px 14px}.kdbar a span{grid-column:1/-1}.kdbar time{font-size:.85rem}}
+.tipown{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid #3f7d5c;background:rgba(111,207,151,.06);padding:10px 14px;margin:0 0 12px;font-size:.93rem}.tipown button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
 .rqx{border:0!important;background:none!important;color:var(--muted)!important;padding:4px 8px!important}
 .fixq{padding:10px 14px!important;margin:0;color:var(--muted);font-size:.92rem;border-bottom:1px solid var(--line)}.fixq b{color:var(--text)}
 .nacts{display:flex;flex-wrap:wrap;gap:8px}
@@ -768,7 +769,7 @@ function toolbar(kind){
 function vCatalog(kind){
   const title={wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics'}[kind],zh={wardrobe:'衣',weapons:'兵',extras:'饰'}[kind];
   const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. Pictures and clips come from the official posts.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
-  return `<section class="band" style="padding-top:96px;padding-bottom:10px"><div class="wrap"><h1 class="h2">${title} <span class="brush">${zh}</span></h1><p class="lead">${intro}</p></div></section><div id="tsent"></div>${toolbar(kind)}<section class="band" style="padding-top:6px"><div class="wrap"><div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div></section>`;
+  return `<section class="band" style="padding-top:96px;padding-bottom:10px"><div class="wrap"><h1 class="h2">${title} <span class="brush">${zh}</span></h1><p class="lead">${intro}</p></div></section><div id="tsent"></div>${toolbar(kind)}<section class="band" style="padding-top:6px"><div class="wrap">${!owned.size&&!store.get('tipown',0)?`<div class="tipown"><span><b>New:</b> track what you own. Turn on <b>✓ Quick mark</b> above and tap the cards you have, or use “☐ I own this” on any item.</span><button type="button" id="tipx" aria-label="Hide this tip">✕</button></div>`:''}<div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div></section>`;
 }
 function relD(d){const t=Date.parse(d+'T00:00:00+08:00');if(isNaN(t))return '';const n=Math.ceil((t-Date.now())/864e5);if(Math.abs(n)>90)return '';return n===0?' · today':n>0?` · in ${n} day${n>1?'s':''}`:` · ${-n} day${n<-1?'s':''} ago`}
 function openSearch(){const sp=$('#sp');sp.hidden=false;document.body.style.overflow='hidden';const q=$('#sq');q.focus();q.select();homeSearch(q.value,$('#sres'))}
@@ -1120,8 +1121,9 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#oshare')){const b=e.target.closest('#oshare'),url=location.origin+location.pathname+'#list?own='+[...owned].join(',');if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM collection',url}).catch(()=>{});return}copyText(url).then(()=>{b.textContent='✓ Link copied';setTimeout(()=>{if(b.isConnected)b.textContent='🔗 Copy collection link'},2200)});return}
   if(e.target.closest('#onot')){F.ow='not';save();return}
   if(e.target.closest('#oimport')){(sharedOwn||[]).forEach(id=>owned.add(id));store.set('own',[...owned]);sharedOwn=null;location.hash='#list';show('list',true);return}
+  if(e.target.closest('#tipx')){store.set('tipown',1);const t=$('.tipown');if(t)t.remove();return}
   if(e.target.closest('#qmdone')){const q=$('#qmark');if(q)q.click();else{qmark=false;document.body.classList.remove('qm-on')}return}
-  if(e.target.closest('#qmark')){qmark=!qmark;$('#qmark').setAttribute('aria-pressed',qmark);document.body.classList.toggle('qm-on',qmark);if(!qmark&&!!owned.size!==!!$('#ownf'))show(cur,true);return}
+  if(e.target.closest('#qmark')){store.set('tipown',1);const tp=$('.tipown');if(tp)tp.remove();qmark=!qmark;$('#qmark').setAttribute('aria-pressed',qmark);document.body.classList.toggle('qm-on',qmark);if(!qmark&&!!owned.size!==!!$('#ownf'))show(cur,true);return}
   if(e.target.closest('#ownf')){F.ow={all:'own',own:'not',not:'all'}[F.ow||'all'];save();show(cur,true);return}
   if(e.target.closest('#savedonly')){F.saved=!F.saved;save();$('#savedonly').setAttribute('aria-pressed',F.saved);renderGrid(cur);return}
   if(e.target.closest('#csz')){csz={s:'m',m:'l',l:'s'}[csz];store.set('csz',csz);applyCsz();const l=$('#cszl');if(l)l.textContent={s:'Small',m:'Medium',l:'Large'}[csz];return}
