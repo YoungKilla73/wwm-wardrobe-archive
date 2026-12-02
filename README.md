@@ -37,3 +37,18 @@ Full list page: `all.html` lists every item by name (English and Chinese) so sea
 ## What visitors keep in their browser
 
 Saved items, owned items (the collection tracker), recent searches and filter choices are stored in each visitor's own browser (localStorage), not on the server. Visitors move them between devices with the share links on My list.
+
+## Using the data in a bot or another tool
+
+`https://wwmarchive.pages.dev/data.json` is plain JSON, so a Discord bot or spreadsheet can read it directly. The main parts:
+
+- `items`: every cosmetic. Common fields:
+  - `id` (also the page link: `https://wwmarchive.pages.dev/#<id>`, or `/i/<id>` for a link with a preview card), `en` English name, `cn` Chinese name, `tr` our translation of the Chinese name
+  - `k` kind (`Outfit set`, `Outfit`, `Weapon skin`, `Hairstyle`, `Effect`, `Companion`, `Mount`, `Extra`), `sub` weapon type or VFX type
+  - `st` server status: `global`, `soon` (dated for global), `cn` (China only) or `unconfirmed`
+  - `gd` global release date, `cd` China release date (YYYY-MM-DD)
+  - `ty` how you get it (`Shop`, `Gacha`, `Battle Pass`, `Event`, `Free`), `how` the details, `pr` price, `pd` rough draw count for gacha items
+  - `av` availability window on global: `s` start and `e` end (ISO times), `est` true when the end is our estimate
+  - `pc` pieces in the set, `co` main colours, `el` elegance, `d` short description
+  - pictures: `img` gallery sizes, served at `g/<id>_<n>.webp`; `th` means a card thumbnail exists at `th/<id>.webp`; `ava` is the index of the avatar portrait in `img`
+- `ev`: key dates, `news`: archive update notes, `checked`: the date the data was last checked.
