@@ -10,7 +10,7 @@ Static site: open `index.html` or serve the folder with any web server.
 
 Share links: `i/<item id>.html` pages carry each item's own link preview (title, description and `og/<item id>.jpg` picture) for Discord and other apps, then send visitors on to `/#<item id>`. Rebuild them after any `data.json` change with `python3 build2/share_pages.py`.
 
-Full list page: `all.html` lists every item by name (English and Chinese) so search engines can find them, and it's in `sitemap.xml`. Rebuild both after any `data.json` change with `python3 build/all_page.py`.
+Full list page: `all.html` (served at `/all`) lists every item by name (English and Chinese) so search engines can find them, and it's in `sitemap.xml`. Rebuild both after any `data.json` change with `python3 build/all_page.py`.
 
 ## Offline and app install (sw.js)
 

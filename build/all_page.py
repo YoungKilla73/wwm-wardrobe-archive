@@ -65,7 +65,7 @@ def main():
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Every Where Winds Meet outfit, weapon skin and hairstyle · WWM Archive</title>
 <meta name="description" content="A list of all {n} Where Winds Meet cosmetics in the archive: outfits, weapon skins, hairstyles and VFX on the global and Chinese servers, with Chinese names, release dates and prices.">
-<link rel="canonical" href="https://wwmarchive.pages.dev/all.html">
+<link rel="canonical" href="https://wwmarchive.pages.dev/all">
 <link rel="icon" type="image/png" href="/img/favicon.png">
 <meta name="theme-color" content="#0b0d12">
 <style>
@@ -89,7 +89,7 @@ td:nth-child(2){{font-family:"Noto Serif SC",serif;color:#d8c391}} nav a{{margin
     open(f'{SITE}/all.html', 'w', encoding='utf-8').write(page)
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           '  <url><loc>https://wwmarchive.pages.dev/</loc><changefreq>weekly</changefreq></url>\n'
-          f'  <url><loc>https://wwmarchive.pages.dev/all.html</loc><lastmod>{d.get("checked", "")}</lastmod><changefreq>weekly</changefreq></url>\n'
+          f'  <url><loc>https://wwmarchive.pages.dev/all</loc><lastmod>{d.get("checked", "")}</lastmod><changefreq>weekly</changefreq></url>\n'
           '</urlset>\n')
     open(f'{SITE}/sitemap.xml', 'w').write(sm)
     print('all.html:', n, 'items')
