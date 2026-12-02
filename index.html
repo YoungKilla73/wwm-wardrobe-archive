@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://wwmarchive.pages.dev/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="data.json?v=20261203f" as="fetch" crossorigin>
+<link rel="preload" href="data.json?v=20261203g" as="fetch" crossorigin>
 <link rel="preload" href="img/hero_main.webp" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -383,6 +383,13 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .tipown{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid #3f7d5c;background:rgba(111,207,151,.06);padding:10px 14px;margin:0 0 12px;font-size:.93rem}.tipown button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
 .lsec{margin:22px 0 10px;font:600 16px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}.lsec .cnt{font-family:inherit;font-size:.8rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 7px;margin-left:6px;vertical-align:middle}
 .tlown{font-style:normal;color:#8fe0b0;margin-right:6px;font-weight:700}
+.avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.avc{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line2);background:#11141b;color:var(--text);text-align:left;cursor:pointer;font:inherit;overflow:hidden;transition:border-color .2s,transform .2s}
+.avc:hover{border-color:var(--gold);transform:translateY(-2px)}
+.avc img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#0d0f14}
+.avc>span:not(.st):not(.ow){display:flex;flex-direction:column;gap:2px;padding:10px 12px}.avc small{color:var(--muted)}
+.avc .st{position:absolute;left:8px;top:8px}.avc .ow{top:8px;bottom:auto}
+@media(max-width:560px){.avg{grid-template-columns:1fr}}
 .rqx{border:0!important;background:none!important;color:var(--muted)!important;padding:4px 8px!important}
 .fixq{padding:10px 14px!important;margin:0;color:var(--muted);font-size:.92rem;border-bottom:1px solid var(--line)}.fixq b{color:var(--text)}
 .nacts{display:flex;flex-wrap:wrap;gap:8px}
@@ -562,7 +569,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
   <div class="wrap fcols">
     <div><h2 class="fh">About this archive</h2><p>An unofficial, fan-made reference for the Where Winds Meet community. It is not affiliated with, endorsed by or connected to NetEase Games or Everstone Studio. All game art and clips belong to their owners and are shown from the official posts linked on each item.</p></div>
     <div><h2 class="fh">Where the facts come from</h2><p>Pictures, clips and Chinese-server dates: the official 燕云十六声 posts on TapTap and Bilibili and the official global news site. In-game renders for items without official art come from <a href="https://www.whereguildsmeet.org/cosmetics/all">Where Guilds Meet</a>, with permission. Global names, set contents and global release dates were cross-checked with Where Guilds Meet and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814">Game8</a>.</p></div>
-    <div><h2 class="fh">Reading the labels</h2><p><b>Global</b> = released on the global server. <b>Coming to global</b> = announced in an official post or dated by the game's shop schedule. <b>Available / Gone</b> = whether you can get it on global right now, worked out from official end dates and banner and Battle Pass schedules; "probably" marks estimates. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p><p class="fql"><button type="button" class="act" id="inst" hidden>📲 Install WWM Archive as an app</button></p><p class="fql"><a href="#stats">The archive in numbers</a> · <a href="#now">Now on global</a> · <a href="#list">My list</a></p><p class="muted2" style="font-size:12.5px">Shortcuts: <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> search · on an item <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>F</kbd> full screen, <kbd>Esc</kbd> close.</p></div>
+    <div><h2 class="fh">Reading the labels</h2><p><b>Global</b> = released on the global server. <b>Coming to global</b> = announced in an official post or dated by the game's shop schedule. <b>Available / Gone</b> = whether you can get it on global right now, worked out from official end dates and banner and Battle Pass schedules; "probably" marks estimates. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p><p class="fql"><button type="button" class="act" id="inst" hidden>📲 Install WWM Archive as an app</button></p><p class="fql"><a href="#stats">The archive in numbers</a> · <a href="#now">Now on global</a> · <a href="#avatars">Avatar portraits</a> · <a href="#list">My list</a></p><p class="muted2" style="font-size:12.5px">Shortcuts: <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> search · on an item <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>F</kbd> full screen, <kbd>Esc</kbd> close.</p></div>
   </div>
   <div class="wrap fbar"><span>WWM Archive · made by <b>Leon</b></span><span>Unofficial fan site · not affiliated with NetEase Games or Everstone Studio</span></div>
 </footer>
@@ -676,7 +683,7 @@ function vHome(){
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
   <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
   <div class="wrap" style="text-align:right;margin-top:8px"><a class="rowlink" style="color:var(--gold2)" href="#stats">See the archive in numbers →</a></div>
-  <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?sort=end','Leaving soonest'],['#wardrobe?vid=1','Outfits with clips'],['#extras?xk=Hairstyle','Hairstyles'],['#extras?xk=Effect','VFX'],['#weapons?rf=1','Reforge weapons']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
+  <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?sort=end','Leaving soonest'],['#wardrobe?vid=1','Outfits with clips'],['#extras?xk=Hairstyle','Hairstyles'],['#extras?xk=Effect','VFX'],['#avatars','Avatar portraits'],['#weapons?rf=1','Reforge weapons']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
   ${spotHTML()}
   <section class="band"><div class="wrap">
    ${soon.length?`<div class="rowhead"><h3>Coming to global</h3></div><div class="rail">${soon.map(card).join('')}</div>`:''}
@@ -783,7 +790,7 @@ function toolbar(kind){
 }
 function vCatalog(kind){
   const title={wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics'}[kind],zh={wardrobe:'衣',weapons:'兵',extras:'饰'}[kind];
-  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. Pictures and clips come from the official posts.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
+  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. Pictures and clips come from the official posts. Looking for the round player portraits? See <a href="#avatars">Avatar portraits</a>.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
   return `<section class="band" style="padding-top:96px;padding-bottom:10px"><div class="wrap"><h1 class="h2">${title} <span class="brush">${zh}</span></h1><p class="lead">${intro}</p></div></section><div id="tsent"></div>${toolbar(kind)}<section class="band" style="padding-top:6px"><div class="wrap">${!owned.size&&!store.get('tipown',0)?`<div class="tipown"><span><b>New:</b> track what you own. Turn on <b>✓ Quick mark</b> above and tap the cards you have, or use “☐ I own this” on any item.</span><button type="button" id="tipx" aria-label="Hide this tip">✕</button></div>`:''}<div class="count" id="count"></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div></section>`;
 }
 function relD(d){const t=Date.parse(d+'T00:00:00+08:00');if(isNaN(t))return '';const n=Math.ceil((t-Date.now())/864e5);if(Math.abs(n)>90)return '';return n===0?' · today':n>0?` · in ${n} day${n>1?'s':''}`:` · ${-n} day${n<-1?'s':''} ago`}
@@ -890,6 +897,11 @@ function timelineHTML(rows){
    <div class="tlrow tlhead"><span class="tln"></span><span class="tltr">${ticks.filter(t=>Math.abs(pct(t)-pct(now))>5).map(t=>`<i style="left:${pct(t).toFixed(2)}%">${md(t)}</i>`).join('')}<b class="tltoday">Today</b></span></div>
    ${rows.map(r=>{const L=pct(r.s),R=pct(r.e),over=r.e>t1;return `<a class="tlrow" href="#${esc(r.it.id)}"><span class="tln">${owned.has(r.it.id)?'<i class="tlown" title="You own this">✓</i>':''}${esc(r.it.en)}</span><span class="tltr"><span class="tlb k-${r.coming?'co':(K[r.it.ty]||'sh')}" style="left:${L.toFixed(2)}%;width:${Math.max(.8,R-L).toFixed(2)}%" title="${esc(r.it.en)}: ${esc(md(r.s))} – ${esc(md(r.e))}"></span><em style="${over?'right:6px':R>86?`right:calc(${(100-R).toFixed(2)}% + 6px)`:`left:calc(${R.toFixed(2)}% + 6px)`}"${over||R>86?' class="in"':''}>${over?'→ ':''}${esc(md(r.e))}</em></span></a>`}).join('')}
   </div><div class="tllg"><span><i class="k-bp"></i>Battle Pass</span><span><i class="k-ga"></i>Gacha</span><span><i class="k-sh"></i>Shop</span><span><i class="k-ev"></i>Event</span><span><i class="k-co"></i>Coming</span></div>`}
+function vAvatars(){
+  const L=items.filter(i=>i.ava!=null&&i.img&&i.img[i.ava]).sort((a,b)=>(b.cd||b.gd||'').localeCompare(a.cd||a.gd||''));
+  return `<section class="band" style="padding-top:96px;padding-bottom:6px"><div class="wrap"><h1 class="h2">Avatar portraits <span class="brush">像</span></h1>
+   <p class="lead">The round player portraits that come with an outfit or hairstyle, from the official announcements. Newest first. Tap one to open its item.</p></div></section>
+   <section class="band" style="padding-top:10px"><div class="wrap"><div class="avg">${L.map(i=>`<button type="button" class="avc" data-avo="${esc(i.id)}" data-avk="${i.ava}"><img src="g/${esc(i.id)}_${i.ava}.webp" alt="${esc(i.en)} avatar portraits" loading="lazy" width="${i.img[i.ava][0]}" height="${i.img[i.ava][1]}"><span><b>${esc(i.en)}</b><small>${esc(i.cn||'')} · ${esc(i.k)}</small></span>${stBadge(i)}${owned.has(i.id)?'<span class="ow" aria-label="Owned">✓</span>':''}</button>`).join('')}</div></div></section>`}
 function vStats(){
   const D=864e5,now=new Date(),G=items.filter(i=>i.st==='global'&&i.gd),TY=['Shop','Gacha','Battle Pass','Event','Free'],TC={Shop:'k-sh',Gacha:'k-ga','Battle Pass':'k-bp',Event:'k-ev',Free:'k-fr'};
   const months=[];for(let k=11;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
@@ -1092,9 +1104,9 @@ function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
   byId[b.id]=fake;list=[];openItem(b.id)}
 /* ---------- router ---------- */
-const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list',stats:'Archive in numbers'};
+const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list',stats:'Archive in numbers',avatars:'Avatar portraits'};
 function viewTitle(v){return v==='home'?TITLES.home:`${TITLES[v]||'WWM Archive'} · WWM Archive`}
-const VIEWS={home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList,stats:vStats};
+const VIEWS={avatars:vAvatars,home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList,stats:vStats};
 let tObs=null;
 function stickTools(){if(tObs)tObs.disconnect();const s=$('#tsent'),t=$('.tools');if(!s||!t||!('IntersectionObserver' in window))return;
   tObs=new IntersectionObserver(([en])=>{const st=!en.isIntersecting&&en.boundingClientRect.top<80;t.classList.toggle('stuck',st);if(!st)t.classList.remove('open')},{rootMargin:'-66px 0px 0px 0px'});tObs.observe(s)}
@@ -1139,6 +1151,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#onow')){F.ow='not';F.av='now';F.st='global';save();return}
   {const so=e.target.closest('[data-setow]');if(so){F.ow=so.dataset.setow;if(so.dataset.xk)F.xk=so.dataset.xk;save()}}
   if(e.target.closest('#oimport')){(sharedOwn||[]).forEach(id=>owned.add(id));store.set('own',[...owned]);sharedOwn=null;location.hash='#list';show('list',true);return}
+  {const av=e.target.closest('[data-avo]');if(av){openItem(av.dataset.avo);const k=media.findIndex(m=>m.src===`g/${av.dataset.avo}_${av.dataset.avk}.webp`);if(k>0)setMedia(k);return}}
   if(e.target.closest('#tipx')){store.set('tipown',1);const t=$('.tipown');if(t)t.remove();return}
   if(e.target.closest('#qmdone')){const q=$('#qmark');if(q)q.click();else{qmark=false;document.body.classList.remove('qm-on')}return}
   if(e.target.closest('#qmark')){store.set('tipown',1);const tp=$('.tipown');if(tp)tp.remove();qmark=!qmark;$('#qmark').setAttribute('aria-pressed',qmark);document.body.classList.toggle('qm-on',qmark);if(!qmark&&!!owned.size!==!!$('#ownf'))show(cur,true);return}
@@ -1225,7 +1238,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261203f').then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261203g').then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
