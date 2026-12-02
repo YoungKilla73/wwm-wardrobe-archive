@@ -811,10 +811,10 @@ function homeSearch(raw,box){box=box||$('#hres');if(!box)return;const q=raw.trim
 }
 let VOC=null,lastFix='';
 function lev(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;let p=Array.from({length:b.length+1},(_,j)=>j);for(let i=1;i<=a.length;i++){const c=[i];let m=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));if(c[j]<m)m=c[j]}if(m>max)return max+1;p=c}return p[b.length]}
-function nearWord(w){if(w.length<4||/[^a-z]/.test(w))return '';if(!VOC){const S=new Set();items.forEach(i=>(i.en+' '+(i.sub||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')).toLowerCase().split(/[^a-z]+/).forEach(x=>{if(x.length>=4)S.add(x)}));['hairstyle','outfit','weapon','battle','pass','gacha','shop','event','free','skill','mystic'].forEach(x=>S.add(x));VOC=[...S]}
+function nearWord(w){if(w.length<4||/[^a-z]/.test(w))return '';if(!VOC){const S=new Set();items.forEach(i=>(i.en+' '+(i.sub||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')).toLowerCase().split(/[^a-z]+/).forEach(x=>{if(x.length>=4)S.add(x)}));['hairstyle','outfit','weapon','battle','pass','gacha','shop','event','free','skill','mystic','avatar','portrait','owned','companion','mount','red','orange','gold','green','blue','purple','pink','white','black'].forEach(x=>S.add(x));VOC=[...S]}
   const max=w.length>=7?2:1;let best='',bd=max+1;for(const v of VOC){const d=lev(w,v,max);if(d<bd||(d===bd&&best&&v.length<best.length)){bd=d;best=v;if(!d)break}}return bd<=max?best:''}
 function isNew(i){const rd=i.st==='global'?i.gd:(i.st==='cn'?i.cd:'');if(!rd)return false;const age=(Date.now()-Date.parse(rd+'T05:00:00+08:00'))/864e5;return age>=0&&age<14}
-function qMatch(i,q){return ((i.co||[]).join(' ')+' '+i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q)}
+function qMatch(i,q){return ((i.co||[]).join(' ')+(i.ava!=null?' avatar portrait':'')+(owned.has(i.id)?' owned':'')+' '+i.en+' '+(i.cn||'')+' '+(i.tr||'')+' '+(i.sub||'')+' '+(i.how||'')+' '+(i.pr||'')+' '+(i.ty||'')+' '+(i.pc||[]).map(x=>x[1]||'').join(' ')+' '+(i.for||'')+' '+(i.rf?i.rf.v.map(v=>v[0]).join(' '):'')).toLowerCase().includes(q)}
 function emptyHTML(kind){
   if(F.saved&&!saved.size)return 'You have not saved anything yet. Open an item and tap ♡ Save.';
   const q=F.q.trim().toLowerCase();let h='<p>Nothing matches these filters.</p>';
