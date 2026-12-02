@@ -354,6 +354,16 @@ footer h4{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px;letter-spa
 @media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}}
 .totop{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border:1px solid var(--gold);background:#111520e6;color:var(--gold2);cursor:pointer;display:none}
 .totop.on{display:block}
+.nacts{display:flex;flex-wrap:wrap;gap:8px}
+.kd{border:1px solid var(--line2);background:linear-gradient(180deg,rgba(214,178,106,.06),transparent);padding:14px 18px 6px;margin:18px 0 6px}
+.kd h3{margin:0 0 6px;font:600 15px Cinzel,serif;letter-spacing:.06em;color:var(--gold2);text-transform:uppercase}
+.kd ul{list-style:none;margin:0;padding:0}
+.kd li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line)}
+.kd li:first-child{border-top:0}
+.kd time{font:600 14px Cinzel,serif;color:var(--gold)}
+.kd b{font-weight:600}.kd em{display:block;font-style:normal;color:var(--muted);font-size:.9rem;margin-top:2px}
+.kdn{font-style:normal;font-size:.82rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 8px;white-space:nowrap}
+@media(max-width:560px){.kd li{grid-template-columns:minmax(0,1fr) auto}.kd time{grid-column:1/-1}}
 .frx{width:auto!important;padding:0 12px!important;font-size:.82rem}
 .rowhead h3 .cnt{font-size:.8rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 7px;margin-left:6px;vertical-align:middle;font-family:inherit;letter-spacing:0}
 .ph>img.alt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease;background:#0d0f14}
@@ -579,7 +589,7 @@ function navCount(){const n=$('#navn');if(n)n.textContent=saved.size||'';const t
 let recent=store.get('recent',[]);
 let NOWL={live:[],next:[]};
 function cnText(){const P=items.filter(i=>i.st==='cn'&&i.cd&&(F.kind==='all'||i.k===F.kind)).sort((a,b)=>b.cd.localeCompare(a.cd)).slice(0,12),o=['**Where Winds Meet: newest on the Chinese server, not on global yet**',''];P.forEach(i=>{const g=lagShort(i);o.push(`• **${i.en}**${i.cn?' '+i.cn:''} (${i.k}) out in China ${fd(i.cd)}${g?', global guess: '+g:''}`)});o.push('',`Global dates are guesses from past gaps, not official. More: <${location.origin}${location.pathname}#cn>`);let t=o.join('\n');if(t.length>1990)t=t.slice(0,1985)+'…';return t}
-function nowText(){const ts=x=>Math.floor(x/1000),L=NOWL.live.filter(i=>Date.parse(i.av.e)>Date.now()).slice(0,12),N=NOWL.next.slice(0,8),o=['**Where Winds Meet: what\'s on global right now**',''];if(L.length){o.push('__Available now, leaving soonest first__');L.forEach(i=>{const e=ts(Date.parse(i.av.e));o.push(`• **${i.en}** (${i.ty||i.k}) ends <t:${e}:d>, <t:${e}:R>`)})}if(N.length){o.push('','__Coming next__');N.forEach(i=>{const s0=i.av&&i.av.s?Date.parse(i.av.s):NaN;o.push(`• **${i.en}** (${i.k})${isNaN(s0)?(i.gd?' around '+fd(i.gd):''):` starts <t:${ts(s0)}:d>`}`)})}o.push('',`More, with pictures: <${location.origin}${location.pathname}#now>`);let t=o.join('\n');if(t.length>1990)t=t.slice(0,1985)+'…';return t}
+function nowText(){const ts=x=>Math.floor(x/1000),L=NOWL.live.filter(i=>Date.parse(i.av.e)>Date.now()).slice(0,12),N=NOWL.next.slice(0,8),o=['**Where Winds Meet: what\'s on global right now**',''];if(L.length){o.push('__Available now, leaving soonest first__');L.forEach(i=>{const e=ts(Date.parse(i.av.e));o.push(`• **${i.en}** (${i.ty||i.k}) ends <t:${e}:d>, <t:${e}:R>`)})}if(N.length){o.push('','__Coming next__');N.forEach(i=>{const s0=i.av&&i.av.s?Date.parse(i.av.s):NaN;o.push(`• **${i.en}** (${i.k})${isNaN(s0)?(i.gd?' around '+fd(i.gd):''):` starts <t:${ts(s0)}:d>`}`)})}const K=evList();if(K.length){o.push('','__Key dates__');K.forEach(e=>o.push(`• **${e.t}** <t:${ts(new Date(e.d+'T12:00:00').getTime())}:D>`))}o.push('',`More, with pictures: <${location.origin}${location.pathname}#now>`);let t=o.join('\n');if(t.length>1990)t=t.slice(0,1985)+'…';return t}
 let fresh=store.get('fresh',{ids:[],t:0});
 function addRecent(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,16);store.set('recent',recent)}
 function ebPrice(it){const m=(it.pr||'').match(/^([\d,]+) Echo Beads?/);return m?+m[1].replace(/,/g,''):null}
@@ -684,7 +694,7 @@ function vList(){
     <div><b>${k.el?k.el.toLocaleString():'—'}</b><span>${k.el?`elegance from ${k.elN} of ${arr.length} items with a listed value`:'No elegance values listed for these items'}</span></div></div>
    ${k.other.length?`<p class="muted lnote">${k.other.length} item${k.other.length>1?'s have':' has'} no set price (draw-only banners, events, Battle Pass or packs) and ${k.other.length>1?'are':'is'} not in the totals.</p>`:''}`;
   const acts=sh?`<div class="lacts"><button class="act saved" id="limport" type="button">♥ Add all ${arr.length} to my list</button><button class="act" id="brw" type="button">⇕ Browse</button><a class="act" href="#list">Open my own list</a><button class="act" id="ltext" type="button">📋 Copy as text</button></div>`
-   :`<div class="lacts"><button class="act" id="brw" type="button">⇕ Browse</button><button class="act" id="lshare" type="button">🔗 Copy share link</button><button class="act" id="ltext" type="button">📋 Copy as text</button><button class="act" id="lclear" type="button">Clear list</button></div>${canStore?'':'<p class="avwhy">This browser blocks saving (private mode or an in-app browser), so this list is lost when you close the page.</p>'}`;
+   :`<div class="lacts"><button class="act" id="brw" type="button">⇕ Browse</button><button class="act" id="lshare" type="button">🔗 Copy share link</button><button class="act" id="ltext" type="button">📋 Copy as text</button>${arr.some(remindable)?`<button class="act" id="lics" type="button" title="A reminder the day before each saved item leaves">📅 Calendar reminders (${arr.filter(remindable).length})</button>`:''}<button class="act" id="lclear" type="button">Clear list</button></div>${canStore?'':'<p class="avwhy">This browser blocks saving (private mode or an in-app browser), so this list is lost when you close the page.</p>'}`;
   const sec=(t,a,note)=>a.length?`<div class="rowhead"><h3>${t} <span class="muted" style="font:14px 'Noto Serif',serif;letter-spacing:0">${a.length}</span></h3></div>${note?`<p class="muted lnote">${note}</p>`:''}<div class="grid">${a.map(card).join('')}</div>`:'';
   list=[...g.now,...g.coming,...g.gone];
   const cmp=store.get('lview','cards')==='table';
@@ -854,7 +864,8 @@ function vNow(){
   const sec=(t,l,note,empty)=>`<div class="nsec"><div class="rowhead"><h3>${t}</h3></div>${note?`<p class="muted">${note}</p>`:''}${l.length?`<div class="ngrid">${l.map(nc).join('')}</div>`:`<p class="muted">${empty}</p>`}</div>`;
   return `<section class="band" style="padding-top:96px"><div class="wrap"><h2 class="h2">Now on global <span class="brush">今</span></h2>
    <p class="lead">What you can get on the global server right now and when it leaves. End times are in your own time zone and update by themselves.</p>
-   <p><button class="act" id="ndisc" type="button" title="Copies a short list with Discord timestamps that show in everyone's own time zone">📋 Copy summary for Discord</button></p>
+   <p class="nacts"><button class="act" id="ndisc" type="button" title="Copies a short list with Discord timestamps that show in everyone's own time zone">📋 Copy summary for Discord</button><button class="act" id="nics" type="button" title="One calendar file with a reminder the day before each limited item leaves, plus the key dates">📅 Add all dates to my calendar</button></p>
+   ${keyDatesHTML()}
    ${(()=>{const rows=[];const st=i=>Date.parse(i.av.s||((i.gd||'')+'T05:00:00+08:00'));
      [...bp,...gacha,...lim].forEach(i=>{const s0=st(i);rows.push({it:i,s:isNaN(s0)?now-30*864e5:s0,e:Date.parse(i.av.e)})});
      next.filter(i=>i.av&&i.av.s&&i.av.e).forEach(i=>rows.push({it:i,s:Date.parse(i.av.s),e:Date.parse(i.av.e),coming:1}));
@@ -893,6 +904,15 @@ function piecesHTML(it){
   const both=it.pc.some(p=>p[2]&&p[2].length>1);
   return `${both?`<div class="pgsw" role="group" aria-label="Show the pieces on"><button type="button" data-pg="f" aria-pressed="${pg==='f'}">Female</button><button type="button" data-pg="m" aria-pressed="${pg==='m'}">Male</button></div>`:''}<div class="pieces pimg">${it.pc.map((p,k)=>{const g=p[2]?(p[2].includes(pg)?pg:p[2][0]):'';
     return g?`<button type="button" class="pc" data-k="${k}" data-gs="${esc(p[2])}" aria-label="${esc(p[0]+(p[1]?': '+p[1]:''))}, show larger"><img loading="lazy" src="p/${esc(it.id)}_${k}_${g}.webp" alt=""><b>${esc(p[0])}</b>${p[1]?`<i>${esc(p[1])}</i>`:''}</button>`:`<span>${esc(p[0])}${p[1]?` <i>· ${esc(p[1])}</i>`:''}</span>`}).join('')}</div><p class="pcap">Tap a piece to see it larger.</p>`}
+function evList(){const n=new Date();n.setHours(0,0,0,0);return (D.ev||[]).filter(e=>new Date(e.d+'T00:00:00')>=n).sort((a,b)=>a.d.localeCompare(b.d))}
+function daysTo(ds){const t=new Date(ds+'T00:00:00'),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
+function inDays(ds){const n=daysTo(ds);return n<=0?'Today':n===1?'Tomorrow':`in ${n} days`}
+function keyDatesHTML(){const L=evList();if(!L.length)return '';return `<div class="kd"><h3>Key dates</h3><ul>${L.map(e=>`<li><time datetime="${esc(e.d)}">${fd(e.d)}</time><span><b>${esc(e.t)}</b>${e.n?`<em>${esc(e.n)}</em>`:''}</span><i class="kdn">${inDays(e.d)}</i></li>`).join('')}</ul></div>`}
+function icsMany(its,evs){const ev=[];its.filter(remindable).forEach(it=>{const l=icsFor(it).split('\r\n');ev.push(...l.slice(l.indexOf('BEGIN:VEVENT'),l.indexOf('END:VEVENT')+1))});
+  const z=d=>d.replace(/-/g,''),nx=d=>{const t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`},e2=x=>x.replace(/[\\;,]/g,m=>'\\'+m);
+  (evs||[]).forEach(e=>ev.push('BEGIN:VEVENT',`UID:ev-${z(e.d)}-${e.t.replace(/\W+/g,'').slice(0,24)}@wwmarchive.pages.dev`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}`,`DTSTART;VALUE=DATE:${z(e.d)}`,`DTEND;VALUE=DATE:${z(nx(e.d))}`,`SUMMARY:${e2('WWM: '+e.t)}`,...(e.n?[`DESCRIPTION:${e2(e.n)}`]:[]),'END:VEVENT'));
+  return ev.length?['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//WWM Archive//EN','X-WR-CALNAME:Where Winds Meet dates',...ev,'END:VCALENDAR'].join('\r\n'):''}
+function dlFile(txt,name,type){const b=new Blob([txt],{type}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 function remindable(it){const a=it.av||{},now=Date.now();if(it.st==='global'&&a.e&&!a.est&&Date.parse(a.e)>now+3600e3)return 'end';if(a.s&&Date.parse(a.s)>now)return 'start';return ''}
 function icsFor(it){const a=it.av,kind=remindable(it),t=Date.parse(kind==='end'?a.e:a.s),at=kind==='end'?t-864e5:t,z=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
   const url=location.origin+location.pathname.replace(/[^/]*$/,'')+'i/'+it.id,sum=kind==='end'?`${it.en} leaves WWM tomorrow`:`${it.en} arrives in WWM`;
@@ -1054,6 +1074,8 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#lshare')){const b=e.target.closest('#lshare'),url=location.origin+location.pathname+'#list?ids='+[...saved].join(',');
     if(navigator.share&&matchMedia('(pointer:coarse)').matches){navigator.share({title:'My WWM Archive list',url}).catch(()=>{});return}
     copyText(url).then(()=>{b.textContent='✓ Link copied';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='🔗 Copy share link';b.classList.remove('ok')}},2200));return}
+  if(e.target.closest('#nics')){const t=icsMany(NOWL.live.concat(NOWL.next),evList());if(t)dlFile(t,'wwm-dates.ics','text/calendar');return}
+  if(e.target.closest('#lics')){const t=icsMany([...saved].map(id=>byId[id]).filter(Boolean),[]);if(t)dlFile(t,'wwm-my-list-reminders.ics','text/calendar');return}
   if(e.target.closest('#cdisc')){const b=e.target.closest('#cdisc');copyText(cnText()).then(()=>{b.textContent='✓ Copied, paste it in Discord';b.classList.add('ok')},()=>{b.textContent='Could not copy'});return}
   if(e.target.closest('#ndisc')){const b=e.target.closest('#ndisc');copyText(nowText()).then(()=>{b.textContent='✓ Copied, paste it in Discord';b.classList.add('ok')},()=>{b.textContent='Could not copy'});return}
   if(e.target.closest('#ltext')){const b=e.target.closest('#ltext');copyText(listText(list)).then(()=>{b.textContent='✓ Copied — paste it anywhere';b.classList.add('ok')},()=>{b.textContent='Copy failed'}).finally(()=>setTimeout(()=>{if(b.isConnected){b.textContent='📋 Copy as text';b.classList.remove('ok')}},2400));return}
@@ -1120,7 +1142,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261203a',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261203b',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;items=d.items;items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id))}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML='<div class="loading">The archive data could not load. Try reloading the page.</div>'});
 }
 </script>
