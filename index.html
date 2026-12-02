@@ -436,7 +436,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .sbar{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;min-width:0}
 .sbs{display:flex;flex-direction:column-reverse;min-height:2px;border-radius:2px 2px 0 0;overflow:hidden}.sbs i{display:block;min-height:2px}
 .sbn{text-align:center;font-size:12px;color:var(--muted);margin-bottom:3px}
-.sbl{text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:visible;line-height:1.2}
+.sbl{text-align:center;font-size:11.5px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:visible;line-height:1.2;min-height:2.4em}
 .hbars{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .hbar{display:grid;grid-template-columns:130px 1fr 40px;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-size:14px}
 .hbar b{height:14px;border-radius:2px;min-width:3px}.hbar b:not([class]){background:linear-gradient(90deg,#a57c4d,#ecd08a)}.hbar em{font-style:normal;color:var(--muted);font-size:13px}
@@ -911,10 +911,10 @@ function vStats(){
   const months=[];for(let k=11;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
   const per=months.map(m=>{const l=G.filter(i=>i.gd.slice(0,7)===m);return {m,n:l.length,t:TY.map(t=>l.filter(i=>i.ty===t).length)}});const mx=Math.max(1,...per.map(x=>x.n));
   const ml=m=>new Date(m+'-15').toLocaleDateString(undefined,{month:'short'})+(m.endsWith('-01')?` ’${m.slice(2,4)}`:'');
-  const bars=`<div class="sbars">${per.map(x=>`<div class="sbar" title="${x.n} releases in ${esc(ml(x.m))}"><span class="sbn">${x.n||''}</span><div class="sbs" style="height:calc((100% - 38px) * ${(x.n/mx).toFixed(3)})">${x.t.map((c,k)=>c?`<i class="${TC[TY[k]]}" style="flex:${c}"></i>`:'').join('')}</div><span class="sbl">${esc(ml(x.m)).replace(' ’','<br>’')}</span></div>`).join('')}</div>`;
+  const bars=`<div class="sbars">${per.map(x=>`<div class="sbar" title="${x.n} releases in ${esc(ml(x.m))}"><span class="sbn">${x.n||''}</span><div class="sbs" style="height:calc((100% - 54px) * ${(x.n/mx).toFixed(3)})">${x.t.map((c,k)=>c?`<i class="${TC[TY[k]]}" style="flex:${c}"></i>`:'').join('')}</div><span class="sbl">${esc(ml(x.m)).replace(' ’','<br>’')}</span></div>`).join('')}</div>`;
   const lag={};items.forEach(i=>{if(i.st==='global'&&i.gd&&i.cd&&i.gd>i.cd){const mo=Math.min(14,Math.round((Date.parse(i.gd)-Date.parse(i.cd))/D/30.4));lag[mo]=(lag[mo]||0)+1}});
   const lmx=Math.max(1,...Object.values(lag)),lk=[...Array(15).keys()];
-  const hist=`<div class="sbars">${lk.map(k=>`<div class="sbar"><span class="sbn">${lag[k]||''}</span><div class="sbs" style="height:calc((100% - 38px) * ${((lag[k]||0)/lmx).toFixed(3)})"><i class="k-ga" style="flex:1"></i></div><span class="sbl">${k===14?'14+':k}</span></div>`).join('')}</div>`;
+  const hist=`<div class="sbars">${lk.map(k=>`<div class="sbar"><span class="sbn">${lag[k]||''}</span><div class="sbs" style="height:calc((100% - 54px) * ${((lag[k]||0)/lmx).toFixed(3)})"><i class="k-ga" style="flex:1"></i></div><span class="sbl">${k===14?'14+':k}</span></div>`).join('')}</div>`;
   const price={};items.filter(i=>OUTFIT.has(i.k)&&i.ty==='Shop'&&/^[\d,]+ Echo Beads$/.test(i.pr||'')).forEach(i=>{price[i.pr]=(price[i.pr]||0)+1});
   const pl=Object.entries(price).sort((a,b)=>parseInt(a[0].replace(/,/g,''))-parseInt(b[0].replace(/,/g,''))),pmx=Math.max(1,...pl.map(x=>x[1]));
   const pbars=`<div class="hbars">${pl.map(([k,v])=>`<a class="hbar" href="#wardrobe?ty=Shop&q=${encodeURIComponent(k)}"><span>${esc(k)}</span><b style="width:${(v/pmx*100).toFixed(1)}%"></b><em>${v}</em></a>`).join('')}</div>`;
@@ -924,6 +924,7 @@ function vStats(){
   const cbars=`<div class="hbars">${cw.map(([c,v])=>`<a class="hbar" href="#wardrobe?co=${c}"><span><i class="sw sw-${c}"></i>${c[0].toUpperCase()+c.slice(1)}</span><b class="cb-${c}" style="width:${(v/cmx*100).toFixed(1)}%"></b><em>${v}</em></a>`).join('')}</div>`;
   return `<section class="band" style="padding-top:96px"><div class="wrap"><h1 class="h2">The archive in numbers <span class="brush">数</span></h1>
    <p class="lead">Worked out live from everything on this site. Tap a bar to see those items.</p>
+   ${owned.size?collHTML():''}
    <div class="stc"><h2>New on global, month by month</h2><p class="muted">Everything released on the global server in the last 12 months, by how you get it.</p>${bars}<div class="tllg">${TY.map(t=>`<span><i class="${TC[t]}"></i>${t}</span>`).join('')}</div></div>
    <div class="stc"><h2>How long China items take to reach global</h2><p class="muted">Months between the Chinese and global release, for every item out on both servers.</p>${hist}<p class="muted sm">Months after China</p></div>
    <div class="sgrid"><div class="stc"><h2>What shop outfits cost</h2>${pbars}</div><div class="stc"><h2>Global items by how you get them</h2>${tbars}</div></div>
