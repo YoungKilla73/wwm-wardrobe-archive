@@ -383,6 +383,7 @@ footer h4,footer .fh{font:600 15px Cinzel,serif;color:var(--gold);margin:0 0 8px
 .tipown{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;border:1px solid #3f7d5c;background:rgba(111,207,151,.06);padding:10px 14px;margin:0 0 12px;font-size:.93rem}.tipown button{background:none;border:0;color:var(--muted);cursor:pointer;font-size:1rem;padding:0 4px}
 .lsec{margin:22px 0 10px;font:600 16px Cinzel,serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}.lsec .cnt{font-family:inherit;font-size:.8rem;color:var(--gold2);border:1px solid var(--line2);padding:1px 7px;margin-left:6px;vertical-align:middle}
 .tlown{font-style:normal;color:#8fe0b0;margin-right:6px;font-weight:700}
+.avf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.avc[hidden]{display:none}
 .avg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
 .avc{position:relative;display:flex;flex-direction:column;padding:0;border:1px solid var(--line2);background:#11141b;color:var(--text);text-align:left;cursor:pointer;font:inherit;overflow:hidden;transition:border-color .2s,transform .2s}
 .avc:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -901,7 +902,7 @@ function vAvatars(){
   const L=items.filter(i=>i.ava!=null&&i.img&&i.img[i.ava]).sort((a,b)=>(b.cd||b.gd||'').localeCompare(a.cd||a.gd||''));
   return `<section class="band" style="padding-top:96px;padding-bottom:6px"><div class="wrap"><h1 class="h2">Avatar portraits <span class="brush">像</span></h1>
    <p class="lead">The round player portraits that come with an outfit or hairstyle, from the official announcements. Newest first. Tap one to open its item.</p></div></section>
-   <section class="band" style="padding-top:10px"><div class="wrap"><div class="avg">${L.map(i=>`<button type="button" class="avc" data-avo="${esc(i.id)}" data-avk="${i.ava}"><img src="g/${esc(i.id)}_${i.ava}.webp" alt="${esc(i.en)} avatar portraits" loading="lazy" width="${i.img[i.ava][0]}" height="${i.img[i.ava][1]}"><span><b>${esc(i.en)}</b><small>${esc(i.cn||'')} · ${esc(i.k)}</small></span>${stBadge(i)}${owned.has(i.id)?'<span class="ow" aria-label="Owned">✓</span>':''}</button>`).join('')}</div></div></section>`}
+   <section class="band" style="padding-top:10px"><div class="wrap"><div class="avf" role="group" aria-label="Show portraits from">${[['all','All',L.length],['global','On global',L.filter(i=>i.st==='global').length],['cn','Not on global yet',L.filter(i=>i.st!=='global').length]].map(([v,t,n],k)=>`<button type="button" class="chip" data-avf="${v}" aria-pressed="${!k}">${t}<span class="n">${n}</span></button>`).join('')}</div><div class="avg">${L.map(i=>`<button type="button" class="avc" data-g="${i.st==='global'?'global':'cn'}" data-avo="${esc(i.id)}" data-avk="${i.ava}"><img src="g/${esc(i.id)}_${i.ava}.webp" alt="${esc(i.en)} avatar portraits" loading="lazy" width="${i.img[i.ava][0]}" height="${i.img[i.ava][1]}"><span><b>${esc(i.en)}</b><small>${esc(i.cn||'')} · ${esc(i.k)}</small></span>${stBadge(i)}${owned.has(i.id)?'<span class="ow" aria-label="Owned">✓</span>':''}</button>`).join('')}</div></div></section>`}
 function vStats(){
   const D=864e5,now=new Date(),G=items.filter(i=>i.st==='global'&&i.gd),TY=['Shop','Gacha','Battle Pass','Event','Free'],TC={Shop:'k-sh',Gacha:'k-ga','Battle Pass':'k-bp',Event:'k-ev',Free:'k-fr'};
   const months=[];for(let k=11;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push(`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`)}
@@ -1151,6 +1152,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#onow')){F.ow='not';F.av='now';F.st='global';save();return}
   {const so=e.target.closest('[data-setow]');if(so){F.ow=so.dataset.setow;if(so.dataset.xk)F.xk=so.dataset.xk;save()}}
   if(e.target.closest('#oimport')){(sharedOwn||[]).forEach(id=>owned.add(id));store.set('own',[...owned]);sharedOwn=null;location.hash='#list';show('list',true);return}
+  {const af=e.target.closest('[data-avf]');if(af){const v=af.dataset.avf;document.querySelectorAll('[data-avf]').forEach(b=>b.setAttribute('aria-pressed',b===af));document.querySelectorAll('.avc').forEach(c=>{c.hidden=v!=='all'&&c.dataset.g!==v});return}}
   {const av=e.target.closest('[data-avo]');if(av){openItem(av.dataset.avo);const k=media.findIndex(m=>m.src===`g/${av.dataset.avo}_${av.dataset.avk}.webp`);if(k>0)setMedia(k);return}}
   if(e.target.closest('#tipx')){store.set('tipown',1);const t=$('.tipown');if(t)t.remove();return}
   if(e.target.closest('#qmdone')){const q=$('#qmark');if(q)q.click();else{qmark=false;document.body.classList.remove('qm-on')}return}
