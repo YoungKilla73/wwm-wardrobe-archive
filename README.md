@@ -51,4 +51,5 @@ Saved items, owned items (the collection tracker), personal notes, recent search
   - `av` availability window on global: `s` start and `e` end (ISO times), `est` true when the end is our estimate
   - `pc` pieces in the set, `co` main colours, `el` elegance, `d` short description
   - pictures: `img` gallery sizes, served at `g/<id>_<n>.webp`; `th` means a card thumbnail exists at `th/<id>.webp`; `ava` is the index of the avatar portrait in `img`
+  - clips: `vid` is a list of `[file, width, height, kind]` with kind `video` (has sound, controls) or `anim` (silent loop); its poster is `g/<id>_p<n>.webp`. A fifth value `wgm` marks an in-game preview clip from Where Guilds Meet (files `v/<id>_w<n>.mp4`); the item page credits them
 - `ev`: key dates, `news`: archive update notes, `checked`: the date the data was last checked.

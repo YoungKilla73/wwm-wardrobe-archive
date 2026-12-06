@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://wwmarchive.pages.dev/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="data.json?v=20261205a" as="fetch" crossorigin>
+<link rel="preload" href="data.json?v=20261206a" as="fetch" crossorigin>
 <link rel="preload" href="img/hero_main.webp" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -318,6 +318,7 @@ table.gt{width:100%;border-collapse:collapse;font-size:15px}
 .stage img,.stage video{max-width:100%;max-height:100%;object-fit:contain;position:relative;z-index:1}
 .stage{overflow:hidden;overflow:clip}
 .stage .sbg{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(34px) brightness(.32) saturate(1.3);z-index:0}
+.stage .vsrc{position:absolute;left:10px;top:10px;z-index:3;font-size:12px;padding:3px 8px;border-radius:3px;background:rgba(0,0,0,.6);color:#e9dcc0;pointer-events:none}
 .stage .sbg:after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,7,10,.1) 25%,rgba(6,7,10,.72) 100%)}
 .stage .sfull{position:absolute;right:10px;top:10px;z-index:3;width:40px;height:40px;border:1px solid var(--line2);background:rgba(9,11,15,.7);color:var(--gold2);font-size:20px;line-height:1;cursor:pointer;opacity:.75;transition:opacity .2s}
 .stage:hover .sfull,.stage .sfull:focus-visible{opacity:1}
@@ -711,7 +712,7 @@ function vHome(){
   ${(()=>{const K=evList().slice(0,2),c=owned.size?collCount():null,now=Date.now(),L=[...saved].map(id=>byId[id]).filter(i=>i&&!owned.has(i.id)&&avState(i).k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<10*864e5&&Date.parse(i.av.e)>now).sort((a,b)=>a.av.e.localeCompare(b.av.e));return K.length||c||L.length?`<div class="wrap kdbar">${L.length?`<a href="#${esc(L[0].id)}" class="kdl"><span>From your list · leaving soon</span><b>${esc(L[0].en)}${L.length>1?` +${L.length-1} more`:''}</b><time>${(()=>{const h=(Date.parse(L[0].av.e)-now)/36e5;return h<24?'less than a day left':Math.ceil(h/24)+' days left'})()}</time></a>`:''}${K.map(e=>`<a href="#now"><span>Coming up · ${fd(e.d).replace(/, \d{4}$/,'')}</span><b>${esc(e.t)}</b><time datetime="${esc(e.d)}">${inDays(e.d)}</time></a>`).join('')}${c?`<a href="#list" class="kdc"><span>My collection</span><b>${c.h} of ${c.t}</b><time>${pctT(c.h,c.t)} owned</time></a>`:''}</div>`:''})()}
   ${(()=>{const now=Date.now(),u=items.filter(i=>{const a=avState(i);return !owned.has(i.id)&&a.k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<4*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));if(!u.length)return '';const left=i=>{const h=Math.max(1,Math.round((Date.parse(i.av.e)-now)/36e5));return h<48?`${h}h left`:`${Math.ceil(h/24)} days left`};return `<div class="urg" role="status"><div class="wrap"><b>⏳ Last chance</b>${u.map(i=>`<a href="#${esc(i.id)}">${esc(i.en)} <span>${left(i)}</span></a>`).join('')}</div></div>`})()}
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
-  <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>official clips</span></a></div>
+  <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>clips &amp; previews</span></a></div>
   <div class="wrap" style="text-align:right;margin-top:8px"><a class="rowlink" style="color:var(--gold2)" href="#stats">See the archive in numbers →</a></div>
   <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?sort=end','Leaving soonest'],['#wardrobe?vid=1','Outfits with clips'],['#extras?xk=Hairstyle','Hairstyles'],['#extras?xk=Effect','VFX'],['#avatars','Avatar portraits'],['#weapons?rf=1','Reforge weapons']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
   ${spotHTML()}
@@ -822,7 +823,7 @@ function toolbar(kind){
 }
 function vCatalog(kind){
   const title={wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics'}[kind],zh={wardrobe:'衣',weapons:'兵',extras:'饰'}[kind];
-  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. Pictures and clips come from the official posts. Looking for the round player portraits? See <a href="#avatars">Avatar portraits</a>.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
+  const intro=kind==='extras'?'Martial Art and Mystic Skill VFX, hairstyles, companion outfits, mounts and other extras, on both servers. Pictures and clips come from the official posts, and most VFX have an in-game preview clip from Where Guilds Meet. Looking for the round player portraits? See <a href="#avatars">Avatar portraits</a>.':kind==='wardrobe'?'Every outfit set and stand-alone outfit in the game, on both servers. Each card opens the full set: every piece it includes, how to get it, the price, both release dates and the official clips.':'Every weapon appearance in the game, on both servers. Upgrade tiers of the same Silent Voice weapon are folded into one entry.';
   return `<section class="band" style="padding-top:96px;padding-bottom:10px"><div class="wrap"><h1 class="h2">${title} <span class="brush">${zh}</span></h1><p class="lead">${intro}</p></div></section><div id="tsent"></div>${toolbar(kind)}<section class="band" style="padding-top:6px"><div class="wrap">${!owned.size&&!store.get('tipown',0)?`<div class="tipown"><span><b>New:</b> track what you own. Turn on <b>✓ Quick mark</b> above and tap the cards you have, or use “☐ I own this” on any item.</span><button type="button" id="tipx" aria-label="Hide this tip">✕</button></div>`:''}<div class="cntrow"><div class="count" id="count"></div><button class="chip hide-s cszb" id="csz" title="Card size">▦ <span id="cszl">${{s:'Small',m:'Medium',l:'Large'}[csz]}</span></button></div><div class="grid" id="grid"></div><div class="more" id="more"></div></div></section>`;
 }
 function relD(d){const t=Date.parse(d+'T00:00:00+08:00');if(isNaN(t))return '';const n=Math.ceil((t-Date.now())/864e5);if(Math.abs(n)>90)return '';return n===0?' · today':n>0?` · in ${n} day${n>1?'s':''}`:` · ${-n} day${n<-1?'s':''} ago`}
@@ -1004,8 +1005,8 @@ function vTimeline(){return `<section class="band" style="padding-top:96px"><div
 let ovList=[],ovIdx=-1,media=[],mi=0,lastFocus=null,curIt=null,loadingMedia=false;
 function mediaOf(it){const m=[];
   if(it.direct){(it.img||[]).forEach(i=>m.push({t:'img',src:i[0],w:i[1],h:i[2]}));return m}
-  (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1],r:it.rc==='wgm'||(it.ri!=null&&k>=it.ri)}));
-  const v=m.filter(x=>x.t==='video'),a=m.filter(x=>x.t==='anim'),im=m.filter(x=>x.t==='img');return im.length?[im[0],...v,...a,...im.slice(1)]:[...v,...a]}
+  (it.vid||[]).forEach((v,k)=>m.push({t:v[3],src:v[0],w:v[1],h:v[2],g:v[4]==='wgm',poster:`g/${it.id}_p${k}.webp`}));(it.img||[]).forEach((x,k)=>m.push({t:'img',src:`g/${it.id}_${k}.webp`,w:x[0],h:x[1],r:it.rc==='wgm'||(it.ri!=null&&k>=it.ri)}));
+  const v=m.filter(x=>x.t==='video'&&!x.g),a=m.filter(x=>x.t==='anim'&&!x.g),wg=m.filter(x=>x.t!=='img'&&x.g),im=m.filter(x=>x.t==='img');return im.length?[im[0],...v,...wg,...a,...im.slice(1)]:[...v,...wg,...a]}
 let pg=store.get('pg','f');
 let csz=store.get('csz','m');function applyCsz(){document.body.classList.toggle('cs-s',csz==='s');document.body.classList.toggle('cs-l',csz==='l')}applyCsz();
 const ROMAN=['I','II','III','IV','V','VI','VII'];
@@ -1058,9 +1059,10 @@ function stageHTML(it){
   const m=media[mi],bgs=esc(m.t==='img'?m.src:m.poster),fb=`<div class="sbg" style="background-image:url(&quot;${bgs}&quot;)"></div>`,fsb=`<button type="button" class="sfull" aria-label="Full screen" title="Full screen">⤢</button>`;
   if(m.t==='img')return `${fb}<img src="${esc(m.src)}" alt="${esc(it.en)}">${fsb}<span class="zhint">Tap the picture to zoom · tap outside it to close</span>`;
   if(m.t==='anim')return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" autoplay muted loop playsinline></video>${fsb}`;
+  if(m.g)return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" autoplay muted loop playsinline controls preload="metadata"></video><span class="vsrc">Preview · Where Guilds Meet</span>`;
   return `${fb}<video src="${esc(m.src)}" poster="${esc(m.poster)}" controls playsinline preload="metadata"></video>`;
 }
-function thumbsHTML(){if(media.length<2)return'';return `<div class="thumbs" role="group" aria-label="Pictures">${media.map((m,k)=>`<button data-mi="${k}" aria-current="${k===mi}" aria-label="${m.t==='img'?(curIt&&curIt.ava!=null&&m.src===`g/${curIt.id}_${curIt.ava}.webp`?'Avatar picture':'Picture'):'Clip'} ${k+1}"><img loading="lazy" src="${esc(m.t==='img'?m.src:m.poster)}" alt="">${m.t!=='img'?`<span class="pl">▶ ${m.t==='video'?'Video':'Clip'}</span>`:(m.r&&curIt&&curIt.rc!=='wgm'?'<span class="pl rl">Render</span>':(curIt&&curIt.ava!=null&&m.src===`g/${curIt.id}_${curIt.ava}.webp`?'<span class="pl rl">Avatar</span>':''))}</button>`).join('')}</div>`}
+function thumbsHTML(){if(media.length<2)return'';return `<div class="thumbs" role="group" aria-label="Pictures">${media.map((m,k)=>`<button data-mi="${k}" aria-current="${k===mi}" aria-label="${m.t==='img'?(curIt&&curIt.ava!=null&&m.src===`g/${curIt.id}_${curIt.ava}.webp`?'Avatar picture':'Picture'):'Clip'} ${k+1}"><img loading="lazy" src="${esc(m.t==='img'?m.src:m.poster)}" alt="">${m.t!=='img'?`<span class="pl">▶ ${m.g?'Preview':m.t==='video'?'Video':'Clip'}</span>`:(m.r&&curIt&&curIt.rc!=='wgm'?'<span class="pl rl">Render</span>':(curIt&&curIt.ava!=null&&m.src===`g/${curIt.id}_${curIt.ava}.webp`?'<span class="pl rl">Avatar</span>':''))}</button>`).join('')}</div>`}
 function linksHTML(it){
   const L=it.lk||{},a=[];
   (L.gl||[]).forEach(f=>a.push(`<a href="https://www.wherewindsmeetgame.com/news/official/${esc(f)}">Official global post ↗</a>`));
@@ -1130,7 +1132,8 @@ function openItem(id,push){
   document.title=`${it.en} · WWM Archive`;
   $('#ovpos').textContent=ovIdx>=0?`${ovIdx+1} / ${ovList.length}`:'';
   {const W=`<a href="${esc((it.lk&&it.lk.wgm)||'https://www.whereguildsmeet.org/cosmetics/all')}">Where Guilds Meet ↗</a>`,pcs=it.pc&&it.pc.some(p=>p[2]);const c=[];
-   if(media.some(m=>m.t!=='img'))c.push('Clips are official showcase videos and animations, shortened and re-encoded for size.');
+   if(media.some(m=>m.t!=='img'&&!m.g))c.push('Clips are official showcase videos and animations, shortened and re-encoded for size.');
+   if(media.some(m=>m.g))c.push(`In-game preview clips courtesy of ${W}.`);
    if(it.rc==='wgm')c.push(`In-game renders${pcs?' and set pieces':''} courtesy of ${W}, used with permission.`);
    else if(it.ri!=null||pcs)c.push(`${it.ri!=null?((it.img.length-it.ri)>1?`The last ${it.img.length-it.ri} pictures are in-game renders`:'The last picture is an in-game render'):'Set pieces are in-game renders'}${it.ri!=null&&pcs?' (as are the set pieces)':''}, courtesy of ${W}, used with permission.`);
    $('#vcap').innerHTML=c.join(' ')}
@@ -1301,7 +1304,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261205a').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261206a').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML=`<div class="loading">${navigator.onLine?'The archive data could not load.':'You\'re offline and this device has no saved copy yet.'} <button type="button" class="act" onclick="location.reload()">Try again</button></div>`});
 }
 </script>
