@@ -57,3 +57,13 @@ Saved items, owned items (the collection tracker), personal notes, recent search
 ## The claude.ai page
 
 The old claude.ai copy of the archive is now a front door: news, key dates, the newest items and a big link here. claude.ai pages hold at most 512 files, so the full site can't live there. `python3 build/front_door.py` rebuilds it from `data.json` into `/home/claude/fd/` for publishing.
+
+## Shop pages (Shop & dates)
+
+The "Shop & dates" link opens a tab bar: On sale now (`#now`), Upcoming with a week strip and calendar (`#upcoming`), Left the shop (`#left`), Draws (`#draws`), Soaring Record (`#soar`), Cost calculator (`#cost`) and Clips (`#watch`).
+
+- `dc` on an item is a temporary sale: `{"p": "300 Echo Beads", "e": "<end, ISO with +08:00>"}`. While it lasts, cards show a Sale badge and the old price struck through; it disappears by itself after `e`.
+- `draws` (top level) lists draws: `kind` is `tab`, `special` or `ended`; `tiers` are `[label, [names]]`, `stages` are `[stage, cost a draw, guarantee, prizes]`. Names that match an item's English name become links.
+- `soar` holds the Soaring Record phases and tiers (`[name, points, dollars, rewards, grand prize?]`).
+- `packs` are the US Echo Bead packs `[beads, dollars]` the cost calculator uses.
+- Mounts use ids `m<WGM number>`, pet sets and pet accessories `q<WGM number>`.

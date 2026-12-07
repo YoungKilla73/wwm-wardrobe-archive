@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://wwmarchive.pages.dev/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="data.json?v=20261206b" as="fetch" crossorigin>
+<link rel="preload" href="data.json?v=20261207a" as="fetch" crossorigin>
 <link rel="preload" href="img/hero_main.webp" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -550,6 +550,67 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
  .tabbar b:empty{display:none}
  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
  .totop{bottom:calc(72px + env(safe-area-inset-bottom))}}
+/* shop pages */
+.rowhead h2.rh,.cform h2.rh{margin:0;font:600 20px Cinzel,serif;color:var(--gold);letter-spacing:.04em}.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ctabs a{flex:none}.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.wkd p.muted{font-size:13px;margin:0}
+.ph .sl{position:absolute;right:8px;top:8px;z-index:2;font:700 10.5px/1 "Noto Serif",serif;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;background:linear-gradient(#ecd08a,#b8862c);color:#1a1206;border:1px solid #f4dc95;box-shadow:0 2px 8px #0008}
+.ph .nw~.sl{top:34px}
+.dsc b{color:#f0d68a}.dsc s{color:var(--muted);margin-left:6px}.cp s{color:var(--muted);margin-left:4px}
+.ph video.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;z-index:1;pointer-events:none;background:#000}
+.card:hover .ph video.hv{opacity:1}
+.ngrp{align-items:center}.ngrp .muted{margin-right:4px;font-size:14px}
+.nxt{display:flex;gap:14px;align-items:center;padding:12px;border:1px solid var(--gold);background:linear-gradient(90deg,rgba(214,178,106,.12),transparent);text-decoration:none;color:var(--text);margin:8px 0 18px;max-width:560px}
+.nxt img{width:64px;height:80px;object-fit:cover;flex:none}.nxt small{display:block;color:var(--gold2)}.nxt b{display:block;font-size:18px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+@media(max-width:1100px){.wk{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+.wkd{border:1px solid var(--line);background:var(--panel);padding:10px;min-height:110px}.wkd.today{border-color:var(--gold)}
+.wkh{display:flex;justify-content:space-between;gap:6px;margin-bottom:8px;font-size:13px}.wkh span{color:var(--muted)}
+.wkd ul,.uel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ue a{display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--text)}.ue img{width:34px;height:42px;object-fit:cover;flex:none}
+.ue b{display:block;font-size:13px;line-height:1.3;font-weight:600}.uk{display:block;font-size:11.5px;color:var(--muted)}
+.ue-arr .uk{color:#8fd3c4}.ue-end .uk{color:#f0a097}.ue-sale .uk{color:#f0d68a}.ue-ev .uk{color:var(--gold2)}.ue-ev{padding:6px 8px;border:1px dashed var(--line2)}
+.calh{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}.calh h3{margin:0;min-width:11ch;text-align:center;font:500 18px Cinzel,serif}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cw{font-size:12px;color:var(--muted);text-align:center;padding:4px 0}
+.cc{min-height:92px;display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:6px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;text-align:left;cursor:pointer;overflow:hidden}
+.cc.out{background:transparent;border-color:transparent;cursor:default}.cc.tday{border-color:var(--gold)}.cc.sel{outline:2px solid var(--gold2);outline-offset:-2px}
+.cc .cdy{font-size:12px;color:var(--muted)}.cc.has .cdy{color:var(--text);font-weight:600}
+.cx{display:block;font-size:11px;line-height:1.25;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid}
+.cx-arr{border-color:#5aa597}.cx-end{border-color:#d2493f}.cx-sale{border-color:#e8c766}.cx-ev{border-color:#a57c4d}
+i.cx-arr,i.cx-end,i.cx-sale,i.cx-ev{display:inline-block;width:8px;height:8px;border-radius:50%;margin:0 4px 0 12px;border:0;vertical-align:middle}
+i.cx-arr{background:#5aa597}i.cx-end{background:#d2493f}i.cx-sale{background:#e8c766}i.cx-ev{background:#a57c4d}
+.cm{font-size:11px;color:var(--muted)}.cdots{display:none}
+@media(max-width:700px){.cc{min-height:54px;padding:4px}.cx,.cm{display:none}.cdots{display:flex;flex-wrap:wrap;gap:3px}.cdots i{margin:0!important;width:7px!important;height:7px!important}}
+.calk{font-size:13px;color:var(--muted);margin:10px 0}.calk i:first-child{margin-left:0}
+#calday{border-top:1px solid var(--line);padding-top:10px;margin-top:6px}#calday h4{margin:0 0 8px;font:500 16px Cinzel,serif;color:var(--gold2)}
+.drg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:14px}
+.drw{border:1px solid var(--line2);background:var(--panel);padding:16px;scroll-margin-top:80px}
+.drh{display:flex;gap:14px}.drh h3{margin:0 0 6px;font:600 20px Cinzel,serif;color:var(--gold2)}
+.drf img{width:84px;height:105px;object-fit:cover;display:block}
+.drs{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 6px;font-size:13.5px}.drs .av{position:static}
+.drd{margin:10px 0}.drt{margin:6px 0;font-size:14.5px}.drt b{color:var(--gold);margin-right:6px}.drst td,.drst th{font-size:13.5px}
+.soarin{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 18px}.soarin input{width:180px}
+table.soar tr.got td{color:#cfe9e2}table.soar tr.gp td:first-child{color:var(--gold2)}.gpb{font-size:11px;border:1px solid var(--gold);padding:1px 5px;margin-left:6px;white-space:nowrap}
+td.num{text-align:right;white-space:nowrap}
+.clist{list-style:none;margin:10px 0 20px;padding:0;display:grid;gap:8px}
+.clist li{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--panel);padding:8px}
+.clist li>a{display:flex;gap:10px;align-items:center;flex:1;text-decoration:none;color:var(--text);min-width:0}.clist img{width:44px;height:55px;object-fit:cover;flex:none}
+.clist b{display:block}.cp{white-space:nowrap;font-size:14px}
+.cform{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;border:1px solid var(--line2);padding:14px;margin-bottom:16px}.cform h3{grid-column:1/-1;margin:0}
+.cform label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--muted)}
+.cform input,.soarin input{min-height:44px;font-size:16px;padding:0 10px;background:#0d0f14;border:1px solid var(--line2);color:var(--text)}
+.cres{display:flex;flex-wrap:wrap;gap:12px}.cbig{flex:1 1 220px;border:1px solid var(--gold);padding:12px 16px;background:linear-gradient(180deg,rgba(214,178,106,.08),transparent)}
+.cbig span{display:block;font-size:13px;color:var(--muted)}.cbig b{font:600 30px/1.2 Cinzel,serif;color:var(--gold2);margin-right:6px}
+.cbd{margin:12px 0;padding-left:20px;line-height:1.7}
+.wg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.wt{border:1px solid var(--line);background:var(--panel)}.wt[hidden]{display:none}
+.wplay{position:relative;display:block;width:100%;padding:0;border:0;background:#000;cursor:pointer}
+.wplay[hidden]{display:none}
+.wplay img,.wt video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}.wt video{object-fit:contain}
+.wpi{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:#000a;color:var(--gold2);display:grid;place-items:center;font-size:18px}
+.wplay:hover .wpi,.wplay:focus-visible .wpi{background:var(--verm)}
+.wcap{padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px}.wcap a{color:var(--text);font-weight:600;text-decoration:none}.wcap .muted{font-size:12.5px}
+
 </style>
 </head>
 <body>
@@ -560,7 +621,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
     <span><b>WWM ARCHIVE</b><small>by Leon · unofficial</small></span>
   </a>
   <nav class="links" id="links" aria-label="Sections">
-    <a href="#home">Home</a><a href="#now">Now on global</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#extras">Other cosmetics</a><a href="#cn">Coming from CN</a><a href="#bosses" data-group="china">China updates</a><a href="#list" class="mylist" aria-label="My list">♥ <span class="t">My list</span><span class="n" id="navn"></span></a>
+    <a href="#home">Home</a><a href="#now" data-group="shop">Shop &amp; dates</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#extras">Other cosmetics</a><a href="#cn">Coming from CN</a><a href="#bosses" data-group="china">China updates</a><a href="#list" class="mylist" aria-label="My list">♥ <span class="t">My list</span><span class="n" id="navn"></span></a>
   </nav>
   <button class="sbtn" id="sbtn" type="button" aria-label="Search the archive" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
@@ -593,7 +654,7 @@ kbd{font:12px "Noto Serif",serif;border:1px solid var(--line2);padding:1px 5px;c
   <div class="wrap fcols">
     <div><h2 class="fh">About this archive</h2><p>An unofficial, fan-made reference for the Where Winds Meet community. It is not affiliated with, endorsed by or connected to NetEase Games or Everstone Studio. All game art and clips belong to their owners and are shown from the official posts linked on each item.</p></div>
     <div><h2 class="fh">Where the facts come from</h2><p>Pictures, clips and Chinese-server dates: the official 燕云十六声 posts on TapTap and Bilibili and the official global news site. In-game renders for items without official art come from <a href="https://www.whereguildsmeet.org/cosmetics/all">Where Guilds Meet</a>, with permission. Global names, set contents and global release dates were cross-checked with Where Guilds Meet and <a href="https://game8.co/games/Where-Winds-Meet/archives/564814">Game8</a>.</p></div>
-    <div><h2 class="fh">Reading the labels</h2><p><b>Global</b> = released on the global server. <b>Coming to global</b> = announced in an official post or dated by the game's shop schedule. <b>Available / Gone</b> = whether you can get it on global right now, worked out from official end dates and banner and Battle Pass schedules; "probably" marks estimates. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p><p class="fql"><button type="button" class="act" id="inst" hidden>📲 Install WWM Archive as an app</button><span id="iosinst" class="muted" hidden>📲 On iPhone or iPad: tap Share, then “Add to Home Screen” to use the archive like an app, offline too.</span></p><p class="fql"><a href="#stats">The archive in numbers</a> · <a href="#now">Now on global</a> · <a href="#avatars">Avatar portraits</a> · <a href="#list">My list</a> · <a href="all">Every item on one page</a></p><p class="muted2" style="font-size:12.5px">Shortcuts: <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> search · on an item <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>O</kbd> owned, <kbd>F</kbd> full screen, <kbd>Esc</kbd> close · <kbd>?</kbd> all shortcuts.</p></div>
+    <div><h2 class="fh">Reading the labels</h2><p><b>Global</b> = released on the global server. <b>Coming to global</b> = announced in an official post or dated by the game's shop schedule. <b>Available / Gone</b> = whether you can get it on global right now, worked out from official end dates and banner and Battle Pass schedules; "probably" marks estimates. <b>CN only</b> = live in China, not on global yet. <b>Unconfirmed</b> = in the global game files, but no release we could verify. English names marked "our translation" are not official.</p><p id="checked"></p><p class="fql"><button type="button" class="act" id="inst" hidden>📲 Install WWM Archive as an app</button><span id="iosinst" class="muted" hidden>📲 On iPhone or iPad: tap Share, then “Add to Home Screen” to use the archive like an app, offline too.</span></p><p class="fql"><a href="#stats">The archive in numbers</a> · <a href="#now">On sale now</a> · <a href="#upcoming">Upcoming</a> · <a href="#left">Left the shop</a> · <a href="#draws">Draws</a> · <a href="#soar">Soaring Record</a> · <a href="#cost">Cost calculator</a> · <a href="#watch">Clips</a> · <a href="#avatars">Avatar portraits</a> · <a href="#list">My list</a> · <a href="all">Every item on one page</a></p><p class="muted2" style="font-size:12.5px">Shortcuts: <kbd>/</kbd> or <kbd>Ctrl</kbd>+<kbd>K</kbd> search · on an item <kbd>←</kbd> <kbd>→</kbd> flip, <kbd>S</kbd> save, <kbd>O</kbd> owned, <kbd>F</kbd> full screen, <kbd>Esc</kbd> close · <kbd>?</kbd> all shortcuts.</p></div>
   </div>
   <div class="wrap fbar"><span>WWM Archive · made by <b>Leon</b></span><span>Unofficial fan site · not affiliated with NetEase Games or Everstone Studio</span></div>
 </footer>
@@ -626,6 +687,7 @@ const TYPES=['Shop','Gacha','Battle Pass','Event','Free'];
 function priceShort(it){if(it.pr)return it.pr;return({Gacha:'Draw only',Free:'Free','Battle Pass':'Battle Pass',Event:'Event reward',Shop:'Price not listed'})[it.ty]||''}
 function priceLong(it){
   const cn=it.st==='cn'?' (Chinese server price)':'';
+  const dc=discOf(it);if(it.pr&&dc)return `<span class="dsc"><b>${esc(dc.p)}</b><s>${esc(it.pr)}</s></span><span class="avwhy">On sale until ${esc(lt(new Date(dc.e).toISOString()))} (your time), then back to ${esc(it.pr)}.</span>`;
   if(it.pr){let t=esc(it.pr)+cn;if(it.pd)t+=`<span class="avwhy">Gacha currency: about ${it.pd.toLocaleString()} Celestial Echo draws at the guaranteed rate (1 Harmonic Core every 131 draws; 1 Core = 5 Sound Jade). Lucky pulls can cost less.</span>`;else if(it.ty==='Gacha')t+='<span class="avwhy">Gacha item: the price is in the banner\'s own currency.</span>';return t}
   if(it.ty==='Gacha')return 'Draw only, no direct price.<span class="avwhy">You get it by drawing on the banner; how much it costs depends on luck.</span>';
   if(it.ty==='Free')return 'Free';
@@ -676,10 +738,11 @@ function card(it){
   const ph=it.th!==undefined?`<img data-th="${esc(it.id)}" src="th/${esc(it.id)}.webp" loading="lazy" decoding="async" alt="">`:`<div class="none"><span class="brush">${esc(it.cn||'')}</span><small>No official art yet</small></div>`;
   const tags=[it.k==='Weapon skin'?(it.sub||'Weapon'):(OUTFIT.has(it.k)?'':(it.k==='Effect'&&it.sub?it.sub:it.k)),it.rf&&it.rf.t.length?`${it.rf.t.length} reforge tiers`:'',OUTFIT.has(it.k)&&it.pc&&it.pc.length>1?`${it.pc.length} pieces`:''].filter(Boolean);const ps=priceShort(it);
   const nw=isNew(it);
-  const alt=it.th!==undefined?(it.ri!=null&&it.ri>0?`g/${it.id}_${it.ri}.webp`:(it.img&&it.img.length>1&&it.rc!=='wgm'?`g/${it.id}_1.webp`:'')):'';
-  return `<button class="card" data-id="${esc(it.id)}"${alt?` data-alt="${esc(alt)}"`:''}><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${owned.has(it.id)?'<span class="ow" aria-label="Owned">✓</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
+  const hv=(()=>{const V=it.vid||[];const w=V.find(v=>v[4]==='wgm'||v[3]==='anim')||V[0];return w?w[0]:''})(),dcs=discOf(it);
+  const alt=hv?'':it.th!==undefined?(it.ri!=null&&it.ri>0?`g/${it.id}_${it.ri}.webp`:(it.img&&it.img.length>1&&it.rc!=='wgm'?`g/${it.id}_1.webp`:'')):'';
+  return `<button class="card" data-id="${esc(it.id)}"${alt?` data-alt="${esc(alt)}"`:''}${hv?` data-v="${esc(hv)}"`:''}><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${dcs?'<span class="sl">Sale</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${owned.has(it.id)?'<span class="ow" aria-label="Owned">✓</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${dcs?`<span class="dsc"><b>${esc(dcs.p)}</b><s>${esc(ps)}</s></span>`:ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
-function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===(SHOPV.includes(cur)?'now':cur))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china')||(SHOPV.includes(cur)&&a.dataset.group==='shop'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
 function spotHTML(){
   const pool=items.filter(i=>i.img&&i.img.length&&i.rc!=='wgm'&&i.k==='Outfit set'&&i.st!=='unconfirmed'&&i.img[0][1]>=i.img[0][0]*1.05&&(i.ri==null||i.ri>0)&&avState(i).k!=='gone').sort((a,b)=>a.id.localeCompare(b.id));
@@ -712,7 +775,7 @@ function vHome(){
   ${(()=>{const K=evList().slice(0,2),c=owned.size?collCount():null,now=Date.now(),L=[...saved].map(id=>byId[id]).filter(i=>i&&!owned.has(i.id)&&avState(i).k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<10*864e5&&Date.parse(i.av.e)>now).sort((a,b)=>a.av.e.localeCompare(b.av.e));return K.length||c||L.length?`<div class="wrap kdbar">${L.length?`<a href="#${esc(L[0].id)}" class="kdl"><span>From your list · leaving soon</span><b>${esc(L[0].en)}${L.length>1?` +${L.length-1} more`:''}</b><time>${(()=>{const h=(Date.parse(L[0].av.e)-now)/36e5;return h<24?'less than a day left':Math.ceil(h/24)+' days left'})()}</time></a>`:''}${K.map(e=>`<a href="#now"><span>Coming up · ${fd(e.d).replace(/, \d{4}$/,'')}</span><b>${esc(e.t)}</b><time datetime="${esc(e.d)}">${inDays(e.d)}</time></a>`).join('')}${c?`<a href="#list" class="kdc"><span>My collection</span><b>${c.h} of ${c.t}</b><time>${pctT(c.h,c.t)} owned</time></a>`:''}</div>`:''})()}
   ${(()=>{const now=Date.now(),u=items.filter(i=>{const a=avState(i);return !owned.has(i.id)&&a.k==='now'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)-now<4*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));if(!u.length)return '';const left=i=>{const h=Math.max(1,Math.round((Date.parse(i.av.e)-now)/36e5));return h<48?`${h}h left`:`${Math.ceil(h/24)} days left`};return `<div class="urg" role="status"><div class="wrap"><b>⏳ Last chance</b>${u.map(i=>`<a href="#${esc(i.id)}">${esc(i.en)} <span>${left(i)}</span></a>`).join('')}</div></div>`})()}
   <div class="hsearch"><div class="wrap"><input id="hq" class="search" type="search" placeholder="Search outfits, weapons, VFX… (English or 中文)" autocomplete="off" aria-label="Search the whole archive" aria-controls="hres"><div id="hres" class="hres"></div></div></div>
-  <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#wardrobe?vid=1"><b>${vids}</b><span>clips &amp; previews</span></a></div>
+  <div class="stats"><a href="#wardrobe"><b>${out.length}</b><span>outfits</span></a><a href="#weapons"><b>${w.length}</b><span>weapon skins</span></a><a href="#extras"><b>${items.filter(i=>XK.includes(i.k)).length}</b><span>hairstyles, VFX &amp; more</span></a><a href="#cn"><b>${cn.length}</b><span>items only on CN</span></a><a href="#watch"><b>${vids}</b><span>clips &amp; previews</span></a></div>
   <div class="wrap" style="text-align:right;margin-top:8px"><a class="rowlink" style="color:var(--gold2)" href="#stats">See the archive in numbers →</a></div>
   <div class="quick"><div class="wrap"><span class="lbl">Jump to</span>${[['#now','⏳ Live now on global'],['#wardrobe?ty=Gacha&av=now','Gacha on now'],['#wardrobe?ty=Free','Free outfits'],['#wardrobe?ty=Shop&av=now&sort=cheap','Cheapest shop outfits'],['#wardrobe?ty=Battle%20Pass','Battle Pass outfits'],['#wardrobe?sort=el','Most elegance'],['#wardrobe?sort=end','Leaving soonest'],['#wardrobe?vid=1','Outfits with clips'],['#extras?xk=Hairstyle','Hairstyles'],['#extras?xk=Effect','VFX'],['#avatars','Avatar portraits'],['#weapons?rf=1','Reforge weapons']].map(([h,t])=>`<a class="chip" href="${h}">${t}</a>`).join('')}</div></div>
   ${spotHTML()}
@@ -976,6 +1039,8 @@ function vNow(){
   const gone=items.filter(i=>i.st==='global'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)<=now&&now-Date.parse(i.av.e)<45*864e5).sort((a,b)=>b.av.e.localeCompare(a.av.e));
   const perm=items.filter(i=>i.st==='global'&&i.ty==='Gacha'&&A(i).k==='now'&&!(i.av&&i.av.e)).length;
   NOWL={live:[...bp,...gacha,...lim].sort(bySoon),next};
+  const grp=store.get('ngrp','when'),newShop=items.filter(i=>{if(i.st!=='global'||!i.gd)return false;const t=Date.parse(i.gd+'T05:00:00+08:00');return t<=now&&now-t<7*864e5}).sort((a,b)=>b.gd.localeCompare(a.gd)),sale=items.filter(i=>discOf(i)).sort((a,b)=>discOf(a).e-discOf(b).e);
+  const mL=e=>{const d=new Date(e);return d.toLocaleDateString(undefined,d.getFullYear()===new Date().getFullYear()?{month:'long'}:{month:'long',year:'numeric'})};
   const bph=items.filter(i=>i.ty==='Battle Pass'&&i.st==='global'&&i.gd).sort((a,b)=>b.gd.localeCompare(a.gd));
   const nc=i=>{const e=i.av&&i.av.e&&!i.av.est?Date.parse(i.av.e):0,cd=e&&e>now&&e-now<7*864e5;return `<div class="nc">${card(i)}<div class="ncap">${cd?`<span class="cdn" data-end="${e}"></span>`:''}${esc(A(i).d)}</div></div>`};
   const sec=(t,l,note,empty)=>`<div class="nsec"><div class="rowhead"><h3>${t}</h3></div>${note?`<p class="muted">${note}</p>`:''}${l.length?`<div class="ngrid">${l.map(nc).join('')}</div>`:`<p class="muted">${empty}</p>`}</div>`;
@@ -983,13 +1048,18 @@ function vNow(){
    <p class="lead">What you can get on the global server right now and when it leaves. End times are in your own time zone and update by themselves.</p>
    <p class="nacts"><button class="act" id="ndisc" type="button" title="Copies a short list with Discord timestamps that show in everyone's own time zone">📋 Copy summary for Discord</button><button class="act" id="nics" type="button" title="One calendar file with a reminder the day before each limited item leaves, plus the key dates">📅 Add all dates to my calendar</button></p>
    ${keyDatesHTML()}
+   ${newShop.length?`<div class="nsec"><div class="rowhead"><h3>New in the shop</h3><div class="railnav"><a class="rowlink" href="#upcoming">What's next →</a></div></div><div class="ngrid">${newShop.map(i=>`<div class="nc">${card(i)}<div class="ncap">Since ${esc(new Date(i.gd+'T12:00:00').toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</div></div>`).join('')}</div></div>`:''}
+   ${sale.length?`<div class="nsec"><div class="rowhead"><h3>On sale</h3></div><p class="muted">Discounted for a limited time; the old price comes back after.</p><div class="ngrid">${sale.map(i=>{const d=discOf(i),e=d.e;return `<div class="nc">${card(i)}<div class="ncap">${e-now<7*864e5?`<span class="cdn" data-end="${e}"></span>`:''}Sale until ${esc(lt(new Date(e).toISOString()))}, then ${esc(i.pr)}.</div></div>`}).join('')}</div></div>`:''}
    ${(()=>{const rows=[];const st=i=>Date.parse(i.av.s||((i.gd||'')+'T05:00:00+08:00'));
      [...bp,...gacha,...lim].forEach(i=>{const s0=st(i);rows.push({it:i,s:isNaN(s0)?now-30*864e5:s0,e:Date.parse(i.av.e)})});
      next.filter(i=>i.av&&i.av.s&&i.av.e).forEach(i=>rows.push({it:i,s:Date.parse(i.av.s),e:Date.parse(i.av.e),coming:1}));
      return rows.length?`<div class="nsec"><div class="rowhead"><h3>At a glance</h3></div><p class="muted">Every limited item with an official window, from when it arrived to when it leaves. Tap a row to open it.</p>${timelineHTML(rows)}</div>`:''})()}
+   <div class="avf ngrp" role="group" aria-label="Group what's on sale"><span class="muted">Group by</span><button type="button" class="chip" data-ngrp="when" aria-pressed="${grp==='when'}">When it leaves</button><button type="button" class="chip" data-ngrp="type" aria-pressed="${grp==='type'}">Type</button></div>
+   ${grp==='when'?(()=>{const L=[...bp,...gacha,...lim].sort(bySoon),wk=L.filter(i=>Date.parse(i.av.e)-now<7*864e5),by={};L.filter(i=>!wk.includes(i)).forEach(i=>{const m=mL(i.av.e);(by[m]=by[m]||[]).push(i)});
+     return sec('Leaving this week',wk,'','Nothing limited leaves in the next 7 days.')+Object.entries(by).map(([m,l])=>sec('Leaving in '+esc(m),l,'','')).join('')+`<p class="muted">${perm} more gacha items sit on permanent banners like Solemn Echo — <a href="#wardrobe?ty=Gacha&av=now">see all gacha available now</a>. Everything else in the shop has no end date: <a href="#wardrobe?ty=Shop&av=now">see the regular shop</a>.</p>`})():`
    ${sec('Battle Pass',bp,'','No Battle Pass outfit with a known end date right now.')}
    ${sec('Gacha banners',gacha,`Limited draws with an official end date. ${perm} more gacha items sit on permanent banners like Solemn Echo — <a href="#wardrobe?ty=Gacha&av=now">see all gacha available now</a>.`,'No limited banners with a known end date right now.')}
-   ${sec('Limited shop sets &amp; events',lim,'','Nothing limited in the shop with a known end date right now.')}
+   ${sec('Limited shop sets &amp; events',lim,'','Nothing limited in the shop with a known end date right now.')}`}
    ${sec('Coming next',next,'Announced in an official post or dated by the game\'s shop schedule.','Nothing dated for global yet.')}
    ${sec('Gone in the last 45 days',gone,'Limited items that just left. Many come back in later reruns.','Nothing left recently.')}
    <div class="nsec"><div class="rowhead"><h3>Battle Pass history</h3></div><p class="muted">Every global Battle Pass outfit we have, newest first. Willow Breeze showed old pass outfits can return.</p>
@@ -1109,7 +1179,7 @@ function openItem(id,push){
   $('#ovin').innerHTML=`<div class="ovg"><div><div class="stage" id="stage">${stageHTML(it)}</div><div id="th">${thumbsHTML()}</div><div class="vcap" id="vcap"></div></div>
    <div class="info"><span class="st s-${it.st}" style="position:static;display:inline-block;margin-bottom:10px">${esc(ST[it.st])}</span>
    <h2>${esc(it.en)}</h2>${it.cn?`<button type="button" class="cnbig brush cncopy" title="Copy the Chinese name" aria-label="Copy the Chinese name ${esc(it.cn)}">${esc(it.cn)}</button>`:''}<div class="alt">${esc(kind)}${esc(tag)}${it.tr?` · we'd translate it "${esc(it.tr)}"`:''}</div>
-   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act${owned.has(it.id)?' owned':''}" id="own" type="button" aria-pressed="${owned.has(it.id)}">${owned.has(it.id)?'✓ Owned':'☐ I own this'}</button><button class="act" id="share" type="button">⤴ Share this item</button><button class="act${cmpSet.includes(it.id)?' owned':''}" id="cmpb" type="button" aria-pressed="${cmpSet.includes(it.id)}">${cmpSet.includes(it.id)?'✓ In compare':'⇄ Compare'}</button><button class="act" id="idisc" type="button" title="Copies a short message with a link preview and Discord timestamps">💬 Copy for Discord</button>${remindable(it)?`<button class="act" id="remind" type="button" title="Download a calendar reminder">⏰ ${remindable(it)==="end"?"Remind me before it leaves":"Remind me when it arrives"}</button>`:""}${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
+   <div class="acts"><button class="act${saved.has(it.id)?' saved':''}" id="save" type="button" aria-pressed="${saved.has(it.id)}">${saved.has(it.id)?'♥ Saved':'♡ Save'}</button><button class="act${owned.has(it.id)?' owned':''}" id="own" type="button" aria-pressed="${owned.has(it.id)}">${owned.has(it.id)?'✓ Owned':'☐ I own this'}</button><button class="act" id="share" type="button">⤴ Share this item</button><button class="act${cmpSet.includes(it.id)?' owned':''}" id="cmpb" type="button" aria-pressed="${cmpSet.includes(it.id)}">${cmpSet.includes(it.id)?'✓ In compare':'⇄ Compare'}</button><button class="act${costL.includes(it.id)?' owned':''}" id="costb" type="button" aria-pressed="${costL.includes(it.id)}">${costL.includes(it.id)?'✓ In cost':'＋ Add to cost'}</button><button class="act" id="idisc" type="button" title="Copies a short message with a link preview and Discord timestamps">💬 Copy for Discord</button>${remindable(it)?`<button class="act" id="remind" type="button" title="Download a calendar reminder">⏰ ${remindable(it)==="end"?"Remind me before it leaves":"Remind me when it arrives"}</button>`:""}${canStore?'':'<span class="avwhy" style="flex-basis:100%">This browser blocks saving (private mode or an in-app browser), so saved items are lost when you close the page. Open the site in Safari or Chrome to keep them.</span>'}</div>
    ${(()=>{const n=(store.get('notes',{})[it.id])||'';return `<details class="mynote"${n?' open':''}><summary>📝 My note${n?'':' <small>(only you see it)</small>'}</summary><textarea id="note" rows="3" maxlength="600" aria-label="My note about this item" placeholder="Dye ideas, how many cores you still need… Saved in this browser only.">${esc(n)}</textarea></details>`})()}
    ${it.d?`<p class="desc">${esc(it.d)}</p>`:''}
    <dl class="facts">
@@ -1120,6 +1190,7 @@ function openItem(id,push){
     <div><dt>Type</dt><dd>${esc(it.ty||'Other')}</dd></div>
     ${it.co&&it.co.length?`<div><dt>Colour</dt><dd class="cod">${it.co.map(c=>`<a href="#${it.k==='Weapon skin'?'weapons':OUTFIT.has(it.k)?'wardrobe':'extras'}?co=${c}${it.k==='Hairstyle'?'&xk=Hairstyle':''}"><i class="sw sw-${c}"></i>${c[0].toUpperCase()+c.slice(1)}</a>`).join('')}<span class="avwhy">Picked out automatically from the in-game render.</span></dd></div>`:''}
     <div><dt>Price</dt><dd>${priceLong(it)}</dd></div>
+    ${(()=>{const d=drawOf(it);return d?`<div><dt>Draw</dt><dd><a href="#draws">${esc(d.n)}</a> · ${esc(drawState(d).t)}</dd></div>`:''})()}
     ${OUTFIT.has(it.k)?`<div><dt>Elegance</dt><dd>${elegHTML(it)}</dd></div>`:''}
     ${it.k==='Effect'&&(it.for||it.rar)?`<div><dt>Applies to</dt><dd>${esc(it.for||'—')}${it.sub?` <span class="muted">(${esc(it.sub.replace(' VFX',''))})</span>`:''}${it.rar&&it.rar!=='Shop'?` · ${esc(it.rar)}`:''}</dd></div>`:''}
     ${it.rf?`<div><dt>Reforges</dt><dd>${reforgeHTML(it)}</dd></div>`:''}
@@ -1151,9 +1222,160 @@ function zoomFeat(id){const b=[...D.bosses,...D.regions,...D.modes].find(x=>x.id
   const fake={id:b.id,en:b.en,cn:b.cn,k:b.type||b.cat||'Feature',st:'cn',cd:b.date,img:b.img,vid:[],how:b.where||'',d:b.desc||(b.pts||[]).join(' '),lk:{},src:'',direct:true};
   byId[b.id]=fake;list=[];openItem(b.id)}
 /* ---------- router ---------- */
-const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list',stats:'Archive in numbers',avatars:'Avatar portraits'};
+const TITLES={home:'WWM Archive — Where Winds Meet outfits & weapon skins',now:'Now on global',wardrobe:'Wardrobe',weapons:'Weapon skins',extras:'Other cosmetics',cn:'Coming from CN',bosses:'Bosses & trials',world:'Regions & modes',timeline:'China timeline',list:'My list',stats:'Archive in numbers',avatars:'Avatar portraits',upcoming:'Upcoming on global',left:'Left the shop',draws:'Draws',soar:'Soaring Record',cost:'Cost calculator',watch:'Clips & previews'};
 function viewTitle(v){return v==='home'?TITLES.home:`${TITLES[v]||'WWM Archive'} · WWM Archive`}
-const VIEWS={avatars:vAvatars,home:vHome,now:vNow,wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList,stats:vStats};
+/* ---------- shop pages: sale, upcoming, left the shop, draws, soaring record, cost, clips ---------- */
+function discOf(it){const d=it.dc;if(!d||it.st!=='global')return null;const e=Date.parse(d.e);return Date.now()<e?{p:d.p,e}:null}
+const SHOPV=['now','upcoming','left','draws','soar','cost','watch'];
+function shopTabs(v){return `<nav class="ctabs" aria-label="Shop and dates"><div class="wrap">${[['now','On sale now'],['upcoming','Upcoming'],['left','Left the shop'],['draws','Draws'],['soar','Soaring Record'],['cost','Cost'],['watch','Clips']].map(([k,t])=>`<a href="#${k}"${v===k?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`}
+const dkey=ts=>{const d=new Date(ts);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let nameIdx=null;
+function itemByName(n){if(!nameIdx){nameIdx={};items.forEach(i=>{const k=i.en.toLowerCase();if(!nameIdx[k]||nameIdx[k].st!=='global')nameIdx[k]=i})}return nameIdx[String(n).toLowerCase()]||null}
+const nmLink=n=>{const i=itemByName(n);return i?`<a href="#${esc(i.id)}">${esc(n)}</a>`:esc(n)};
+function drawOf(it){return (D.draws||[]).find(d=>d.feat===it.en||(d.tiers||[]).some(t=>t[1].includes(it.en)))||null}
+function drawState(d){const now=Date.now();if(!d.e)return{k:'now',t:'On now · permanent'};const s=d.s?Date.parse(d.s+'T05:00:00+08:00'):0,e=Date.parse(d.e+'T04:59:00+08:00');if(now<s)return{k:'soon',t:'Starts '+fd(d.s)};if(now<e)return{k:'now',t:`On now · until ${lt(new Date(e).toISOString())}`,e};return{k:'gone',t:`Ended ${fd(d.e)}`}}
+
+/* ---- events used by Upcoming ---- */
+function upEvents(){const now=Date.now(),E=[];
+  items.forEach(it=>{const a=it.av||{};
+    let s=null;if(a.s&&Date.parse(a.s)>now)s=Date.parse(a.s);else if(it.st==='soon'&&it.gd&&!a.s){const t=Date.parse(it.gd+'T05:00:00+08:00');if(t>now)s=t}
+    if(s)E.push({ts:s,t:'arr',it});
+    if(it.st==='global'&&a.e&&!a.est){const e=Date.parse(a.e);if(e>now)E.push({ts:e,t:'end',it})}
+    const dc=discOf(it);if(dc)E.push({ts:dc.e,t:'sale',it})});
+  evList().forEach(ev=>E.push({ts:new Date(ev.d+'T00:00:00').getTime(),t:'ev',ev}));
+  return E.sort((a,b)=>a.ts-b.ts)}
+const UPL={arr:'Arrives',end:'Leaves',sale:'Sale ends',ev:'Key date'};
+function upRow(x){if(x.t==='ev')return `<li class="ue ue-ev"><span class="uk">${UPL.ev}</span><b>${esc(x.ev.t)}</b></li>`;const it=x.it;
+  return `<li class="ue ue-${x.t}"><a href="#${esc(it.id)}">${it.th!==undefined?`<img src="th/${esc(it.id)}.webp" alt="" loading="lazy">`:''}<span><span class="uk">${UPL[x.t]} · ${esc(new Date(x.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'}))}</span><b>${esc(it.en)}</b></span></a></li>`}
+let calM=0,calDay=null;
+function vUpcoming(){
+  const E=upEvents(),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()).getTime(),by={};E.forEach(x=>{const k=dkey(x.ts);(by[k]=by[k]||[]).push(x)});
+  const days=[...Array(7).keys()].map(k=>{const d=new Date(t0+k*864e5+36e5*2);return dkey(d.getTime())});
+  const nx=E.find(x=>x.t==='arr');
+  const strip=`<div class="wk">${days.map((k,n)=>{const d=new Date(k+'T12:00:00'),L=by[k]||[];return `<div class="wkd${n?'':' today'}"><div class="wkh"><b>${n===0?'Today':n===1?'Tomorrow':esc(d.toLocaleDateString(undefined,{weekday:'long'}))}</b><span>${esc(d.toLocaleDateString(undefined,{month:'short',day:'numeric'}))}</span></div>${L.length?`<ul>${L.map(upRow).join('')}</ul>`:'<p class="muted">Nothing happening</p>'}</div>`}).join('')}</div>`;
+  const base=new Date(now.getFullYear(),now.getMonth()+calM,1),y=base.getFullYear(),m=base.getMonth(),first=(base.getDay()+6)%7,nd=new Date(y,m+1,0).getDate(),cells=[];
+  for(let k=0;k<first;k++)cells.push('<div class="cc out"></div>');
+  for(let dd=1;dd<=nd;dd++){const k=`${y}-${String(m+1).padStart(2,'0')}-${String(dd).padStart(2,'0')}`,L=by[k]||[],isT=k===dkey(Date.now());
+    cells.push(`<button type="button" class="cc${isT?' tday':''}${calDay===k?' sel':''}${L.length?' has':''}" data-cd="${k}"><span class="cdy">${dd}</span><span class="vh">${esc(new Date(k+'T12:00:00').toLocaleDateString(undefined,{month:'long'}))}, ${L.length||'nothing on'}${L.length?(L.length>1?' things':' thing'):''}</span>${L.slice(0,3).map(x=>`<span class="cx cx-${x.t}">${esc(x.t==='ev'?x.ev.t:x.it.en)}</span>`).join('')}${L.length>3?`<span class="cm">+${L.length-3} more</span>`:''}<span class="cdots">${L.slice(0,6).map(x=>`<i class="cx-${x.t}"></i>`).join('')}</span></button>`)}
+  const sel=calDay&&by[calDay]?by[calDay]:null;
+  const cal=`<div class="calh"><button type="button" class="act" data-calm="-1" aria-label="Previous month">‹</button><h3>${esc(base.toLocaleDateString(undefined,{month:'long',year:'numeric'}))}</h3><button type="button" class="act" data-calm="1" aria-label="Next month">›</button>${calM?'<button type="button" class="act" data-calm="0">This month</button>':''}</div>
+   <div class="calg">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="cw">${d}</div>`).join('')}${cells.join('')}</div>
+   <p class="calk"><i class="cx-arr"></i>Arrives <i class="cx-end"></i>Leaves <i class="cx-sale"></i>Sale ends <i class="cx-ev"></i>Key date</p>
+   <div id="calday">${calDay?`<h4>${esc(new Date(calDay+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'}))}</h4>${sel?`<ul class="uel">${sel.map(upRow).join('')}</ul>`:'<p class="muted">Nothing on this day.</p>'}`:'<p class="muted">Tap a day to see everything on it.</p>'}</div>`;
+  const dated=E.filter(x=>x.t==='arr').map(x=>x.it),nodate=items.filter(i=>i.st==='soon'&&!(i.gd||(i.av&&i.av.s))||(i.st==='global'&&i.av&&i.av.k==='coming'&&!i.av.s));
+  const grid=(l,c)=>`<div class="ngrid">${l.map(i=>`<div class="nc">${card(i)}<div class="ncap">${esc(c(i))}</div></div>`).join('')}</div>`;
+  return `<section class="band" style="padding-top:28px"><div class="wrap"><h1 class="h2">Upcoming <span class="brush">来</span></h1>
+   <p class="lead">What arrives on global, what leaves, which sales end, and the big dates. Times are in your own time zone.</p>
+   ${nx?`<a class="nxt" href="#${esc(nx.it.id)}">${nx.it.th!==undefined?`<img src="th/${esc(nx.it.id)}.webp" alt="">`:''}<span><small>Next to arrive · ${esc(lt(new Date(nx.ts).toISOString()))}</small><b>${esc(nx.it.en)}</b><span class="muted">${esc(nx.it.k)}${nx.it.pr?' · '+esc(nx.it.pr):''}</span></span></a>`:''}
+   <div class="nsec"><div class="rowhead"><h2 class="rh">This week</h2></div>${strip}</div>
+   <div class="nsec"><div class="rowhead"><h2 class="rh">Calendar</h2></div>${cal}</div>
+   <div class="nsec"><div class="rowhead"><h2 class="rh">Dated, coming to global</h2></div>${dated.length?grid(dated,i=>avState(i).d):'<p class="muted">Nothing dated for global right now.</p>'}</div>
+   <div class="nsec"><div class="rowhead"><h2 class="rh">Announced, no date yet</h2></div>${nodate.length?grid(nodate,()=> 'Announced for global, no date yet.'):'<p class="muted">Nothing waiting on a date.</p>'}</div>
+   <p class="muted">Looking further ahead? <a href="#cn">Coming from CN</a> has our guesses for everything China has that global doesn't.</p>
+  </div></section>`}
+
+/* ---- left the shop ---- */
+let leftF='all';
+function vLeft(){const now=Date.now(),G={all:()=>true,outfits:i=>OUTFIT.has(i.k),weapons:i=>i.k==='Weapon skin',other:i=>!OUTFIT.has(i.k)&&i.k!=='Weapon skin'};
+  const all=items.filter(i=>i.st==='global'&&i.av&&i.av.e&&!i.av.est&&Date.parse(i.av.e)<=now).sort((a,b)=>b.av.e.localeCompare(a.av.e)),L=all.filter(G[leftF]),by={};
+  L.forEach(i=>{const k=dkey(Date.parse(i.av.e)).slice(0,7);(by[k]=by[k]||[]).push(i)});
+  return `<section class="band" style="padding-top:28px"><div class="wrap"><h1 class="h2">Left the shop <span class="brush">去</span></h1>
+   <p class="lead">Limited items that have left global, month by month, newest first. Many come back in later reruns, so check <a href="#upcoming">Upcoming</a> too.</p>
+   <div class="avf" role="group" aria-label="Show">${[['all','All'],['outfits','Outfits'],['weapons','Weapon skins'],['other','Other']].map(([k,t])=>`<button type="button" class="chip" data-leftf="${k}" aria-pressed="${leftF===k}">${t}<span class="n">${all.filter(G[k]).length}</span></button>`).join('')}</div>
+   ${Object.entries(by).map(([k,l])=>`<div class="nsec"><div class="rowhead"><h2 class="rh">${esc(fm(k))} <span class="muted">(${l.length})</span></h2></div><div class="ngrid">${l.map(i=>`<div class="nc">${card(i)}<div class="ncap">Left ${esc(lt(i.av.e))}</div></div>`).join('')}</div></div>`).join('')||'<p class="muted">Nothing here yet.</p>'}
+  </div></section>`}
+
+/* ---- draws ---- */
+function drawCard(d){const s=drawState(d),f=d.feat?itemByName(d.feat):null;
+  return `<article class="drw" id="dr-${esc(d.id)}"><div class="drh">${f&&f.th!==undefined?`<a href="#${esc(f.id)}" class="drf"><img src="th/${esc(f.id)}.webp" alt="${esc(f.en)}" loading="lazy"></a>`:''}<div><h3>${esc(d.n)}</h3><p class="drs"><span class="av av-${s.k==='now'?'now':s.k==='soon'?'soon':'gone'}">${esc(s.t)}</span>${d.s?`<span class="muted">${esc(fd(d.s))} – ${esc(d.e?fd(d.e):'no end date')}</span>`:''}${d.rot?`<span class="muted">${esc(d.rot)}</span>`:''}</p>${d.feat?`<p>Featured: <b>${nmLink(d.feat)}</b></p>`:''}</div></div>
+   <dl class="facts drd"><div><dt>Cost</dt><dd>${esc(d.cost||'—')}</dd></div>${d.pity?`<div><dt>Pity</dt><dd>${esc(d.pity)}</dd></div>`:''}${d.max?`<div><dt>Most it costs</dt><dd>${esc(d.max)}</dd></div>`:''}</dl>
+   ${(d.tiers||[]).map(([t,l])=>`<p class="drt"><b>${esc(t)}</b> ${l.map(nmLink).join(' · ')}</p>`).join('')}
+   ${d.stages?`<div class="scroll" tabindex="0"><table class="bph drst"><thead><tr><th>Stage</th><th>A draw</th><th>Guarantee</th><th>Prizes</th></tr></thead><tbody>${d.stages.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join('')}</tbody></table></div>`:''}
+   ${d.past||d.note?`<p class="muted">${esc([d.past,d.note].filter(Boolean).join(' '))}</p>`:''}</article>`}
+function vDraws(){const L=D.draws||[],tab=L.filter(d=>d.kind==='tab'),sp=L.filter(d=>d.kind!=='tab').sort((a,b)=>(b.s||'').localeCompare(a.s||''));
+  return `<section class="band" style="padding-top:28px"><div class="wrap"><h1 class="h2">Draws <span class="brush">抽</span></h1>
+   <p class="lead">Every draw we know of on global: what each costs, its pity, and the prizes. Names link to the item when it's in the archive. Gacha items in the shop use <a href="#cost">the cost calculator</a>'s rate.</p>
+   <div class="nsec"><div class="rowhead"><h2 class="rh">The Draw tab</h2></div><p class="muted">Always in the game's draw menu; the prizes change every few weeks.</p><div class="drg">${tab.map(drawCard).join('')}</div></div>
+   <div class="nsec"><div class="rowhead"><h2 class="rh">Special and past draws</h2></div><p class="muted">Staged draws for one outfit, newest first. Each stage opens when you have the one before's Epics.</p><div class="drg">${sp.map(drawCard).join('')}</div></div>
+   <p class="muted2">Draw details, costs and pity from <a href="https://www.whereguildsmeet.org/cosmetics/draws" target="_blank" rel="noopener">Where Guilds Meet ↗</a>.</p>
+  </div></section>`}
+
+/* ---- soaring record ---- */
+function vSoar(){const S=D.soar;if(!S)return '';const p=+store.get('soarp',0)||0;let next=null;S.phases.forEach(ph=>ph.t.forEach(t=>{if(!next&&p<t[1])next={ph,t}}));
+  const rew=s=>esc(s).replace(/Autumn Zen|Abyssal Domain/g,m=>{const i=itemByName(m);return i?`<a href="#${esc(i.id)}">${m}</a>`:m});
+  return `<section class="band" style="padding-top:28px"><div class="wrap"><h1 class="h2">Soaring Record <span class="brush">翔</span></h1>
+   <p class="lead">${esc(S.note)}</p>
+   <div class="soarin"><label for="soarp">Your Soaring Points</label><input id="soarp" type="number" min="0" step="1" inputmode="numeric" value="${p||''}" placeholder="0"><span id="soarnx" class="muted">${next?`Next: <b>${esc(next.t[0])}</b> at ${next.t[1].toLocaleString()} points (${(next.t[1]-p).toLocaleString()} to go)`:'Every tier reached.'}</span></div>
+   ${S.phases.map((ph,n)=>`<div class="nsec"><div class="rowhead"><h2 class="rh">Phase ${n+1}: ${esc(ph.n)}</h2></div>${ph.from?`<p class="muted">Claimable from ${esc(fd(ph.from))}, 23:00 UTC+8.</p>`:''}<div class="scroll" tabindex="0"><table class="bph soar"><thead><tr><th>Tier</th><th>Points</th><th>About</th><th>Rewards</th></tr></thead><tbody>${ph.t.map(t=>`<tr class="${p>=t[1]?'got':''}${t[4]?' gp':''}"><td>${p>=t[1]?'✓ ':''}${esc(t[0])}${t[4]?' <span class="gpb">Grand prize</span>':''}</td><td class="num">${t[1].toLocaleString()}</td><td class="num">${esc(t[2])}</td><td>${rew(t[3])}</td></tr>`).join('')}</tbody></table></div></div>`).join('')}
+   <p class="muted2">Tiers and rewards from <a href="https://www.whereguildsmeet.org/cosmetics/soaring-record" target="_blank" rel="noopener">Where Guilds Meet ↗</a>. Your points stay in this browser.</p>
+  </div></section>`}
+
+/* ---- cost calculator ---- */
+let costL=store.get('cost',[]);
+function costOf(it){const dc=discOf(it),p=(dc?dc.p:it.pr)||'';let m;
+  if((m=p.match(/^([\d,]+) Echo Beads?$/)))return{b:+m[1].replace(/,/g,''),c:0,j:0,dc};
+  if((m=p.match(/^(\d+) Harmonic Cores?$/)))return{b:0,c:+m[1],j:0,dc};
+  if((m=p.match(/^(\d+) Sound Jade$/)))return{b:0,c:0,j:+m[1],dc};
+  return{x:p||priceShort(it)||'No price',dc}}
+function cheapest(n){const P=(D.packs||[]).map(([b,u])=>[b,Math.round(u*100)]);if(n<=0||!P.length)return null;const big=P[P.length-1],k=Math.max(0,Math.floor(n/big[0])-1),rem=n-k*big[0],lim=rem+big[0],best=new Array(lim+1).fill(Infinity),pick=new Array(lim+1).fill(-1);best[0]=0;
+  for(let x=1;x<=lim;x++)for(let q=0;q<P.length;q++){const [b,c]=P[q];if(b<=x&&best[x-b]+c<best[x]){best[x]=best[x-b]+c;pick[x]=q}}
+  let bx=-1;for(let x=rem;x<=lim;x++)if(best[x]<Infinity&&(bx<0||best[x]<best[bx]))bx=x;if(bx<0)return null;
+  const cnt=P.map(()=>0);cnt[P.length-1]=k;for(let x=bx;x>0;x=x-P[pick[x]][0])cnt[pick[x]]++;
+  return{cents:best[bx]+k*big[1],beads:bx+k*big[0],cnt,P}}
+function costIn(){return Object.assign({b:0,j:0,c:0,p:0},store.get('costin',{}))}
+function costResult(){const L=costL.map(id=>byId[id]).filter(Boolean),I=costIn();let b=0,c=0,j=0;const skip=[];
+  L.forEach(it=>{const o=costOf(it);if(o.x!==undefined)skip.push(it);else{b+=o.b;c+=o.c;j+=o.j}});
+  const needCores=c+j/5,haveCores=(+I.c||0)+(+I.j||0)/5,net=Math.max(0,needCores-haveCores),draws=net>0?Math.max(0,Math.ceil(net*131-Math.min(130,+I.p||0))):0,db=draws*160,tot=b+db,short=Math.max(0,tot-(+I.b||0)),ch=cheapest(short);
+  return `<div class="cres"><div class="cbig"><span>Still to buy</span><b>${short.toLocaleString()}</b> Echo Beads</div><div class="cbig"><span>Cheapest way</span><b>${ch?'$'+(ch.cents/100).toFixed(2):'$0'}</b>${ch?` for ${ch.beads.toLocaleString()} beads`:''}</div></div>
+   <ul class="cbd"><li>Shop prices: <b>${b.toLocaleString()}</b> Echo Beads</li>${needCores?`<li>Harmonic Cores: <b>${+needCores.toFixed(2)}</b> needed${j?` (incl. ${j} Sound Jade = ${+(j/5).toFixed(2)} cores)`:''}, ${+haveCores.toFixed(2)} on hand → <b>${draws.toLocaleString()}</b> Celestial Echo draws = <b>${db.toLocaleString()}</b> Echo Beads</li>`:''}<li>You have: ${(+I.b||0).toLocaleString()} Echo Beads</li>
+   ${ch?`<li>Packs: ${ch.cnt.map((n,q)=>n?`${n} × ${ch.P[q][0].toLocaleString()} beads ($${(ch.P[q][1]/100).toFixed(2)})`:'').filter(Boolean).join(' + ')}${ch.beads>short?` · ${(ch.beads-short).toLocaleString()} spare`:''}</li>`:''}
+   ${skip.length?`<li class="muted">Not counted: ${skip.map(i=>`${esc(i.en)} (${esc(costOf(i).x)})`).join(', ')}</li>`:''}</ul>`}
+function vCost(){const L=costL.map(id=>byId[id]).filter(Boolean),I=costIn();
+  return `<section class="band" style="padding-top:28px"><div class="wrap"><h1 class="h2">Cost calculator <span class="brush">算</span></h1>
+   <p class="lead">Add items with <b>＋ Add to cost</b> on any item, and see what they cost together and the cheapest bead packs to buy. Sale prices are used while a sale lasts.</p>
+   <p class="nacts"><button type="button" class="act" id="costsaved">♥ Add my saved items (${saved.size})</button>${L.length?'<button type="button" class="act" id="costclr">Clear the list</button>':''}</p>
+   ${L.length?`<ul class="clist">${L.map(it=>{const o=costOf(it);return `<li><a href="#${esc(it.id)}">${it.th!==undefined?`<img src="th/${esc(it.id)}.webp" alt="" loading="lazy">`:''}<span><b>${esc(it.en)}</b><span class="muted">${esc(it.k)}</span></span></a><span class="cp">${o.dc?`<b>${esc(o.dc.p)}</b> <s>${esc(it.pr)}</s>`:esc(it.pr||priceShort(it))}</span><button type="button" class="act" data-costrm="${esc(it.id)}" aria-label="Remove ${esc(it.en)}">✕</button></li>`}).join('')}</ul>`:'<p class="muted">Your list is empty. Open an item and press ＋ Add to cost.</p>'}
+   <div class="cform"><h2 class="rh">What you have</h2>${[['b','Echo Beads'],['c','Harmonic Cores'],['j','Sound Jade'],['p','Draws since your last Harmonic Core']].map(([k,t])=>`<label><span>${t}</span><input class="cin" data-k="${k}" type="number" min="0" inputmode="numeric" value="${+I[k]||''}" placeholder="0"></label>`).join('')}</div>
+   <div id="cres">${costResult()}</div>
+   <p class="muted2">Harmonic Cores are counted at the guaranteed rate: one every 131 Celestial Echo draws at 160 Echo Beads a draw, and 1 Core = 5 Sound Jade. Luck can make them cheaper. Pack prices are the US store's, as listed by Where Guilds Meet, without first-purchase bonuses. Your list stays in this browser.</p>
+  </div></section>`}
+
+/* ---- clips ---- */
+let watchF='all';
+function clipCat(it,v){if(it.k==='Effect')return it.sub==='Victory Cutscene'?'cut':'vfx';if(v[4]==='wgm')return OUTFIT.has(it.k)?'cut':it.k==='Weapon skin'?'wpn':'oth';return 'off'}
+const WCL={all:'All',off:'Official showcases',vfx:'VFX previews',cut:'Victory cutscenes',wpn:'Weapon previews',oth:'Mounts & more'};
+function vWatch(){const L=[];items.forEach(it=>(it.vid||[]).forEach((v,k)=>L.push({it,k,v,c:clipCat(it,v)})));
+  L.sort((a,b)=>((b.it.st==='cn'?b.it.cd:b.it.gd)||'').localeCompare((a.it.st==='cn'?a.it.cd:a.it.gd)||''));
+  const n=c=>c==='all'?L.length:L.filter(x=>x.c===c).length;
+  return `<section class="band" style="padding-top:28px"><div class="wrap"><h1 class="h2">Clips &amp; previews <span class="brush">影</span></h1>
+   <p class="lead">Every clip in the archive: official showcases, in-game VFX previews and victory cutscenes. Press one to play it here, or open its item.</p>
+   <div class="avf" role="group" aria-label="Show clips">${Object.keys(WCL).filter(c=>n(c)).map(c=>`<button type="button" class="chip" data-wf="${c}" aria-pressed="${watchF===c}">${WCL[c]}<span class="n">${n(c)}</span></button>`).join('')}</div>
+   <div class="wg">${L.map(x=>`<div class="wt" data-c="${x.c}"${watchF==='all'||watchF===x.c?'':' hidden'}><button type="button" class="wplay" data-src="${esc(x.v[0])}" data-t="${esc(x.v[3])}" aria-label="Play ${esc(x.it.en)}"><img src="g/${esc(x.it.id)}_p${x.k}.webp" alt="" loading="lazy" width="${x.v[1]}" height="${x.v[2]}"><span class="wpi" aria-hidden="true">▶</span></button><div class="wcap"><a href="#${esc(x.it.id)}">${esc(x.it.en)}</a><span class="muted">${esc(WCL[x.c])}${x.v[4]==='wgm'?' · Where Guilds Meet':''}</span></div></div>`).join('')}</div>
+  </div></section>`}
+function playTile(b){document.querySelectorAll('.wt video').forEach(v=>{const t=v.closest('.wt');v.remove();t.querySelector('.wplay').hidden=false});const v=document.createElement('video');v.src=b.dataset.src;v.controls=true;v.playsInline=true;v.loop=b.dataset.t==='anim';v.preload='auto';b.hidden=true;b.after(v);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});v.focus()}
+
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-ngrp]');if(g){store.set('ngrp',g.dataset.ngrp);show('now',true);return}
+  const cm=e.target.closest('[data-calm]');if(cm){calM=cm.dataset.calm==='0'?0:calM+(+cm.dataset.calm);calDay=null;show('upcoming',true);return}
+  const cd=e.target.closest('[data-cd]');if(cd){calDay=cd.dataset.cd;show('upcoming',true);const c=$('#calday');if(c&&c.getBoundingClientRect().top>innerHeight-80)c.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+  const lf=e.target.closest('[data-leftf]');if(lf){leftF=lf.dataset.leftf;show('left',true);return}
+  const wf=e.target.closest('[data-wf]');if(wf){watchF=wf.dataset.wf;document.querySelectorAll('[data-wf]').forEach(b=>b.setAttribute('aria-pressed',b===wf));document.querySelectorAll('.wt').forEach(t=>{t.hidden=!(watchF==='all'||t.dataset.c===watchF)});return}
+  const wp=e.target.closest('.wplay');if(wp){playTile(wp);return}
+  const cb=e.target.closest('#costb');if(cb&&curIt){const id=curIt.id,on=!costL.includes(id);costL=on?[...costL,id]:costL.filter(x=>x!==id);store.set('cost',costL);cb.textContent=on?'✓ In cost':'＋ Add to cost';cb.classList.toggle('owned',on);cb.setAttribute('aria-pressed',on);return}
+  const cr=e.target.closest('[data-costrm]');if(cr){costL=costL.filter(x=>x!==cr.dataset.costrm);store.set('cost',costL);show('cost',true);return}
+  if(e.target.closest('#costsaved')){costL=[...new Set([...costL,...saved])];store.set('cost',costL);show('cost',true);return}
+  if(e.target.closest('#costclr')){costL=[];store.set('cost',[]);show('cost',true);return}
+});
+document.addEventListener('input',e=>{
+  if(e.target.matches('.cin')){const I=costIn();I[e.target.dataset.k]=Math.max(0,+e.target.value||0);store.set('costin',I);const r=$('#cres');if(r)r.innerHTML=costResult();return}
+  if(e.target.id==='soarp'){store.set('soarp',Math.max(0,+e.target.value||0));clearTimeout(e.target._t);e.target._t=setTimeout(()=>{const y=scrollY;show('soar',true);const s=$('#soarp');if(s){s.focus();const v=s.value;s.value='';s.value=v}scrollTo(0,y)},450)}
+});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.addEventListener('mouseover',e=>{const c=e.target.closest&&e.target.closest('.card[data-v]');if(!c)return;let v=c.querySelector('video.hv');if(!v){v=document.createElement('video');v.className='hv';v.muted=true;v.loop=true;v.playsInline=true;v.preload='none';v.src=c.dataset.v;c.querySelector('.ph').appendChild(v)}clearTimeout(c._ht);c._ht=setTimeout(()=>{v.play().catch(()=>{})},220)});
+  document.addEventListener('mouseout',e=>{const c=e.target.closest&&e.target.closest('.card[data-v]');if(!c||(e.relatedTarget&&c.contains(e.relatedTarget)))return;clearTimeout(c._ht);const v=c.querySelector('video.hv');if(v){v.pause();v.currentTime=0}});
+}
+
+const VIEWS={avatars:vAvatars,home:vHome,now:()=>shopTabs('now')+vNow().replace('padding-top:96px','padding-top:28px'),upcoming:()=>shopTabs('upcoming')+vUpcoming(),left:()=>shopTabs('left')+vLeft(),draws:()=>shopTabs('draws')+vDraws(),soar:()=>shopTabs('soar')+vSoar(),cost:()=>shopTabs('cost')+vCost(),watch:()=>shopTabs('watch')+vWatch(),wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList,stats:vStats};
 let tObs=null;
 function stickTools(){if(tObs)tObs.disconnect();const s=$('#tsent'),t=$('.tools');if(!s||!t||!('IntersectionObserver' in window))return;
   tObs=new IntersectionObserver(([en])=>{const st=!en.isIntersecting&&en.boundingClientRect.top<80;t.classList.toggle('stuck',st);if(!st)t.classList.remove('open')},{rootMargin:'-66px 0px 0px 0px'});tObs.observe(s)}
@@ -1304,7 +1526,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261206b').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261207a').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML=`<div class="loading">${navigator.onLine?'The archive data could not load.':'You\'re offline and this device has no saved copy yet.'} <button type="button" class="act" onclick="location.reload()">Try again</button></div>`});
 }
 </script>
