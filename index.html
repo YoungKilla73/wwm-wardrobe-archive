@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://wwmarchive.pages.dev/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="data.json?v=20261207c" as="fetch" crossorigin>
+<link rel="preload" href="data.json?v=20261207d" as="fetch" crossorigin>
 <link rel="preload" href="img/hero_main.webp" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -808,6 +808,33 @@ video.wimg{padding:0;background:transparent}
 #ov:before{content:"";position:fixed;inset:-80px;z-index:-1;background:var(--ovbg,none) center/cover no-repeat;filter:blur(70px) brightness(.22) saturate(1.3);pointer-events:none}
 #ov .info h2{font-size:clamp(28px,3vw,40px)}
 #ov .cnbig{font-size:clamp(30px,3vw,44px)}
+
+/* round 3: grouped nav, China tabs, dark legend, home notices */
+.links a{display:inline-flex;align-items:center;gap:7px;padding:10px 14px;position:relative}
+.links a .ns{display:inline-grid;place-items:center;width:22px;height:22px;font-size:15px;font-style:normal;line-height:1;color:#fbeedd;background:rgba(184,56,47,.85);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(251,238,221,.45);transform:rotate(-4deg);transition:background .2s}
+.links a:hover .ns,.links a[aria-current=page] .ns{background:var(--seal)}
+.links a[aria-current=page]{border-color:transparent;text-shadow:0 0 18px rgba(236,208,138,.45)}
+.links a[aria-current=page]:after{content:"";position:absolute;left:50%;bottom:-2px;width:7px;height:7px;background:var(--leaf);transform:translateX(-50%) rotate(45deg);box-shadow:0 0 10px rgba(236,208,138,.8)}
+@media(max-width:1100px){.links a .ns{display:none}}
+.links.open a .ns{display:inline-grid}
+.hero.cnhero{min-height:min(46vh,420px)}
+.ctabs+.hero.cnhero{margin-top:0}
+.band.mist{background:radial-gradient(ellipse at 18% 0%,rgba(236,208,138,.07),transparent 60%),linear-gradient(180deg,#12151c,#0e1117);color:var(--text);border-top:1px solid rgba(216,195,145,.12);border-bottom:1px solid rgba(216,195,145,.12)}
+.band.mist .muted{color:var(--muted)}.band.mist .h2{color:var(--gold)}.band.mist .rowhead h3{color:var(--leaf)}
+.legend div{background:linear-gradient(180deg,#171b24,#12151d);border-color:rgba(216,195,145,.18);color:#e3dac8}
+.legend a{color:var(--leaf)}
+.gt td{border-color:rgba(216,195,145,.14)}
+.kdbar a{border-color:rgba(216,195,145,.2);background:linear-gradient(180deg,#151922,#11141b);border-left:3px solid var(--gold)}
+.kdbar a.kdl{border-left-color:var(--seal)}.kdbar a.kdc{border-left-color:#3f8f7d}
+.urg{background:linear-gradient(90deg,rgba(184,56,47,.55),rgba(120,28,22,.35) 60%,transparent)!important;border-color:rgba(232,119,108,.35)!important}
+.hsearch{background:transparent;border-top:0;padding-top:14px}
+.hsearch input{border-color:rgba(236,208,138,.35);background:#0f1218 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d8c391' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='m16 16 5 5'/%3E%3C/svg%3E") 16px center/20px no-repeat;padding-left:48px;min-height:54px}
+.hsearch input:focus{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(236,208,138,.15);outline:none}
+
+.cnsub{margin:4px 0 12px;color:#cfc6b6;font-size:15.5px}
+.wside .month{margin-top:22px}
+@media(min-width:1000px){.wr .nc .ncap{font-size:12px;line-height:1.35}}
+.month{font:600 clamp(19px,1.7vw,22px)/1.25 "Noto Serif",serif!important;letter-spacing:.005em!important;text-transform:none!important;color:var(--leaf)!important}
 </style>
 </head>
 <body>
@@ -818,7 +845,7 @@ video.wimg{padding:0;background:transparent}
     <span><b>WWM ARCHIVE</b><small>by Leon · unofficial</small></span>
   </a>
   <nav class="links" id="links" aria-label="Sections">
-    <a href="#home">Home</a><a href="#now" data-group="shop">Shop &amp; dates</a><a href="#wardrobe">Wardrobe</a><a href="#weapons">Weapon skins</a><a href="#extras">Other cosmetics</a><a href="#cn">Coming from CN</a><a href="#bosses" data-group="china">China updates</a><a href="#list" class="mylist" aria-label="My list">♥ <span class="t">My list</span><span class="n" id="navn"></span></a>
+    <a href="#home">Home</a><a href="#wardrobe" data-group="wr"><i class="ns brush" aria-hidden="true">衣</i>Wardrobe</a><a href="#now" data-group="shop"><i class="ns brush" aria-hidden="true">市</i>Shop &amp; dates</a><a href="#cn" data-group="china"><i class="ns brush" aria-hidden="true">华</i>China</a><a href="#list" class="mylist" aria-label="My list">♥ <span class="t">My list</span><span class="n" id="navn"></span></a>
   </nav>
   <button class="sbtn" id="sbtn" type="button" aria-label="Search the archive" title="Search (Ctrl+K)"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links">Menu</button>
@@ -939,7 +966,7 @@ function card(it){
   const alt=hv?'':it.th!==undefined?(it.ri!=null&&it.ri>0?`g/${it.id}_${it.ri}.webp`:(it.img&&it.img.length>1&&it.rc!=='wgm'?`g/${it.id}_1.webp`:'')):'';
   return `<button class="card" data-id="${esc(it.id)}"${alt?` data-alt="${esc(alt)}"`:''}${hv?` data-v="${esc(hv)}"`:''}><div class="ph">${ph}${stBadge(it)}${nw?'<span class="nw">New</span>':''}${dcs?'<span class="sl">Sale</span>':''}${avBadge(it)}${saved.has(it.id)?'<span class="sv" aria-label="Saved">♥</span>':''}${owned.has(it.id)?'<span class="ow" aria-label="Owned">✓</span>':''}${it.vid&&it.vid.length?'<span class="play" aria-label="Has video">▶</span>':''}</div><div class="cb"><span class="en">${esc(it.en)}</span><span class="cn">${esc(it.cn||'')}</span>${ps||it.el?`<span class="pm">${dcs?`<span class="dsc"><b>${esc(dcs.p)}</b><s>${esc(ps)}</s></span>`:ps&&ps!==it.ty?`<span>${esc(ps)}</span>`:''}${it.el?`<span class="el">✦ ${(it.el.t||it.el.s).toLocaleString()} elegance</span>`:''}</span>`:''}<span class="tags">${it.ty&&it.ty!=='Other'?`<span class="tag t-${esc(it.ty.replace(' ',''))}">${esc(it.ty)}</span>`:''}${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</span></div></button>`;
 }
-function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===(SHOPV.includes(cur)?'now':cur))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['bosses','world','timeline'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china')||(SHOPV.includes(cur)&&a.dataset.group==='shop'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+function setNav(){document.querySelectorAll('.tabbar [data-tab]').forEach(a=>{if(a.dataset.tab===(SHOPV.includes(cur)?'now':cur))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const china=['cn','bosses','world','timeline'].includes(cur),wrg=['wardrobe','weapons','extras','avatars'].includes(cur);document.querySelectorAll('.links a').forEach(a=>{if(a.getAttribute('href')==='#'+cur||(china&&a.dataset.group==='china')||(wrg&&a.dataset.group==='wr')||(SHOPV.includes(cur)&&a.dataset.group==='shop'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 /* ---------- views ---------- */
 function spotHTML(){
   const pool=items.filter(i=>i.img&&i.img.length&&i.rc!=='wgm'&&i.k==='Outfit set'&&i.st!=='unconfirmed'&&i.img[0][1]>=i.img[0][0]*1.05&&(i.ri==null||i.ri>0)&&avState(i).k!=='gone').sort((a,b)=>a.id.localeCompare(b.id));
@@ -1036,7 +1063,7 @@ function vList(){
   const ids=sharedIds||[...saved],arr=ids.map(id=>byId[id]).filter(Boolean),sh=!!sharedIds;
   const head=`<section class="band" style="padding-top:96px;padding-bottom:6px"><div class="wrap"><h1 class="h2">${cmpMode&&sh?'Compare':sh?'Shared list':'My list'} <span class="brush">${cmpMode&&sh?'比':'藏'}</span></h1>
    <p class="lead">${cmpMode&&sh?`${arr.length} items side by side. Add more with “⇄ Compare” on any item page.`:sh?`Someone shared ${arr.length} item${arr.length===1?'':'s'} with you. Add them to your own list, or tap any card for details.`:'Your collection progress and everything you saved with ♡ Save, grouped by whether you can get it now, with what it all costs. Both live in this browser only, so use the share links to send them to friends or open them on another device.'}</p>${sh?'':(sharedOwn?ownImportHTML():collHTML())}`;
-  if(!arr.length)return head+`<div class="lempty"><p>${sh?'This link has no items we recognise.':'Nothing saved yet. Open any outfit, weapon skin or VFX and tap <b>♡ Save</b>.'}</p><div class="lacts"><a class="act" href="#wardrobe">Browse wardrobe</a><a class="act" href="#weapons">Weapon skins</a><a class="act" href="#now">Now on global</a>${sh?'<a class="act" href="#list">Open my own list</a>':''}</div>${canStore||sh?'':'<p class="muted2">This browser blocks saving (private mode or an in-app browser). Open the site in Safari or Chrome to keep a list.</p>'}</div></div></section>`+(sh?'':backupHTML());
+  if(!arr.length)return head+`<div class="lempty"><p>${sh?'This link has no items we recognise.':'Nothing saved yet. Open any outfit, weapon skin or VFX and tap <b>♡ Save</b>.'}</p><div class="lacts"><a class="act" href="#wardrobe">Browse wardrobe</a><a class="act" href="#weapons">Weapon skins</a><a class="act" href="#now">Now on global</a>${sh?'<a class="act" href="#list">Open my own list</a>':''}</div>${!sh&&!saved.size?`<div class="rowhead"><h2 class="rh">Start with the newest outfits</h2></div><div class="rail">${items.filter(i=>OUTFIT.has(i.k)&&i.th!==undefined&&(i.gd||i.cd)).sort((a,b)=>((b.st==='cn'?b.cd:b.gd)||'').localeCompare((a.st==='cn'?a.cd:a.gd)||'')).slice(0,10).map(card).join('')}</div>`:''}${canStore||sh?'':'<p class="muted2">This browser blocks saving (private mode or an in-app browser). Open the site in Safari or Chrome to keep a list.</p>'}</div></div></section>`+(sh?'':backupHTML());
   const k=listCost(arr),g=listGroups(arr);
   const ebT=k.c.EB?`${k.approx?'~':''}${k.c.EB.toLocaleString()}`:'0';
   const gacha=['HC','SJ'].filter(x=>k.c[x]).map(x=>curTxt(x,k.c[x])).join(' + ');
@@ -1162,14 +1189,15 @@ function vCN(){
   const gkeys=cno==='guess'?Object.keys(groups).sort((a,b)=>{const k=x=>x==='od'?'0':x==='zz'?'z':x;return k(a)<k(b)?-1:k(a)>k(b)?1:0}):Object.keys(groups).sort().reverse();
   const glabel=m=>cno==='guess'?(m==='od'?'Overdue: our guess has passed, still no global date':m==='zz'?'No guess yet':`Likely around ${fm(m)}`):(m==='0000-00'?'Date not listed':fm(m));
   const soon=items.filter(i=>i.st==='soon').sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
-  return `<section class="hero" style="min-height:min(60vh,520px)"><img class="bg" src="img/hero_cn.webp" alt=""><span class="herozh" aria-hidden="true">燕</span><div class="in"><h1 style="font-size:clamp(32px,5.4vw,64px)">Coming from China</h1><div class="sub">${pool.length} items live on the Chinese server, not on global yet</div></div></section>
+  list=[...soon,...gkeys.flatMap(m=>groups[m])];
+  return `<div class="wr"><aside class="wst" id="wst" aria-label="Selected item"></aside><div class="wside"><nav class="ktabs" aria-label="China">${[['cn','Coming from CN'],['bosses','Bosses &amp; trials'],['world','Regions &amp; modes'],['timeline','Timeline']].map(([k,t])=>`<a href="#${k}"${k==='cn'?' aria-current="page"':''}>${t}</a>`).join('')}</nav><h1 class="h2">Coming from China <span class="brush">华</span></h1><p class="cnsub">${pool.length} items live on the Chinese server, not on global yet.</p>
   <div class="tools"><div class="wrap"><div class="trow chips-scroll"><span class="lbl">Show</span>${kinds.map(k=>`<button class="chip" data-f="kind" data-v="${esc(k)}" aria-pressed="${F.kind===k}">${k==='all'?'Everything':label[k]}<span class="n">${k==='all'?pool.length:pool.filter(i=>i.k===k).length}</span></button>`).join('')}</div><div class="trow chips-scroll"><span class="lbl">Order</span><button class="chip" data-f="cno" data-v="china" aria-pressed="${cno==='china'}">Newest in China</button><button class="chip" data-f="cno" data-v="guess" aria-pressed="${cno==='guess'}" title="Sorted by our guess of when each item reaches global">Likely next on global</button></div></div></div>
   <section class="band" style="padding-top:20px"><div class="wrap">
   <p><button class="act" id="cdisc" type="button" title="Copies the newest Chinese-server items as a short list for Discord">📋 Copy newest for Discord</button></p>
   <p class="lead muted">${cno==='guess'?'Sorted by our guess of when each item reaches global, worked out from how long recent items took. These are guesses, not dates. ':'Newest first, grouped by the month each item launched in China. '}${(()=>{lagHTML({cd:'2026-01-01',k:'Outfit set'});const L=LAG&&LAG.o;return L?`Recently, outfits have reached global about ${Math.round(L.md/30.4)} months after China (middle half ${Math.round(L.lo/30.4)}–${Math.round(L.hi/30.4)} months), and some now arrive within weeks. Each item shows our guess for its own window.`:'Global normally gets these several months later, but some now arrive within weeks.'})()} Names marked "our translation" are not official.</p>
   ${soon.length?`<div class="month">Coming to global</div><div class="grid">${soon.map(card).join('')}</div>`:''}
   ${gkeys.map(m=>`<div class="month">${esc(glabel(m))}</div><div class="grid">${groups[m].map(i=>{const g=i.st==='cn'?lagShort(i):'';return g?`<div class="nc">${card(i)}<div class="ncap gcap">Global guess: ${esc(g)}</div></div>`:card(i)}).join('')}</div>`).join('')}
-  </div></section>`;
+  </div></section></div></div>`;
 }
 function feat(b,kind){
   const im=b.img&&b.img[0];
@@ -1180,7 +1208,7 @@ function feat(b,kind){
    ${b.desc?`<p>${esc(b.desc)}</p>`:''}${b.pts?`<ul>${b.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    ${b.src?`<div class="lk"><a href="${esc(b.src)}">Official post (Chinese) ↗</a></div>`:''}</div></article>`;
 }
-function chinaTabs(v){return `<nav class="ctabs" aria-label="China updates"><div class="wrap">${[['bosses','Bosses &amp; trials'],['world','Regions &amp; modes'],['timeline','Timeline']].map(([k,t])=>`<a href="#${k}"${v===k?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`}
+function chinaTabs(v){return `<nav class="ctabs" aria-label="China"><div class="wrap">${[['cn','Coming from CN'],['bosses','Bosses &amp; trials'],['world','Regions &amp; modes'],['timeline','Timeline']].map(([k,t])=>`<a href="#${k}"${v===k?' aria-current="page"':''}>${t}</a>`).join('')}</div></nav>`}
 function timelineHTML(rows){
   const D=864e5,now=Date.now(),t0=now-12*D,t1=now+60*D,pct=t=>Math.max(0,Math.min(100,(t-t0)/(t1-t0)*100));
   const md=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
@@ -1594,14 +1622,14 @@ function wrHTML(it){const {M,first}=wrMedia(it);wrMi=first;const a=avState(it),d
     <p class="whint">Use ← → to flip · double-click or Enter to open</p>
    </div>`}
 function wrShow(id,scroll){const it=byId[id],st=$('#wst');if(!it||!st)return;wrSel[cur]=id;
-  document.querySelectorAll('#grid .card.sel').forEach(c=>c.classList.remove('sel'));const c=document.querySelector(`#grid .card[data-id="${CSS.escape(id)}"]`);if(c){c.classList.add('sel');if(scroll)c.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+  document.querySelectorAll('.wside .card.sel').forEach(c=>c.classList.remove('sel'));const c=document.querySelector(`.wside .card[data-id="${CSS.escape(id)}"]`);if(c){c.classList.add('sel');if(scroll)c.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
   st.innerHTML=wrHTML(it);st.classList.remove('swap');void st.offsetWidth;st.classList.add('swap')}
 function wrSync(){const st=$('#wst');if(!st)return;
   if(!list.length){st.innerHTML=`<div class="wnone"><span class="brush">空</span><p>Nothing matches these filters.</p></div>`;return}
-  let id=wrSel[cur];if(!id||!list.some(i=>i.id===id))id=list[0].id;wrShow(id,false)}
-function wrStep(d){const k=list.findIndex(i=>i.id===wrSel[cur]);if(k<0)return;const n=k+d;if(n<0||n>=list.length)return;if(n>=shown)more();wrShow(list[n].id,true)}
-document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('#grid .card');if(!c||!$('#wst')||qmark||!WIDE()||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();wrShow(c.dataset.id,false)},true);
-document.addEventListener('dblclick',e=>{const c=e.target.closest&&e.target.closest('#grid .card');if(c&&$('#wst')&&WIDE()&&!qmark)location.hash='#'+c.dataset.id});
+  let id=wrSel[cur];if(!id||!list.some(i=>i.id===id))id=(list.find(i=>i.img&&i.img.length&&i.rc!=='wgm')||list.find(i=>i.img&&i.img.length)||list[0]).id;wrShow(id,false)}
+function wrStep(d){const k=list.findIndex(i=>i.id===wrSel[cur]);if(k<0)return;const n=k+d;if(n<0||n>=list.length)return;if(n>=shown&&$('#grid'))more();wrShow(list[n].id,true)}
+document.addEventListener('click',e=>{const c=e.target.closest&&e.target.closest('.wside .card');if(!c||!$('#wst')||qmark||!WIDE()||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();wrShow(c.dataset.id,false)},true);
+document.addEventListener('dblclick',e=>{const c=e.target.closest&&e.target.closest('.wside .card');if(c&&$('#wst')&&WIDE()&&!qmark)location.hash='#'+c.dataset.id});
 document.addEventListener('click',e=>{
   const wm=e.target.closest('[data-wm]');if(wm){const it=byId[wrSel[cur]];if(!it)return;const {M}=wrMedia(it);wrMi=+wm.dataset.wm;$('#wmedia').innerHTML=wrMediaHTML(it,M[wrMi]);document.querySelectorAll('[data-wm]').forEach(b=>b.setAttribute('aria-current',b===wm));return}
   const ws=e.target.closest('[data-wstep]');if(ws){wrStep(+ws.dataset.wstep);return}
@@ -1644,7 +1672,7 @@ function lobbyInit(){const L=$('#lobby');if(!L)return;
   if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let raf=0,x=0,y=0;
     L.addEventListener('mousemove',e=>{const r=L.getBoundingClientRect();x=(e.clientX-r.left)/r.width-.5;y=(e.clientY-r.top)/r.height-.5;if(!raf)raf=requestAnimationFrame(()=>{raf=0;L.style.setProperty('--px',x.toFixed(3));L.style.setProperty('--py',y.toFixed(3))})});
     L.addEventListener('mouseleave',()=>{L.style.setProperty('--px',0);L.style.setProperty('--py',0)})}}
-function afterShow(v){if(v==='home')lobbyInit()}
+function afterShow(v){if(v==='home')lobbyInit();if(v==='cn'&&$('#wst'))wrSync()}
 
 const VIEWS={avatars:vAvatars,home:vHome,now:()=>shopTabs('now')+vNow().replace('padding-top:96px','padding-top:28px'),upcoming:()=>shopTabs('upcoming')+vUpcoming(),left:()=>shopTabs('left')+vLeft(),draws:()=>shopTabs('draws')+vDraws(),soar:()=>shopTabs('soar')+vSoar(),cost:()=>shopTabs('cost')+vCost(),watch:()=>shopTabs('watch')+vWatch(),wardrobe:()=>vCatalog('wardrobe'),weapons:()=>vCatalog('weapons'),extras:()=>vCatalog('extras'),cn:vCN,bosses:()=>chinaTabs('bosses')+vBosses().replace('padding-top:96px','padding-top:28px'),world:()=>chinaTabs('world')+vWorld().replace('padding-top:96px','padding-top:28px'),timeline:()=>chinaTabs('timeline')+vTimeline().replace('padding-top:96px','padding-top:28px'),list:vList,stats:vStats};
 let tObs=null;
@@ -1797,7 +1825,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261207c').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261207d').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML=`<div class="loading">${navigator.onLine?'The archive data could not load.':'You\'re offline and this device has no saved copy yet.'} <button type="button" class="act" onclick="location.reload()">Try again</button></div>`});
 }
 </script>
