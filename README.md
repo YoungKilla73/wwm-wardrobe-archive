@@ -67,3 +67,9 @@ The "Shop & dates" link opens a tab bar: On sale now (`#now`), Upcoming with a w
 - `soar` holds the Soaring Record phases and tiers (`[name, points, dollars, rewards, grand prize?]`).
 - `packs` are the US Echo Bead packs `[beads, dollars]` the cost calculator uses.
 - Mounts use ids `m<WGM number>`, pet sets and pet accessories `q<WGM number>`.
+
+## The wardrobe screen and lobby
+
+- On screens 1000px and wider, Outfits, Weapon skins and Other cosmetics open as a wardrobe screen: a sticky stage on the left shows the selected item (pictures and clips, price, availability, pieces, Save/Own/Cost/Compare), and the grid on the right selects into it. ← → flip through the list, Enter or a double-click opens the full item page. Filters sit behind the Filters button there. Narrower screens keep the plain grid, where a tap opens the item page.
+- The home page opens with a lobby: up to six featured outfits (newest on global and in China, leaving soon, on sale, coming next) that rotate every 8 seconds, pause on hover, and can be picked from the row underneath. It's built by `lobbySlides()`.
+- Item pages glow with a blurred copy of the item's art behind them.
