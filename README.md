@@ -53,3 +53,7 @@ Saved items, owned items (the collection tracker), personal notes, recent search
   - pictures: `img` gallery sizes, served at `g/<id>_<n>.webp`; `th` means a card thumbnail exists at `th/<id>.webp`; `ava` is the index of the avatar portrait in `img`
   - clips: `vid` is a list of `[file, width, height, kind]` with kind `video` (has sound, controls) or `anim` (silent loop); its poster is `g/<id>_p<n>.webp`. A fifth value `wgm` marks an in-game preview clip from Where Guilds Meet (files `v/<id>_w<n>.mp4`); the item page credits them
 - `ev`: key dates, `news`: archive update notes, `checked`: the date the data was last checked.
+
+## The claude.ai page
+
+The old claude.ai copy of the archive is now a front door: news, key dates, the newest items and a big link here. claude.ai pages hold at most 512 files, so the full site can't live there. `python3 build/front_door.py` rebuilds it from `data.json` into `/home/claude/fd/` for publishing.
