@@ -74,3 +74,11 @@ The "Shop & dates" link opens a tab bar: On sale now (`#now`), Upcoming with a w
 - The home page opens with a lobby: up to six featured outfits (newest on global and in China, leaving soon, on sale, coming next) that rotate every 8 seconds, pause on hover, and can be picked from the row underneath. It's built by `lobbySlides()`.
 - Item pages glow with a blurred copy of the item's art behind them.
 - The top menu is grouped: Home, Wardrobe (outfits, weapon skins, other cosmetics), Shop & dates, China (Coming from CN, bosses, regions, timeline) and My list. Coming from CN uses the same wardrobe screen, ordered by the month or by our global guess.
+
+## Tags & quick filters
+
+- **Price row** in Filters: Free, 60 / 180 / 300 / 680 / 1,280 / 2,580 Echo Beads, Sound Jade, Harmonic Cores (sale prices count).
+- **⏳ Time-limited** chip: items on sale now that have an end date.
+- **Category tabs** on the wardrobe screen: Outfits, Weapons, Hairstyles, VFX, Mounts, Companions & pets, Extras, Coming from CN.
+- **Search words**: `1280`, `1280p`, `60p`, `mount`, `weapon`, `accessory`, `pet`, `limited`, `sale`, piece names.
+- **Tags row** on every item page; each tag links to the matching filtered list (e.g. `#extras?xk=Mount`, `#wardrobe?pr=eb1280`, `#wardrobe?lim=1`).
