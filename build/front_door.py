@@ -65,6 +65,7 @@ h2{{font:600 26px/1.15 Cinzel,"Noto Serif",serif;color:var(--gold);margin:0 0 16
 .go small{{font:400 14px "Noto Serif",serif;opacity:.85}}
 .stats{{display:flex;flex-wrap:wrap;gap:8px 22px;margin:22px 0 0;padding:0;list-style:none;color:var(--muted);font-size:15px}}
 .stats b{{color:var(--text);font-size:18px}}
+.jump{{margin:18px 0 0;font-size:15px;color:var(--muted)}}
 .note{{margin:14px 0 0;color:var(--muted);font-size:14px;max-width:62ch}}
 </style>
 <header class="hero"><div class="wrap">
@@ -72,6 +73,7 @@ h2{{font:600 26px/1.15 Cinzel,"Noto Serif",serif;color:var(--gold);margin:0 0 16
  <p class="zh">燕云十六声 · 衣橱</p>
  <p class="lede">Every Where Winds Meet outfit, weapon skin and hairstyle, from global and the China server, with pictures, clips, prices and release dates.</p>
  <a class="go" href="{LIVE}">Open the archive <small>wwmarchive.pages.dev ↗</small></a>
+ <p class="jump">Jump to: <a href="{LIVE}#now">On sale now ↗</a> · <a href="{LIVE}#upcoming">Upcoming ↗</a> · <a href="{LIVE}#draws">Draws ↗</a> · <a href="{LIVE}#cost">Cost calculator ↗</a> · <a href="{LIVE}#watch">Clips ↗</a></p>
  <ul class="stats"><li><b>{counts['outfits']}</b> outfits</li><li><b>{counts['weapons']}</b> weapon skins</li><li><b>{counts['cn']}</b> China-only items</li><li><b>{clips}</b> clips &amp; previews</li></ul>
  <p class="note">This is the archive's front door. The full archive is too big for this page, so it lives on its own site, updated as the game changes. Last checked {e(fmt(D['checked']))}.</p>
 </div></header>
