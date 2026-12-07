@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://wwmarchive.pages.dev/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="data.json?v=20261207a" as="fetch" crossorigin>
+<link rel="preload" href="data.json?v=20261207b" as="fetch" crossorigin>
 <link rel="preload" href="img/hero_main.webp" as="image" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Ma+Shan+Zheng&family=Noto+Serif:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -611,12 +611,74 @@ td.num{text-align:right;white-space:nowrap}
 .wplay:hover .wpi,.wplay:focus-visible .wpi{background:var(--verm)}
 .wcap{padding:8px 10px;display:flex;flex-direction:column;gap:2px;font-size:14px}.wcap a{color:var(--text);font-weight:600;text-decoration:none}.wcap .muted{font-size:12.5px}
 
+
+/* ===== design layer: ink, gold leaf and cinnabar seals ===== */
+:root{--seal:#b8382f;--leaf:#ecd08a;--lacq:#151922;--mount:rgba(236,208,138,.24)}
+body{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .86 0 0 0 0 .79 0 0 0 0 .62 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat}
+.nav.solid{background:linear-gradient(rgba(9,10,14,.95),rgba(9,10,14,.9));border-bottom:0;box-shadow:0 1px 0 rgba(216,195,145,.16),0 10px 30px -18px #000}
+.nav.solid:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,rgba(236,208,138,.55) 30%,rgba(236,208,138,.55) 70%,transparent);pointer-events:none}
+/* hero: calligraphy ghost and ink mountains */
+.hero:before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:clamp(80px,15vw,210px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%239fb3c8' stop-opacity='.10'/%3E%3Cstop offset='1' stop-color='%230b0d12' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='%231b2431' fill-opacity='.55' d='M0 128C110 92 180 118 268 80C340 50 402 96 488 70C590 40 650 102 758 58C858 20 930 92 1042 74C1140 58 1206 104 1306 70C1366 52 1410 80 1440 72V220H0Z'/%3E%3Cpath fill='url(%23m)' d='M0 128C110 92 180 118 268 80C340 50 402 96 488 70C590 40 650 102 758 58C858 20 930 92 1042 74C1140 58 1206 104 1306 70C1366 52 1410 80 1440 72V220H0Z'/%3E%3Cpath fill='%23121821' fill-opacity='.92' d='M0 168C136 128 222 166 330 136C432 108 520 152 642 128C762 104 846 160 982 138C1102 120 1182 162 1302 140C1382 126 1420 140 1440 136V220H0Z'/%3E%3Cpath fill='%230b0d12' d='M0 202C204 182 362 206 562 190C762 174 902 206 1102 192C1262 182 1362 198 1440 192V220H0Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat;z-index:1;pointer-events:none}
+.herozh{position:absolute;z-index:1;left:max(-1vw,-20px);top:50%;transform:translateY(-56%) rotate(-6deg);font:400 min(72vh,58vw)/1 "Ma Shan Zheng","Noto Serif SC",serif;color:var(--leaf);opacity:.12;mix-blend-mode:screen;pointer-events:none;user-select:none;letter-spacing:0}
+.hero .in{z-index:2}
+.hero h1{text-shadow:none;filter:drop-shadow(0 4px 18px rgba(0,0,0,.75))}
+.hero .sub{font-family:"Noto Serif",serif;font-weight:500;letter-spacing:.02em;font-size:clamp(15px,1.8vw,19px)}
+/*unused*/.hseal{display:inline-grid;place-items:center;width:1.9em;height:1.9em;margin:0 0 0 .5em;vertical-align:middle;background:var(--seal);color:#fbeedd;font:400 .78em/1 "Ma Shan Zheng",serif;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(251,238,221,.55),0 2px 10px #0008;transform:rotate(-4deg)}
+/* buttons: lacquer with a double gold rule */
+.btn{border:0;box-shadow:inset 0 0 0 1px rgba(255,233,180,.9),inset 0 0 0 3px rgba(0,0,0,.25),inset 0 0 0 4px rgba(255,233,180,.35),0 8px 22px -10px #000;letter-spacing:.06em}
+.btn.red{background:linear-gradient(#c94a3f,#922a22)}
+.btn.ghost{background:linear-gradient(#f1ece1,#ddd5c5);box-shadow:inset 0 0 0 1px #fff,inset 0 0 0 3px rgba(0,0,0,.06),inset 0 0 0 4px rgba(155,123,72,.5),0 8px 22px -10px #000}
+.btn.dc{box-shadow:inset 0 0 0 1px var(--gold),inset 0 0 0 3px rgba(0,0,0,.3),inset 0 0 0 4px rgba(216,195,145,.3),0 8px 22px -10px #000}
+.btn:hover{filter:brightness(1.08)}
+/* section headings: seal and brush stroke */
+.h2 .brush{order:-1;display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .12em;font-size:.72em;line-height:1;color:#fbeedd;background:var(--seal);border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(251,238,221,.5),0 3px 12px -2px #000;transform:rotate(-4deg);letter-spacing:0}
+.band.mist .h2 .brush{color:#fbeedd}
+.h2:after{height:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 14' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ecd08a' stop-opacity='.85'/%3E%3Cstop offset='.55' stop-color='%23d8c391' stop-opacity='.35'/%3E%3Cstop offset='1' stop-color='%23d8c391' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M1 8C14 3 40 2 90 3C190 5 320 5 450 6C520 7 570 7 599 7L599 8C560 9 500 10 430 10C300 11 170 12 80 12C36 12 10 12 1 8Z'/%3E%3C/svg%3E") left center/100% 100% no-repeat;min-width:40px;max-width:520px}
+.rowhead h3,.rowhead h2.rh,.cform h2.rh{font:600 clamp(19px,1.7vw,22px)/1.25 "Noto Serif",serif;letter-spacing:.005em;color:var(--leaf)}
+.band.mist .rowhead h3{color:#6b4e22}
+/* labels in sentence case */
+.facts dt{font:500 13.5px/1.5 "Noto Serif",serif;letter-spacing:0;color:#b8aa8c}
+.kdbar span{font:500 12.5px "Noto Serif",serif;letter-spacing:.01em;text-transform:none}
+footer h4,footer .fh{font:600 16px "Noto Serif",serif;letter-spacing:0;color:var(--leaf)}
+.kd h2,.kd h3{font:600 17px "Noto Serif",serif;letter-spacing:0;text-transform:none;color:var(--leaf)}
+.kd time{font:500 14px "Noto Serif",serif;color:var(--gold)}
+.spk{font:500 14px "Noto Serif",serif;letter-spacing:.01em;text-transform:none;color:var(--gold)}
+/* small labels: sentence case serif instead of capitals */
+.credits .maker,.coll h2,.lsec,.urg b{font-family:"Noto Serif",serif;text-transform:none;letter-spacing:.01em}
+.credits .maker{font-size:14px;font-weight:500}.coll h2,.lsec{font-size:17px;color:var(--leaf)}.urg b{font-size:14px}
+.credits dt,.bph th,.gt th,.ctab th{font-family:"Noto Serif",serif;font-weight:600;letter-spacing:0;text-transform:none}
+.credits dt{font-size:14px}.bph th,.gt th,.ctab th{font-size:13.5px}
+.news time,.tl time{font-family:"Noto Serif",serif;font-weight:600;letter-spacing:0}
+.ph .nw,.ph .sl{text-transform:none;letter-spacing:.02em;font-size:11.5px;font-weight:600}
+footer{border-top:0}
+/* cards: mounted like a hanging scroll */
+.card{background:linear-gradient(180deg,#181c26,#12151d);border-color:rgba(216,195,145,.14);box-shadow:inset 0 1px 0 rgba(255,240,200,.05),0 10px 24px -18px #000}
+.card .ph:before{content:"";position:absolute;inset:6px;z-index:2;border:1px solid var(--mount);pointer-events:none;transition:inset .3s,border-color .3s}
+.card:hover{border-color:rgba(236,208,138,.55);transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,240,200,.07),0 18px 34px -18px #000,0 0 0 1px rgba(236,208,138,.15)}
+.card:hover .ph:before{inset:4px;border-color:rgba(236,208,138,.7)}
+.card .ph>img{transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.card:hover .ph>img{transform:scale(1.04)}
+.cb .cn{font:400 16px/1.25 "Ma Shan Zheng","Noto Serif SC",serif;color:var(--gold);letter-spacing:.03em}
+.cb .en{letter-spacing:.005em}
+.tag{border-color:rgba(216,195,145,.18);background:rgba(216,195,145,.05)}
+.ph .nw{background:var(--seal);border-color:rgba(251,238,221,.5);border-radius:2px;letter-spacing:.06em}
+/* panels and stage */
+.spot,.kd,.kdbar a,.drw,.wkd{box-shadow:inset 0 1px 0 rgba(255,240,200,.04)}
+.spot{box-shadow:0 0 0 1px rgba(216,195,145,.12),0 30px 60px -30px #000}
+.stage{border:0;box-shadow:0 0 0 1px rgba(236,208,138,.4),0 0 0 6px #0c0e13,0 0 0 7px rgba(216,195,145,.16),0 30px 60px -24px #000}
+.chip{border-color:rgba(216,195,145,.2)}.chip:hover{border-color:rgba(236,208,138,.6);color:#f3ecdf}
+.stats{background:linear-gradient(180deg,#11141b,#0d1016)}.stats b{text-shadow:0 2px 14px rgba(236,208,138,.15)}
+/* footer: a line drawing of ridges */
+footer{position:relative;padding-top:96px;background:linear-gradient(#0b0d12,#07080b)}
+footer:before{content:"";position:absolute;left:0;right:0;top:0;height:90px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='xMidYMax slice'%3E%3Cg fill='none' stroke='%23d8c391' stroke-linecap='round'%3E%3Cpath stroke-opacity='.22' stroke-width='1.4' d='M0 92C90 70 150 84 228 58C292 36 340 70 410 52C500 28 560 74 660 46C760 18 820 70 930 56C1030 44 1090 82 1190 60C1280 40 1360 70 1440 58'/%3E%3Cpath stroke-opacity='.12' stroke-width='1' d='M0 104C120 90 200 100 310 84C420 68 500 98 620 86C740 74 820 104 960 90C1090 78 1170 100 1300 88C1370 82 1410 90 1440 86'/%3E%3C/g%3E%3C/svg%3E") center bottom/cover no-repeat;pointer-events:none;opacity:.9}
+@media (prefers-reduced-motion:reduce){.card:hover .ph>img{transform:none}.card:hover{transform:none}}
+@media (max-width:700px){.herozh{opacity:.06;left:-8vw;font-size:92vw;top:40%}.h2:after{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#view" onclick="event.preventDefault();document.getElementById('view').focus()">Skip to content</a>
 <header class="nav" id="nav">
-  <a class="brand" href="#home" aria-label="WWM Archive home">
+  <a class="brand" href="#home" aria-label="WWM Archive by Leon, unofficial: home">
     <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#d8c391" stroke-width="1.4"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" fill="#8f2620" stroke="#e2c27c" stroke-width=".8"/><text x="20" y="25.5" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="15" fill="#fff3d6">风</text></svg>
     <span><b>WWM ARCHIVE</b><small>by Leon · unofficial</small></span>
   </a>
@@ -634,7 +696,7 @@ td.num{text-align:right;white-space:nowrap}
 <main id="view" tabindex="-1"><div class="loading" role="status"><svg width="64" height="64" viewBox="0 0 40 40" aria-hidden="true"><rect class="lr1" x="7" y="7" width="26" height="26" transform="rotate(45 20 20)" fill="none" stroke="#d8c391" stroke-width="1.2"/><rect x="11" y="11" width="18" height="18" transform="rotate(45 20 20)" fill="#8f2620" stroke="#e2c27c" stroke-width=".8"/><text x="20" y="25.5" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="15" fill="#fff3d6">风</text></svg><span>Opening the archive…</span></div></main>
 <noscript><p style="text-align:center;padding:120px 20px">WWM Archive needs JavaScript turned on to show the catalogue.</p></noscript>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Item details">
-  <div class="ovbar"><span class="pos" id="ovpos"></span><button id="ovprev" aria-label="Previous item">‹ Prev</button><button id="ovnext" aria-label="Next item">Next ›</button><button id="ovclose" aria-label="Close">✕ Close</button></div>
+  <div class="ovbar"><span class="pos" id="ovpos"></span><button id="ovprev" aria-label="Prev: previous item">‹ Prev</button><button id="ovnext" aria-label="Next: next item">Next ›</button><button id="ovclose" aria-label="Close">✕ Close</button></div>
   <div class="ovin" id="ovin"></div>
 </div>
 <button class="totop" id="totop" aria-label="Back to top">▲</button>
@@ -766,7 +828,7 @@ function vHome(){
   const latestGL=items.filter(i=>i.st==='global'&&i.gd&&(i.img||i.vid)).sort((a,b)=>b.gd.localeCompare(a.gd)).slice(0,14);
   const soon=items.filter(i=>i.st==='soon').sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
   const leaving=items.filter(i=>{const a=avState(i);return a.k==='now'&&i.av&&i.av.e&&!i.av.est&&(Date.parse(i.av.e)-Date.now())<35*864e5}).sort((a,b)=>a.av.e.localeCompare(b.av.e));
-  return `<section class="hero"><img class="bg" src="img/hero_main.webp" alt="" fetchpriority="high"><div class="in">
+  return `<section class="hero"><img class="bg" src="img/hero_main.webp" alt="" fetchpriority="high"><span class="herozh" aria-hidden="true">衣</span><div class="in">
    <h1>The Wardrobe Archive</h1>
    <div class="sub">Where Winds Meet · <span>Global</span> &amp; <span>Chinese</span> server</div>
    <p class="lede">Every outfit and weapon skin in the game, with official art, showcase clips, what each set includes and how to get it — plus everything China has that global doesn't yet.</p>
@@ -969,7 +1031,7 @@ function vCN(){
   const gkeys=cno==='guess'?Object.keys(groups).sort((a,b)=>{const k=x=>x==='od'?'0':x==='zz'?'z':x;return k(a)<k(b)?-1:k(a)>k(b)?1:0}):Object.keys(groups).sort().reverse();
   const glabel=m=>cno==='guess'?(m==='od'?'Overdue: our guess has passed, still no global date':m==='zz'?'No guess yet':`Likely around ${fm(m)}`):(m==='0000-00'?'Date not listed':fm(m));
   const soon=items.filter(i=>i.st==='soon').sort((a,b)=>(a.gd||'9').localeCompare(b.gd||'9'));
-  return `<section class="hero" style="min-height:min(60vh,520px)"><img class="bg" src="img/hero_cn.webp" alt=""><div class="in"><h1 style="font-size:clamp(32px,5.4vw,64px)">Coming from China</h1><div class="sub">${pool.length} items live on the Chinese server, not on global yet</div></div></section>
+  return `<section class="hero" style="min-height:min(60vh,520px)"><img class="bg" src="img/hero_cn.webp" alt=""><span class="herozh" aria-hidden="true">燕</span><div class="in"><h1 style="font-size:clamp(32px,5.4vw,64px)">Coming from China</h1><div class="sub">${pool.length} items live on the Chinese server, not on global yet</div></div></section>
   <div class="tools"><div class="wrap"><div class="trow chips-scroll"><span class="lbl">Show</span>${kinds.map(k=>`<button class="chip" data-f="kind" data-v="${esc(k)}" aria-pressed="${F.kind===k}">${k==='all'?'Everything':label[k]}<span class="n">${k==='all'?pool.length:pool.filter(i=>i.k===k).length}</span></button>`).join('')}</div><div class="trow chips-scroll"><span class="lbl">Order</span><button class="chip" data-f="cno" data-v="china" aria-pressed="${cno==='china'}">Newest in China</button><button class="chip" data-f="cno" data-v="guess" aria-pressed="${cno==='guess'}" title="Sorted by our guess of when each item reaches global">Likely next on global</button></div></div></div>
   <section class="band" style="padding-top:20px"><div class="wrap">
   <p><button class="act" id="cdisc" type="button" title="Copies the newest Chinese-server items as a short list for Discord">📋 Copy newest for Discord</button></p>
@@ -1526,7 +1588,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#inst')&&instEv){inst
 document.addEventListener('load',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 document.addEventListener('error',e=>{const t=e.target;if(t.tagName==='IMG'&&t.parentElement&&t.parentElement.classList.contains('ph'))t.classList.add('ld')},true);
 if('IntersectionObserver' in window)obs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&shown<list.length)more()})},{rootMargin:'600px'});
-fetch('data.json?v=20261207a').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
+fetch('data.json?v=20261207b').then(r=>r.json()).then(d=>{D=d;items=d.items;{const nt=Date.now();items.forEach(i=>{if(i.st!=='soon')return;const t=i.av&&i.av.s?Date.parse(i.av.s):(i.gd?Date.parse(i.gd+'T00:00:00+08:00'):NaN);if(t<=nt){i.st='global';i.auto=1}})}items.forEach(i=>byId[i.id]=i);{const sn=store.get('seen',null),ps=store.get('seenst',null);if(sn&&sn.length){const ss=new Set(sn),nf=items.filter(i=>!ss.has(i.id)||(ps&&ps[i.id]&&ps[i.id]!=='global'&&i.st==='global')).map(i=>i.id);if(nf.length){fresh={ids:[...nf,...fresh.ids.filter(x=>!nf.includes(x))].slice(0,40),t:Date.now()};store.set('fresh',fresh)}}store.set('seen',items.map(i=>i.id));{const m={};items.forEach(i=>{if(i.st!=='global')m[i.id]=i.st});store.set('seenst',m)}}$('#checked').textContent='Data checked '+fd(d.checked)+'.';navCount();route();$('#view').dataset.ready='1'})
  .catch(()=>{$('#view').innerHTML=`<div class="loading">${navigator.onLine?'The archive data could not load.':'You\'re offline and this device has no saved copy yet.'} <button type="button" class="act" onclick="location.reload()">Try again</button></div>`});
 }
 </script>
