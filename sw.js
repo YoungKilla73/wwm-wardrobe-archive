@@ -47,6 +47,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     const p = url.pathname;
+    // item links (/i/<id>): the share page from the network, or the app itself when offline
+    if (/\/i\//.test(p) && req.mode === 'navigate') { e.respondWith(fetch(req).catch(() => caches.open(PAGES).then(c => c.match('./')).then(h => h ? clean(h) : Response.error()))); return; }
     if (/\/(v|i)\//.test(p) || p.endsWith('/sw.js')) return;                // videos, share pages: straight to network
     if (req.mode === 'navigate' || p.endsWith('/') || p.endsWith('index.html')) { e.respondWith(networkFirst(req, './')); return; }
     if (p.endsWith('data.json')) { e.respondWith(networkFirst(req, 'data.json')); return; }

@@ -82,3 +82,9 @@ The "Shop & dates" link opens a tab bar: On sale now (`#now`), Upcoming with a w
 - **Category tabs** on the wardrobe screen: Outfits, Weapons, Hairstyles, VFX, Mounts, Companions & pets, Extras, Coming from CN.
 - **Search words**: `1280`, `1280p`, `60p`, `mount`, `weapon`, `accessory`, `pet`, `limited`, `sale`, piece names.
 - **Tags row** on every item page; each tag links to the matching filtered list (e.g. `#extras?xk=Mount`, `#wardrobe?pr=eb1280`, `#wardrobe?lim=1`).
+
+## Item links and Discord previews
+
+- An open item's address is `/i/<id>` (for example `https://wwmarchive.pages.dev/i/o5217`), so copying it straight from the address bar gives a link whose Discord/social preview shows that item's picture, name and price.
+- `/i/<id>` serves the item's share page (Open Graph tags + `og/<id>.jpg`), which forwards people to `/#<id>`; the app then shows `/i/<id>` again.
+- Old `/#<id>` links still open the item, but they preview as the home page because the part after `#` never reaches the server.
