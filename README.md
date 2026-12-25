@@ -88,3 +88,10 @@ The "Shop & dates" link opens a tab bar: On sale now (`#now`), Upcoming with a w
 - An open item's address is `/i/<id>` (for example `https://wwmarchive.pages.dev/i/o5217`), so copying it straight from the address bar gives a link whose Discord/social preview shows that item's picture, name and price.
 - `/i/<id>` serves the item's share page (Open Graph tags + `og/<id>.jpg`), which forwards people to `/#<id>`; the app then shows `/i/<id>` again.
 - Old `/#<id>` links still open the item, but they preview as the home page because the part after `#` never reaches the server.
+
+## Feed, sitemap and "new for you"
+
+- `python3 build/meta.py` (run after `share_pages.py` and `build/all_page.py` on every data change) adds each item's `ad` date (first day it appeared in `data.json`, from git history), writes `feed.xml` (Atom: every archive update with thumbnails of the items added that day) and `sitemap.xml` (home, `/all` and every `/i/<id>` page).
+- The feed works in RSS readers and Discord RSS bots: `https://wwmarchive.pages.dev/feed.xml`.
+- The home page shows "New since your last visit" (items whose `ad` is after the visitor's previous visit) and cards get a "New for you" badge; catalogue pages can sort by "Recently added here".
+- Item pages show when the item was added, a US-dollar estimate for Echo Bead prices (cheapest mix of bead packs) and a "Save picture" button. The home news has "Copy latest update for Discord"; My list shows what an owned collection cost.
